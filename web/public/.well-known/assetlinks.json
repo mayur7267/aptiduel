@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.apticks.app",
+      "sha256_cert_fingerprints": [
+        "6C:0A:C5:27:B6:98:F6:06:7D:5F:1B:05:0C:72:91:09:26:EF:19:A8:DC:BD:D3:41:C4:E3:E0:B5:DE:66:1B:42",
+        "8D:F3:49:0B:26:FF:0D:3E:A7:79:FB:24:4B:A0:E9:4B:9E:B9:AB:52:50:CB:ED:E3:9A:27:98:C3:B5:51:F8:2F"
+      ]
+    }
+  }
+]

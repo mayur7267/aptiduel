@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { publicSupabase } from "./supabase";
+import { publicSupabase } from "./supabase-public";
 
 // Campus links (0029_campus_links.sql): /join/<college id>-<name> puts a
 // student straight onto their college's board.

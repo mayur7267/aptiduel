@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { api, type Board, type DuelSummary, type Me } from "@/lib/api";
+import { api, readHomeCache, writeHomeCache, type Board, type DuelSummary, type Me } from "@/lib/api";
 import { CARD, QuickMatchCard } from "./play-card";
 import { roomSubject } from "@/lib/subjects";
 import { COMPANIES } from "@/lib/companies";
@@ -57,15 +57,35 @@ export function HomeClient() {
   // Back after the day's first duel: Tiko on the streak chip, once a day.
   const [note, setNote] = useState(false);
   const minute = useSyncExternalStore(subscribeMinute, currentMinute, () => 0);
-  const fresh = useSyncExternalStore(subscribeNever, isFirstVisit, () => false);
+  // The server's guess is a newcomer, so the HTML (sent before any
+  // JavaScript) already holds the Play screen. A returning player's
+  // browser hides it before it paints (RETURNING_FLAG in the layout).
+  const fresh = useSyncExternalStore(subscribeNever, isFirstVisit, () => true);
   // games_played counts rated duels only; a finished Daily (no opponent)
   // or a challenge your friend hasn't played yet still sets a best streak.
   const beforeFirstGame = (!me && fresh) || (me?.games_played === 0 && me.streak_best === 0);
   // The first-visit screen has its own Tiko, standing on the Play button.
   useCompanionPage({ ...homeNudge(me), hidden: beforeFirstGame });
 
+  // Once we know who this is, the plain-HTML pick between the newcomer
+  // screen and "Loading" is no longer needed.
+  useEffect(() => {
+    if (me || !fresh) delete document.documentElement.dataset.returning;
+  }, [me, fresh]);
+
   useEffect(() => {
     let active = true;
+    // A returning player sees their last home at once; the fresh one
+    // replaces it a moment later.
+    const cached = attempt === 0 && !isFirstVisit() ? readHomeCache<HomeCache>() : null;
+    if (cached?.me) {
+      queueMicrotask(() => {
+        if (!active) return;
+        setMe((m) => m ?? cached.me);
+        setDuels((d) => (d.length ? d : cached.duels));
+        setBoard((b) => b ?? cached.board);
+      });
+    }
     Promise.all([api.getMe(), api.myDuels(8), api.leaderboard("college", 5)])
       .then(([m, d, b]) => {
         if (!active) return;
@@ -73,6 +93,7 @@ export function HomeClient() {
         setDuels(d);
         setBoard(b);
         setError(null);
+        writeHomeCache({ me: m, duels: d, board: b } satisfies HomeCache);
         const c = demoCelebration() ?? decideCelebration(m);
         setCelebrate(c);
         // The full moment already says it; otherwise a small note.
@@ -141,33 +162,25 @@ export function HomeClient() {
   if (beforeFirstGame) {
     return (
       <>
-        <FirstVisit
-          busy={busy}
-          error={error}
-          onDaily={() => start("daily")}
-          onFriend={() => start("challenge")}
-        />
+        {!me && (
+          <div className="returning-only">
+            <HomeLoading error={null} onRetry={() => {}} />
+          </div>
+        )}
+        <div className="newcomer-only">
+          <FirstVisit
+            busy={busy}
+            error={error}
+            onDaily={() => start("daily")}
+            onFriend={() => start("challenge")}
+          />
+        </div>
         <DuelSignIn open={signIn} onClose={() => setSignIn(false)} onDone={signedIn} />
       </>
     );
   }
 
-  if (!me) {
-    return (
-      <main className="mx-auto w-full max-w-[1180px] px-4 pt-6 sm:px-6 lg:px-10 lg:pt-8">
-        <div className="lg:hidden">
-          <Logo />
-        </div>
-        <div className="mt-6">
-          {error ? (
-            <ErrorNote message={error} onRetry={() => setAttempt((n) => n + 1)} />
-          ) : (
-            <Spinner label="Loading" />
-          )}
-        </div>
-      </main>
-    );
-  }
+  if (!me) return <HomeLoading error={error} onRetry={() => setAttempt((n) => n + 1)} />;
 
   const tier = tierFor(me.rating);
   const hello = greeting(new Date(minute * 60_000));
@@ -899,4 +912,17 @@ function demoCelebration(): Celebration | null {
   if (demo === "day1") return { kind: "up", from: 0, to: 1, fresh: true };
   if (demo === "fell") return { kind: "fell", from: 5 };
   return null;
+}
+
+type HomeCache = { me: Me; duels: DuelSummary[]; board: Board | null };
+
+function HomeLoading({ error, onRetry }: { error: string | null; onRetry: () => void }) {
+  return (
+    <main className="mx-auto w-full max-w-[1180px] px-4 pt-6 sm:px-6 lg:px-10 lg:pt-8">
+      <div className="lg:hidden">
+        <Logo />
+      </div>
+      <div className="mt-6">{error ? <ErrorNote message={error} onRetry={onRetry} /> : <Spinner label="Loading" />}</div>
+    </main>
+  );
 }

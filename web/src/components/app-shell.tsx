@@ -5,12 +5,13 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { APP_STORE_URL } from "@/lib/app-store";
 import { openFeedback } from "@/lib/feedback";
-import { Bars, Calendar, Home, Message, Phone, User } from "./icons";
+import { Bars, Calendar, Gamepad, Home, Message, Phone, User } from "./icons";
 import { Logo } from "./ui";
 
 const NAV = [
   { href: "/", label: "Home", short: "Home", icon: Home },
   { href: "/daily", label: "Daily challenge", short: "Daily", icon: Calendar },
+  { href: "/games", label: "Games", short: "Games", icon: Gamepad },
   { href: "/leaderboard", label: "Leaderboard", short: "Ranks", icon: Bars },
   { href: "/profile", label: "Profile", short: "Profile", icon: User },
 ];
@@ -68,7 +69,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-line bg-bar/95 px-2 pt-2 pb-[max(env(safe-area-inset-bottom),12px)] backdrop-blur lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-line bg-bar/95 px-2 pt-2 pb-[max(env(safe-area-inset-bottom),12px)] backdrop-blur lg:hidden"
       >
         {NAV.map(({ href, short, icon: Icon }) => {
           const active = isActive(href);

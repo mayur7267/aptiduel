@@ -1,6 +1,6 @@
 import { cache } from "react";
 import type { Challenge } from "./api";
-import { publicSupabase } from "./supabase";
+import { publicSupabase } from "./supabase-public";
 
 // Server-side read of a challenge link's public info. Wrapped in
 // React.cache so the page, its metadata and its share image share one

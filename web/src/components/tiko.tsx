@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 // Tiko, the Apticks mascot: a little lime alien whose antenna is the
-// stopwatch button. Drawn as plain SVG so it stays sharp, matches the
-// palette and can move. Idle motion (hops, blinking, antenna wiggle) lives
+// stopwatch button. Drawn as SVG in soft 3D clay (gradient shading, a
+// glossy highlight, a soft shadow) so it stays sharp, matches the games'
+// look and can move. Idle motion (hops, blinking, antenna wiggle) lives
 // in globals.css. Tapping Tiko gets a reaction: a physics jump, a flip or
 // a giggle, with a burst of stars; five quick taps make it dizzy. Motion
 // is skipped for people who prefer reduced motion.
@@ -15,6 +16,7 @@ const INK = "#0b0e17";
 const LIME = "#c8f135";
 const ORANGE = "#ff8a4c";
 const VIOLET = "#a594ff";
+const LIME_DARK = "#6f8c12";
 
 // Arm shapes, from shoulder to hand.
 const ARMS: Record<string, string> = {
@@ -40,13 +42,14 @@ const IDLE: Record<TikoMood, string> = {
   sleep: "tiko-breathe",
 };
 
-function Arm({ d, className }: { d: string; className?: string }) {
+function Arm({ d, className, u }: { d: string; className?: string; u: string }) {
   const end = d.trim().split(/\s+/).slice(-2).map(Number);
   return (
     <g className={className}>
-      <path d={d} fill="none" stroke={INK} strokeWidth="10" strokeLinecap="round" />
-      <path d={d} fill="none" stroke={LIME} strokeWidth="4.5" strokeLinecap="round" />
-      <circle cx={end[0]} cy={end[1]} r="5.5" fill={LIME} stroke={INK} strokeWidth="3" />
+      <path d={d} fill="none" stroke={LIME_DARK} strokeWidth="9" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={LIME} strokeWidth="5.5" strokeLinecap="round" transform="translate(-0.6 -0.8)" />
+      <circle cx={end[0]} cy={end[1]} r="6.2" fill={`url(#${u}-ball)`} />
+      <circle cx={end[0] - 1.8} cy={end[1] - 2} r="1.8" fill="#ffffff" opacity="0.7" />
     </g>
   );
 }
@@ -75,7 +78,7 @@ function Mouth({ mood }: { mood: TikoMood }) {
   }
 }
 
-function Eyes({ mood }: { mood: TikoMood }) {
+function Eyes({ mood, u }: { mood: TikoMood; u: string }) {
   const arc = { fill: "none", stroke: INK, strokeWidth: 3.5, strokeLinecap: "round" as const };
   if (mood === "sleep") {
     return (
@@ -100,7 +103,7 @@ function Eyes({ mood }: { mood: TikoMood }) {
     <g className="tiko-eyes">
       {[47, 73].map((cx) => (
         <g key={cx}>
-          <ellipse cx={cx} cy="66" rx="9.5" ry="11.5" fill="#ffffff" stroke={INK} strokeWidth="3" />
+          <ellipse cx={cx} cy="66" rx="9.5" ry="11.5" fill={`url(#${u}-eye)`} stroke={INK} strokeWidth="2.5" />
           <circle cx={cx + look[0]} cy={66 + look[1]} r="5" fill={INK} />
           <circle cx={cx + look[0] + 1.8} cy={66 + look[1] - 2} r="1.6" fill="#ffffff" />
         </g>
@@ -123,34 +126,67 @@ function Brows({ mood }: { mood: TikoMood }) {
 }
 
 function Drawing({ mood, size, still }: { mood: TikoMood; size: number; still: boolean }) {
+  // Gradient ids per Tiko, so a hidden Tiko never blanks the others.
+  const u = `tiko${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const arms =
     mood === "cheer" || mood === "giggle"
-      ? [<Arm key="l" d={ARMS.upL} />, <Arm key="r" d={ARMS.upR} />]
+      ? [<Arm key="l" u={u} d={ARMS.upL} />, <Arm key="r" u={u} d={ARMS.upR} />]
       : mood === "wave"
-        ? [<Arm key="l" d={ARMS.downL} />, <Arm key="r" d={ARMS.upR} className="tiko-wave-arm" />]
+        ? [<Arm key="l" u={u} d={ARMS.downL} />, <Arm key="r" u={u} d={ARMS.upR} className="tiko-wave-arm" />]
         : mood === "point"
-          ? [<Arm key="l" d={ARMS.downL} />, <Arm key="r" d={ARMS.pointR} />]
+          ? [<Arm key="l" u={u} d={ARMS.downL} />, <Arm key="r" u={u} d={ARMS.pointR} />]
           : mood === "think"
-            ? [<Arm key="l" d={ARMS.downL} />, <Arm key="r" d={ARMS.chinR} />]
-            : [<Arm key="l" d={ARMS.downL} />, <Arm key="r" d={ARMS.downR} />];
+            ? [<Arm key="l" u={u} d={ARMS.downL} />, <Arm key="r" u={u} d={ARMS.chinR} />]
+            : [<Arm key="l" u={u} d={ARMS.downL} />, <Arm key="r" u={u} d={ARMS.downR} />];
 
   return (
     <svg viewBox="0 0 120 124" width={size} height={(size * 124) / 120} aria-hidden="true" className="block overflow-visible">
+      <defs>
+        <radialGradient id={`${u}-body`} cx="38%" cy="30%" r="75%">
+          <stop offset="0" stopColor="#eaff9a" />
+          <stop offset="0.45" stopColor={LIME} />
+          <stop offset="1" stopColor="#7c9c14" />
+        </radialGradient>
+        <radialGradient id={`${u}-ball`} cx="35%" cy="30%" r="75%">
+          <stop offset="0" stopColor="#efff9e" />
+          <stop offset="0.5" stopColor={LIME} />
+          <stop offset="1" stopColor={LIME_DARK} />
+        </radialGradient>
+        <radialGradient id={`${u}-knob`} cx="35%" cy="30%" r="75%">
+          <stop offset="0" stopColor="#ffd2b5" />
+          <stop offset="0.5" stopColor={ORANGE} />
+          <stop offset="1" stopColor="#b8501c" />
+        </radialGradient>
+        <radialGradient id={`${u}-eye`} cx="40%" cy="30%" r="80%">
+          <stop offset="0.6" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#d9dfe8" />
+        </radialGradient>
+        <filter id={`${u}-soft`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2" /></filter>
+      </defs>
+      <ellipse cx="60" cy="117" rx="30" ry="5" fill="#000" opacity="0.32" filter={`url(#${u}-soft)`} />
       <g className={still ? undefined : IDLE[mood]}>
         {/* Antenna: the stopwatch button. */}
         <g className="tiko-antenna">
-          <path d="M60 36 Q57 22 64 12" fill="none" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
-          <circle cx="64" cy="11" r="6.5" fill={ORANGE} stroke={INK} strokeWidth="3" />
+          <path d="M60 36 Q57 22 64 12" fill="none" stroke={LIME_DARK} strokeWidth="4" strokeLinecap="round" />
+          <circle cx="64" cy="11" r="7" fill={`url(#${u}-knob)`} />
+          <ellipse cx="61.5" cy="8.5" rx="2.6" ry="1.8" fill="#ffffff" opacity="0.8" transform="rotate(-30 61.5 8.5)" />
         </g>
         {/* Feet, then arms, behind the body. */}
-        <ellipse cx="46" cy="109" rx="10" ry="6.5" fill={LIME} stroke={INK} strokeWidth="3" />
-        <ellipse cx="74" cy="109" rx="10" ry="6.5" fill={LIME} stroke={INK} strokeWidth="3" />
+        {[46, 74].map((x) => (
+          <g key={x}>
+            <ellipse cx={x} cy="111" rx="10.5" ry="6.5" fill={LIME_DARK} />
+            <ellipse cx={x} cy="109" rx="10" ry="6.5" fill={`url(#${u}-ball)`} />
+          </g>
+        ))}
         {mood !== "think" && arms}
-        <ellipse cx="60" cy="71" rx="36" ry="35" fill={LIME} stroke={INK} strokeWidth="3.5" />
-        <ellipse cx="45" cy="50" rx="11" ry="6" fill="#ffffff" opacity="0.35" transform="rotate(-25 45 50)" />
+        {/* Body: a soft underside, the shaded ball, a gloss highlight. */}
+        <ellipse cx="60" cy="74" rx="36" ry="35" fill="#5f7a0e" />
+        <ellipse cx="60" cy="71" rx="36" ry="35" fill={`url(#${u}-body)`} />
+        <ellipse cx="43" cy="48" rx="13" ry="7" fill="#ffffff" opacity="0.6" transform="rotate(-25 43 48)" filter={`url(#${u}-soft)`} />
+        <ellipse cx="41" cy="46" rx="5" ry="2.6" fill="#ffffff" opacity="0.8" transform="rotate(-25 41 46)" />
         <ellipse cx="34" cy="81" rx="5.5" ry="3.2" fill={ORANGE} opacity={mood === "giggle" ? 0.9 : 0.55} />
         <ellipse cx="86" cy="81" rx="5.5" ry="3.2" fill={ORANGE} opacity={mood === "giggle" ? 0.9 : 0.55} />
-        <Eyes mood={mood} />
+        <Eyes mood={mood} u={u} />
         <Brows mood={mood} />
         <Mouth mood={mood} />
         {mood === "think" && arms}

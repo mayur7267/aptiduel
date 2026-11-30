@@ -71,6 +71,9 @@ export const Play = ({ size = 18, ...rest }: IconProps) => (
 export const Home = (p: IconProps) => (
   <Icon {...p}><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></Icon>
 );
+export const Gamepad = (p: IconProps) => (
+  <Icon {...p}><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01" /><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59l-.6 6A3 3 0 0 0 5.08 18c.98 0 1.86-.48 2.42-1.27L8.6 15h6.8l1.1 1.73A3 3 0 0 0 21.9 14.6l-.6-6A4 4 0 0 0 17.32 5z" /></Icon>
+);
 export const Calendar = (p: IconProps) => (
   <Icon {...p}><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4" /><path d="M8 2v4" /><path d="M3 10h18" /></Icon>
 );

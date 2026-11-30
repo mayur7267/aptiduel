@@ -10,8 +10,8 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="19 November 2026"
-      lead="Apticks is a placement aptitude game for students: duels, a daily challenge and leaderboards, on the website and in the iPhone app. This page says what we collect, who can see it and how to remove it. It covers both."
+      updated="28 November 2026"
+      lead="Apticks is a placement aptitude game for students: duels, a daily challenge and leaderboards, on the website and in the iPhone and Android apps. This page says what we collect, who can see it and how to remove it. It covers all three."
     >
       <section className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5">
         <h2 className="font-display text-lg font-bold">The short version</h2>
@@ -33,7 +33,7 @@ export default function PrivacyPage() {
         <List>
           <li>
             <span className="font-semibold text-text">A guest account.</span> The first time you open Apticks we create an anonymous account with a random
-            ID. It lives in your browser or on your iPhone. If you clear your browser data or delete the app before saving your account, it can&apos;t be
+            ID. It lives in your browser or on your phone. If you clear your browser data or delete the app before saving your account, it can&apos;t be
             recovered.
           </li>
           <li>
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
             Daily or Story link, we note which kind of link it was. We never see who you sent it to or what you wrote.
           </li>
           <li>
-            <span className="font-semibold text-text">Daily reminders, if you turn them on in the app.</span> They are set on your iPhone itself; we
+            <span className="font-semibold text-text">Daily reminders, if you turn them on in the app.</span> They are set on your phone itself; we
             don&apos;t receive anything about them.
           </li>
           <li>
@@ -75,7 +75,7 @@ export default function PrivacyPage() {
         <P>
           We don&apos;t collect your location, contacts, photos, camera or microphone, health or payment information, and we don&apos;t use an advertising
           identifier. The website stores your guest session and a few preferences (like having seen the tour) in your browser&apos;s local storage; the app
-          stores them on your iPhone. We don&apos;t use advertising or analytics cookies.
+          stores them on your phone. We don&apos;t use advertising or analytics cookies.
         </P>
       </Section>
 

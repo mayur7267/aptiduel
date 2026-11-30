@@ -192,7 +192,7 @@ let sessionReady: Promise<void> | null = null;
 // is created on first use and kept in this browser.
 export function ensureSession() {
   sessionReady ??= (async () => {
-    const auth = supabase().auth;
+    const auth = (await supabase()).auth;
     const { data } = await auth.getSession();
     if (data.session) return;
     const { error } = await auth.signInAnonymously();
@@ -208,15 +208,43 @@ export function ensureSession() {
 // call starts a fresh guest.
 export function resetSession() {
   sessionReady = null;
+  clearHomeCache();
+}
+
+// The last home page this browser loaded, shown at once on the next visit
+// while the fresh one loads (home-client.tsx). Cleared whenever the
+// account on this browser changes.
+const HOME_CACHE = "apticks-home";
+export function readHomeCache<T>(): T | null {
+  try {
+    const raw = localStorage.getItem(HOME_CACHE);
+    return raw ? (JSON.parse(raw) as T) : null;
+  } catch {
+    return null;
+  }
+}
+export function writeHomeCache(value: unknown) {
+  try {
+    localStorage.setItem(HOME_CACHE, JSON.stringify(value));
+  } catch {
+    // Private mode or full storage: just no head start next time.
+  }
+}
+export function clearHomeCache() {
+  try {
+    localStorage.removeItem(HOME_CACHE);
+  } catch {
+    // Nothing to clear.
+  }
 }
 
 async function rpc<T>(fn: string, args?: Record<string, unknown>, retried = false): Promise<T> {
   await ensureSession();
-  const { data, error } = await supabase().rpc(fn, args);
+  const { data, error } = await (await supabase()).rpc(fn, args);
   // The account was deleted on another device: drop its session here
   // too and carry on as a fresh guest.
   if (error?.message === "This account was deleted." && !retried) {
-    await supabase().auth.signOut({ scope: "local" });
+    await (await supabase()).auth.signOut({ scope: "local" });
     resetSession();
     return rpc<T>(fn, args, true);
   }
@@ -419,7 +447,7 @@ export const api = {
   submitFeedback: (kind: "bug" | "idea" | "question", message: string, email: string | null, context: Record<string, unknown>) =>
     rpc<void>("submit_feedback", { p_kind: kind, p_message: message, p_email: email, p_platform: "web", p_context: context }),
   colleges: async () => {
-    const { data, error } = await supabase().from("colleges").select("id, name").order("name");
+    const { data, error } = await (await supabase()).from("colleges").select("id, name").order("name");
     if (error) throw new Error(error.message);
     return data as { id: number; name: string }[];
   },

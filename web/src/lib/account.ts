@@ -1,4 +1,4 @@
-import { api, ensureSession, resetSession } from "./api";
+import { api, clearHomeCache, ensureSession, resetSession } from "./api";
 import { supabase } from "./supabase";
 
 // A guest account lives only in this browser. Adding an email keeps the
@@ -14,7 +14,7 @@ function fail(error: { message: string } | null) {
 export const account = {
   get: async (): Promise<Account> => {
     await ensureSession();
-    const { data } = await supabase().auth.getSession();
+    const { data } = await (await supabase()).auth.getSession();
     const user = data.session?.user;
     return { guest: user?.is_anonymous ?? true, email: user?.email || null };
   },
@@ -22,34 +22,35 @@ export const account = {
   // Guest → saved account. The code goes to the new address.
   sendSaveCode: async (email: string) => {
     await ensureSession();
-    const { error } = await supabase().auth.updateUser({ email });
+    const { error } = await (await supabase()).auth.updateUser({ email });
     if (error && /already/i.test(error.message)) {
       throw new Error("That email already has an account. Sign in with it instead.");
     }
     fail(error);
   },
   confirmSaveCode: async (email: string, token: string) => {
-    const { error } = await supabase().auth.verifyOtp({ email, token, type: "email_change" });
+    const { error } = await (await supabase()).auth.verifyOtp({ email, token, type: "email_change" });
     fail(error);
     // A fresh token, so the server sees a saved account (friend duels).
-    fail((await supabase().auth.refreshSession()).error);
+    fail((await (await supabase()).auth.refreshSession()).error);
   },
 
   // Sign in to an account saved on another device. Only existing accounts.
   sendSignInCode: async (email: string) => {
-    const { error } = await supabase().auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+    const { error } = await (await supabase()).auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
     if (error && /signups not allowed|not found/i.test(error.message)) {
       throw new Error("No saved account uses that email.");
     }
     fail(error);
   },
   confirmSignInCode: async (email: string, token: string) => {
-    const { error } = await supabase().auth.verifyOtp({ email, token, type: "email" });
+    const { error } = await (await supabase()).auth.verifyOtp({ email, token, type: "email" });
     fail(error);
+    clearHomeCache(); // a different account now
   },
 
   signOut: async () => {
-    const { error } = await supabase().auth.signOut();
+    const { error } = await (await supabase()).auth.signOut();
     resetSession();
     fail(error);
   },
@@ -58,7 +59,7 @@ export const account = {
   // since the user it belongs to no longer exists.
   delete: async () => {
     await api.deleteMe();
-    await supabase().auth.signOut({ scope: "local" });
+    await (await supabase()).auth.signOut({ scope: "local" });
     resetSession();
   },
 };
