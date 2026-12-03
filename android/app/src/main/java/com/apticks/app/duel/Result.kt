@@ -186,7 +186,7 @@ class ResultModel(val duelId: String, private val api: Api, private val router: 
         val d = duel ?: return null
         if (d.mode != DuelMode.Daily) return null
         val grid = StoryData.grid(d) ?: return null
-        return dailyShareText(istToday(), d.me.correct, d.me.totalMs, grid, profile?.streak ?: 0, d.code)
+        return dailyShareText(istToday(), d.me.correct, d.me.totalMs, grid, profile?.streak ?: 0, d.code, d.subject ?: Subject.Aptitude)
     }
 
     // Counted in the background; a failed count never gets in the way.

@@ -48,6 +48,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -114,9 +115,11 @@ private const val INSET = 20f
 private const val GAP = 6f
 
 @Composable
-fun SubjectPlayCard(rating: Int, coding: SubjectRating?, english: SubjectRating?, tabsModifier: Modifier = Modifier, onPlay: (Subject) -> Unit) {
+fun SubjectPlayCard(rating: Int, coding: SubjectRating?, english: SubjectRating?, gk: SubjectRating?, tabsModifier: Modifier = Modifier, onPlay: (Subject) -> Unit) {
     val prefs = LocalContext.current.getSharedPreferences("apticks", Context.MODE_PRIVATE)
-    val tabs = SubjectTab.entries.filter { SHOW_COMING_SOON || !it.soon }
+    // GK says "coming soon" until the server has it (null rating).
+    val gkSoon = gk == null
+    val tabs = SubjectTab.entries.filter { it != SubjectTab.Gk || !gkSoon || SHOW_COMING_SOON }
     var tab by remember { mutableStateOf(SubjectTab.from(prefs.getString("apticks-subject", null))?.takeIf { it in tabs } ?: SubjectTab.Aptitude) }
     var lang by remember { mutableStateOf(CodeLang.from(prefs.getString("apticks-code-lang", null)) ?: CodeLang.C) }
     var under by remember { mutableStateOf<SubjectTab?>(null) }
@@ -145,12 +148,12 @@ fun SubjectPlayCard(rating: Int, coding: SubjectRating?, english: SubjectRating?
         SubjectTab.Aptitude -> QuickMatchCard(rating) { onPlay(Subject.Aptitude) }
         SubjectTab.Coding -> CodingCard(lang, coding, { onPlay(Subject.Coding) }) { lang = it; prefs.edit().putString("apticks-code-lang", it.raw).apply() }
         SubjectTab.English -> EnglishCard(english) { onPlay(Subject.English) }
-        SubjectTab.Gk -> SoonCard(t) { select(SubjectTab.Aptitude) }
+        SubjectTab.Gk -> if (gkSoon) SoonCard(t) { select(SubjectTab.Aptitude) } else GKCard(gk) { onPlay(Subject.Gk) }
     }
 
     Column {
         Row(tabsModifier.padding(horizontal = INSET.dp).zIndex(1f), horizontalArrangement = Arrangement.spacedBy(GAP.dp), verticalAlignment = Alignment.Bottom) {
-            tabs.forEach { t -> SubjectTabButton(t, t == tab, Modifier.weight(1f)) { select(t) } }
+            tabs.forEach { t -> SubjectTabButton(t, t == tab, t == SubjectTab.Gk && gkSoon, Modifier.weight(1f)) { select(t) } }
         }
         // Every subject's card sets the size: the tallest wins, so all four
         // cards are the same height and switching never jumps.
@@ -231,6 +234,10 @@ private fun look(t: SubjectTab) = when (t) {
     SubjectTab.Gk -> TabLook(hex("0e1a21"), GK_FILL, GK_EDGE, hex("1f3a48"), GK_ACCENT, GK_ACCENT.copy(alpha = 0.8f))
 }
 
+// GK once it's live: sky blue like its card.
+private fun look(t: SubjectTab, soon: Boolean) =
+    if (t == SubjectTab.Gk && !soon) TabLook(Theme.skyTint, Theme.sky, Theme.skyEdge, Theme.skyStrong, Theme.ink, Theme.sky) else look(t)
+
 // A tab's outline: rounded on top, and open at the bottom when stroked.
 private fun tabPath(w: Float, h: Float, c: Float, open: Boolean) = Path().apply {
     moveTo(0f, h)
@@ -243,8 +250,8 @@ private fun tabPath(w: Float, h: Float, c: Float, open: Boolean) = Path().apply 
 }
 
 @Composable
-private fun SubjectTabButton(tab: SubjectTab, on: Boolean, modifier: Modifier, action: () -> Unit) {
-    val l = look(tab)
+private fun SubjectTabButton(tab: SubjectTab, on: Boolean, soon: Boolean, modifier: Modifier, action: () -> Unit) {
+    val l = look(tab, soon)
     val k by animateFloatAsState(if (on) 1f else 0f, easeOut(RISE_SECONDS), label = "tab")
     Box(modifier.offset(y = (2 * k).dp)) {
         Column(
@@ -263,7 +270,7 @@ private fun SubjectTabButton(tab: SubjectTab, on: Boolean, modifier: Modifier, a
             Text(tab.glyph, style = mono(17f, color))
             Text(tab.label, style = ui(12f, Bold, color), maxLines = 1)
         }
-        if (tab.soon) Text("SOON", style = mono(8f, Theme.soft).copy(letterSpacing = 0.8.sp), modifier = Modifier.align(Alignment.TopEnd).offset(x = (-2).dp, y = (-8).dp)
+        if (soon) Text("SOON", style = mono(8f, Theme.soft).copy(letterSpacing = 0.8.sp), modifier = Modifier.align(Alignment.TopEnd).offset(x = (-2).dp, y = (-8).dp)
             .graphicsLayer { rotationZ = 6f }.background(Theme.ink, RoundedCornerShape(5.dp)).border(1.dp, Theme.lineStrong, RoundedCornerShape(5.dp)).padding(horizontal = 4.dp, vertical = 1.dp))
     }
 }
@@ -406,6 +413,43 @@ fun EnglishCard(english: SubjectRating?, onPlay: () -> Unit) {
     }
 }
 
+// GK, the fourth subject (0032_daily_subjects.sql): sky blue, rings like a
+// quiz buzzer's.
+private val GK_INK = hex("0b2a3a")
+
+@Composable
+fun GKCard(gk: SubjectRating?, onPlay: () -> Unit) {
+    val shape = Continuous(22.dp)
+    Column(
+        Modifier.fillMaxSize().plainPress(onClick = onPlay).sticker(22.dp, Theme.skyPop).background(Theme.sky, shape)
+            // Rings from the top corner, like a buzzer going off, inside the card only.
+            .drawBehind {
+                clipPath(continuousPath(size, 22.dp.toPx())) {
+                    val c = Offset(size.width - 24.dp.toPx(), 20.dp.toPx())
+                    for (i in 1 until 9) drawCircle(Theme.ink.copy(alpha = 0.05f), i * 34.dp.toPx(), c, style = Stroke(1.dp.toPx()))
+                }
+            }
+            .border(2.dp, Theme.skyEdge, shape).padding(16.dp),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                RatedTag("1V1 · GK")
+                Text("Quick Match", style = display(22f, Theme.ink))
+                Text("India, science, history, sport · 2 min", style = ui(13f, Medium, GK_INK))
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    SymbolIcon(Sym.globe, 12f, GK_INK.copy(alpha = 0.8f))
+                    Text(if (gk != null && gk.games > 0) "GK rating ${gk.rating}" else "A rating of its own", style = ui(12f, Bold, GK_INK.copy(alpha = 0.8f)))
+                }
+            }
+            PlayStamp(Theme.sky, Theme.skyPop)
+        }
+        Spacer(Modifier.weight(1f).heightIn(min = 12.dp))
+        Box(Modifier.fillMaxWidth().heightIn(min = 30.dp).background(Theme.ink.copy(alpha = 0.1f), Continuous(8.dp)).padding(horizontal = 10.dp), contentAlignment = Alignment.CenterStart) {
+            Text("Capitals · Polity · Science · Firsts", style = mono(12f, Theme.ink), maxLines = 1)
+        }
+    }
+}
+
 // GK until it's ready: what's coming, and a way back to play.
 @Composable
 fun SoonCard(tab: SubjectTab, onBack: () -> Unit) {
@@ -479,9 +523,40 @@ private fun LiveTag() {
     }
 }
 
-// A company's initials on its brand colour: "TCS", "HCL", "TM", "I".
+// Company logos come from the website (Links.SITE/logos/<slug>.png), not
+// the app, so one can be taken down without a new build. Loaded once per
+// launch; a failed load is tried again next time it's shown.
+object CompanyLogos {
+    private val images = java.util.concurrent.ConcurrentHashMap<String, androidx.compose.ui.graphics.ImageBitmap>()
+
+    fun cached(slug: String) = images[slug]
+
+    suspend fun load(slug: String): androidx.compose.ui.graphics.ImageBitmap? = images[slug] ?: kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        runCatching {
+            val c = java.net.URL("${com.apticks.app.domain.Links.SITE}/logos/$slug.png").openConnection() as java.net.HttpURLConnection
+            c.connectTimeout = 10_000; c.readTimeout = 10_000
+            try {
+                if (c.responseCode != 200) null
+                else c.inputStream.use { android.graphics.BitmapFactory.decodeStream(it) }?.asImageBitmap()
+            } finally { c.disconnect() }
+        }.getOrNull()?.also { images[slug] = it }
+    }
+}
+
+// A company's logo on white (a circle, or a tile 1.75× as wide), or until
+// it loads, its initials on its brand colour: "TCS", "HCL", "TM", "I".
 @Composable
-fun CompanyMark(company: Company, size: Float = 36f) {
+fun CompanyMark(company: Company, size: Float = 36f, wide: Boolean = false) {
+    val logo by androidx.compose.runtime.produceState(CompanyLogos.cached(company.slug), company.slug) { if (value == null) value = CompanyLogos.load(company.slug) }
+    val img = logo
+    if (img != null) {
+        val shape = if (wide) RoundedCornerShape((size * 0.28f).dp) else CircleShape
+        Box(Modifier.size(if (wide) (size * 1.75f).dp else size.dp, size.dp).background(Color.White, shape)
+            .padding(horizontal = (size * if (wide) 0.18f else 0.15f).dp, vertical = (size * if (wide) 0.22f else 0.15f).dp), contentAlignment = Alignment.Center) {
+            androidx.compose.foundation.Image(img, null, contentScale = androidx.compose.ui.layout.ContentScale.Fit, modifier = Modifier.fillMaxSize())
+        }
+        return
+    }
     val words = company.name.split(" ")
     val first = words.first()
     val initials = if (first.length <= 4 && first == first.uppercase()) first else words.take(2).mapNotNull { it.firstOrNull()?.toString() }.joinToString("")
@@ -541,7 +616,7 @@ fun CompanySheetContent(test: String?, onPick: (Company) -> Unit) {
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Row(verticalAlignment = Alignment.Top) {
-                            CompanyMark(c)
+                            CompanyMark(c, wide = true)
                             Spacer(Modifier.weight(1f))
                             if (mine) Chip("Your test", Theme.violet, Theme.violetTint, 10f)
                         }
@@ -552,5 +627,7 @@ fun CompanySheetContent(test: String?, onPick: (Company) -> Unit) {
                 if (row.size == 1) Spacer(Modifier.weight(1f))
             }
         }
+        Text("Not affiliated with these companies. Logos belong to their owners.", style = ui(11f, color = Theme.muted),
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth())
     }
 }

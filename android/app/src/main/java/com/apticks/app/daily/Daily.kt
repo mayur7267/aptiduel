@@ -33,7 +33,14 @@ import com.apticks.app.design.Theme
 import com.apticks.app.design.display
 import com.apticks.app.design.rise
 import com.apticks.app.design.ui
+import com.apticks.app.domain.DailyRow
+import com.apticks.app.domain.DailyToday
 import com.apticks.app.domain.Duel
+import com.apticks.app.domain.Subject
+import com.apticks.app.design.TodaySheet
+import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.style.TextAlign
 import com.apticks.app.domain.clock
 import com.apticks.app.domain.untilIstMidnight
 import com.apticks.app.net.Api
@@ -55,11 +62,20 @@ class DailyModel(private val api: Api, private val router: AppRouter) {
         private set
     var error by mutableStateOf<String?>(null)
         private set
+    // Daily set (0032): every subject's Daily and the puzzle. null on an
+    // older server, which has the one Aptitude Daily above.
+    var today by mutableStateOf<DailyToday?>(null)
+        private set
+    var opening by mutableStateOf<Subject?>(null)
+        private set
 
     val finished get() = duel?.me?.finished == true
 
     suspend fun load() {
         try {
+            val t = api.dailyToday()
+            if (t != null) { today = t; error = null; return }
+            today = null
             if (api.me().quests.daily == 0) { duel = null; ready = true }
             else {
                 // Finished today: asking again returns that run, it doesn't make one.
@@ -78,6 +94,18 @@ class DailyModel(private val api: Api, private val router: AppRouter) {
     }
 
     fun open() { duel?.let { router.open(Screen.Result(it.id)) } }
+
+    // A row of Daily set: your result if you've played it, else the run.
+    suspend fun open(row: DailyRow) {
+        val id = row.duelId
+        if (row.done && id != null) return router.open(Screen.Result(id))
+        if (opening != null) return
+        opening = row.subject
+        try { router.open(Screen.Duel(api.dailyChallenge(row.subject).duelId)) } catch (e: CancellationException) { throw e } catch (e: Exception) { error = e.message }
+        opening = null
+    }
+
+    fun openPuzzle() { today?.let { router.open(Screen.DailyPuzzle(it.puzzle.game)) } }
 }
 
 @Composable
@@ -88,10 +116,19 @@ fun DailyView(model: DailyModel, router: AppRouter) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(horizontal = 16.dp).padding(top = 8.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)) {
             Logo()
-            Text("Daily Challenge", style = display(24f))
+            val today = model.today
+            if (today == null) Text("Daily Challenge", style = display(24f))
             val e = model.error
             when {
                 e != null -> ErrorNote(e) { scope.launch { model.load() } }
+                today != null -> {
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Bottom) {
+                        Tiko(TikoMood.Wave, 58f)
+                        Text("Four subjects and a puzzle. Five questions each, easy to hard, the same for everyone. One try each.", style = ui(14f, color = Theme.muted))
+                    }
+                    TodaySheet(today, untilIstMidnight(Date()), model.opening, { row -> scope.launch { model.open(row) } }, { model.openPuzzle() })
+                    Text("Any one Daily keeps your streak alive.", style = ui(13f, color = Theme.faint), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                }
                 model.duel != null || model.ready -> Card(model)
                 else -> Spinner("Opening today's challenge")
             }

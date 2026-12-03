@@ -50,6 +50,8 @@ class AppContainer(context: Context) {
         is Screen.Campus -> "campus link ${s.id}"
         Screen.Streak -> "streak tower"
         is Screen.Game -> "game ${s.game.name}"
+        is Screen.DailyPuzzle -> "daily puzzle ${s.game.name}"
+        Screen.Sprint -> "sprint"
         null -> "${router.tab.name.lowercase()} tab"
     }
 }

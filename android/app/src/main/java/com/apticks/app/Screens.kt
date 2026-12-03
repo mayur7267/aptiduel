@@ -19,6 +19,8 @@ import com.apticks.app.domain.Me
 @Composable fun ProfileTab(c: AppContainer) = com.apticks.app.profile.ProfileView(c, c.profile, c.account)
 @Composable fun FlowScreen(s: Screen, c: AppContainer) = when (s) {
     is Screen.Game -> com.apticks.app.games.GameScreen(s.game) { c.router.close() }
+    is Screen.DailyPuzzle -> com.apticks.app.games.DailyPuzzleHost(s.game, c.api, c.router)
+    Screen.Sprint -> com.apticks.app.daily.SprintView(androidx.compose.runtime.remember { com.apticks.app.daily.SprintModel(c.api, c.router) })
     Screen.Streak -> com.apticks.app.home.StreakTowerView(androidx.compose.runtime.remember { com.apticks.app.home.StreakTowerModel(c.api, c.router) })
     is Screen.Matchmaking -> com.apticks.app.duel.MatchmakingView(androidx.compose.runtime.remember { com.apticks.app.duel.MatchmakingModel(s.company, com.apticks.app.domain.Subject.Aptitude, c.api, c.router) })
     is Screen.SubjectMatch -> com.apticks.app.duel.MatchmakingView(androidx.compose.runtime.remember { com.apticks.app.duel.MatchmakingModel(null, s.subject, c.api, c.router) })

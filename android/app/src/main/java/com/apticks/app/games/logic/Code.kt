@@ -26,8 +26,8 @@ sealed interface CodeStep {
 object CodeQuestions {
     private class Raw(val lines: List<String>, val ask: Int, val label: String, val answer: Int, val traps: List<Int>, val tip: String)
 
-    private fun r(lo: Int, hi: Int) = Random.nextInt(lo, hi + 1)
-    private fun coin() = Random.nextBoolean()
+    private fun r(lo: Int, hi: Int) = Dice.nextInt(lo, hi + 1)
+    private fun coin() = Dice.nextBoolean()
     private const val P = "printf(\"%d\", "
 
     // Each template makes a fresh snippet, its answer, the usual mistakes
@@ -47,7 +47,7 @@ object CodeQuestions {
             val a = r(2, 5); val limit = r(30, 120)
             var x = a; var steps = 0; val path = mutableListOf(a)
             while (x < limit) { x *= 2; steps++; path.add(x) }
-            val askX = Random.nextDouble() < 0.4
+            val askX = Dice.nextDouble() < 0.4
             Raw(listOf("int x = $a;", "int steps = 0;", "while (x < $limit) {", "  x = x * 2;", "  steps++;", "}", "$P${if (askX) "x" else "steps"});"),
                 6, if (askX) "x = ?" else "steps = ?", if (askX) x else steps,
                 if (askX) listOf(x / 2, x * 2, limit) else listOf(steps + 1, steps - 1, x),
@@ -80,7 +80,7 @@ object CodeQuestions {
         },
         // Smallest or largest in an array.
         {
-            val arr = listOf(r(1, 9), r(10, 19), r(20, 29), r(30, 39)).shuffled()
+            val arr = listOf(r(1, 9), r(10, 19), r(20, 29), r(30, 39)).shuffled(Dice)
             val isMin = coin()
             val best = if (isMin) arr.min() else arr.max()
             Raw(listOf("int arr[] = {${arr.joinToString(", ")}};", "int best = arr[0];", "for (int i = 1; i < 4; i++)",
@@ -144,7 +144,7 @@ object CodeQuestions {
             val a = r(5, 15); var b = r(3, 15)
             if (b == a) b = a - 2
             val ops = listOf(Triple("&", a and b, "& keeps the bits on in both"), Triple("|", a or b, "| keeps the bits on in either"), Triple("^", a xor b, "^ keeps the bits on in just one"))
-            val (op, v, why) = ops.random()
+            val (op, v, why) = ops.random(Dice)
             fun bin(x: Int) = Integer.toBinaryString(x).padStart(4, '0')
             Raw(listOf("int a = $a, b = $b;", "int c = a $op b;", "${P}c);"),
                 2, "c = ?", v, ops.map { it.second } + (a + b),
@@ -160,16 +160,16 @@ object CodeQuestions {
         },
         // String length.
         {
-            val w = listOf("TIKO", "CODE", "DUEL", "HOSTEL", "PLACEMENT", "CAMPUS", "APTITUDE", "RESUME").random()
+            val w = listOf("TIKO", "CODE", "DUEL", "HOSTEL", "PLACEMENT", "CAMPUS", "APTITUDE", "RESUME").random(Dice)
             Raw(listOf("char s[] = \"$w\";", "int n = 0;", "while (s[n] != '\\0')", "  n++;", "${P}n);"),
                 4, "n = ?", w.length, listOf(w.length + 1, w.length - 1, w.length * 2),
                 "n counts letters until the hidden '\\0' at the end: ${w.length}.")
         },
         // Count one letter in a word.
         {
-            val w = listOf("EXCELLENT", "PEPPER", "BANANA", "COMMITTEE", "ASSESS", "PARALLEL", "SUCCESS", "TOMORROW").random()
+            val w = listOf("EXCELLENT", "PEPPER", "BANANA", "COMMITTEE", "ASSESS", "PARALLEL", "SUCCESS", "TOMORROW").random(Dice)
             val counts = w.groupingBy { it }.eachCount()
-            val ch = counts.filter { it.value >= 2 }.keys.random()
+            val ch = counts.filter { it.value >= 2 }.keys.random(Dice)
             val n = counts.getValue(ch)
             Raw(listOf("char s[] = \"$w\";", "int c = 0;", "for (int i = 0; s[i]; i++)", "  if (s[i] == '$ch') c++;", "${P}c);"),
                 4, "c = ?", n, listOf(n + 1, n - 1, w.length),
@@ -186,7 +186,7 @@ object CodeQuestions {
         },
         // Arrays start at 0.
         {
-            val a = (2..19).shuffled().take(5)
+            val a = (2..19).shuffled(Dice).take(5)
             val i = r(1, 2)
             val v = a[i] + a[i + 1]
             Raw(listOf("int a[] = {${a.joinToString(", ")}};", "int i = $i;", "${P}a[i] + a[i+1]);"),
@@ -245,7 +245,7 @@ object CodeQuestions {
         },
         // Pointer steps through an array.
         {
-            val a = (2..30).shuffled().take(5)
+            val a = (2..30).shuffled(Dice).take(5)
             val off = r(1, 2); val add = r(1, 2)
             val v = a[off + add]
             Raw(listOf("int a[] = {${a.joinToString(", ")}};", "int *p = a + $off;", "$P*(p + $add));"),
@@ -287,7 +287,7 @@ object CodeQuestions {
         // Euclid's GCD.
         {
             val g = r(2, 9)
-            var pair = listOf(2 to 3, 3 to 4, 3 to 5, 4 to 5, 2 to 5, 5 to 7, 3 to 7, 4 to 7, 5 to 6).random()
+            var pair = listOf(2 to 3, 3 to 4, 3 to 5, 4 to 5, 2 to 5, 5 to 7, 3 to 7, 4 to 7, 5 to 6).random(Dice)
             if (coin()) pair = pair.second to pair.first
             val a = g * pair.first; val b = g * pair.second
             Raw(listOf("int a = $a, b = $b;", "while (b != 0) {", "  int t = a % b;", "  a = b;", "  b = t;", "}", "${P}a);"),
@@ -296,7 +296,7 @@ object CodeQuestions {
         },
         // Count divisors.
         {
-            val n = listOf(12, 16, 18, 20, 24, 28, 30, 36).random()
+            val n = listOf(12, 16, 18, 20, 24, 28, 30, 36).random(Dice)
             val divs = (1..n).filter { n % it == 0 }
             Raw(listOf("int n = $n, c = 0;", "for (int i = 1; i <= n; i++)", "  if (n % i == 0)", "    c++;", "${P}c);"),
                 4, "c = ?", divs.size, listOf(divs.size - 2, divs.size + 1, n / 2),
@@ -334,7 +334,7 @@ object CodeQuestions {
         },
         // A 2D array.
         {
-            val v = (1..9).shuffled().take(6)
+            val v = (1..9).shuffled(Dice).take(6)
             val m = listOf(v.subList(0, 3), v.subList(3, 6))
             val c1 = r(0, 2); val c0 = r(0, 2)
             val ans = m[1][c1] + m[0][c0]
@@ -347,14 +347,14 @@ object CodeQuestions {
     val count get() = templates.size
 
     fun question(i: Int? = null): CodeQuestion {
-        val raw = templates[i ?: Random.nextInt(templates.size)]()
+        val raw = templates[i ?: Dice.nextInt(templates.size)]()
         val opts = mutableListOf(raw.answer)
-        for (t in raw.traps.shuffled()) if (opts.size < 4 && t !in opts && t >= 0) opts.add(t)
+        for (t in raw.traps.shuffled(Dice)) if (opts.size < 4 && t !in opts && t >= 0) opts.add(t)
         while (opts.size < 4) {
-            val t = raw.answer + listOf(-3, -2, -1, 1, 2, 3, 4).random()
+            val t = raw.answer + listOf(-3, -2, -1, 1, 2, 3, 4).random(Dice)
             if (t >= 0 && t !in opts) opts.add(t)
         }
-        return CodeQuestion(raw.lines, raw.ask, raw.label, raw.answer, opts.shuffled(), raw.tip)
+        return CodeQuestion(raw.lines, raw.ask, raw.label, raw.answer, opts.shuffled(Dice), raw.tip)
     }
 
     // A whole 5-minute run: plenty of code questions (templates cycle,
@@ -363,14 +363,14 @@ object CodeQuestions {
     fun run(count: Int = 40, forceGate: Boolean = false): List<CodeStep> {
         val order = mutableListOf<Int>()
         while (order.size < count) {
-            val next = templates.indices.shuffled().toMutableList()
+            val next = templates.indices.shuffled(Dice).toMutableList()
             if (order.isNotEmpty() && next.first() == order.last()) { val t = next[0]; next[0] = next[next.size - 1]; next[next.size - 1] = t }
             order += next
         }
         val steps = order.take(count).map<Int, CodeStep> { CodeStep.Code(question(it)) }.toMutableList()
-        val roll = Random.nextDouble()
+        val roll = Dice.nextDouble()
         val gates = if (roll < 0.4) 0 else if (roll < 0.8) 1 else 2
-        for (at in (2 until minOf(10, count)).shuffled().take(gates)) steps[at] = CodeStep.Gates(GatePuzzle.make(Random.nextInt(0, 3)))
+        for (at in (2 until minOf(10, count)).shuffled(Dice).take(gates)) steps[at] = CodeStep.Gates(GatePuzzle.make(Dice.nextInt(0, 3)))
         if (forceGate) steps[0] = CodeStep.Gates(GatePuzzle.make(1))
         return steps
     }

@@ -75,6 +75,8 @@ import com.apticks.app.design.continuousPath
 import com.apticks.app.design.easeInOut
 import com.apticks.app.design.easeOut
 import com.apticks.app.design.mono
+import com.apticks.app.design.Bold
+import com.apticks.app.domain.Subject
 import com.apticks.app.design.plainPress
 import com.apticks.app.design.rememberHaptics
 import com.apticks.app.design.rememberWallClock
@@ -95,7 +97,7 @@ private fun copyFor(p: OnboardingModel.Page) = when (p) {
     OnboardingModel.Page.Challenge -> Copy("CHALLENGES", "Challenge your friends", "Send a link on WhatsApp. You both get the same 5 questions, and whoever plays second races the other's run.")
     OnboardingModel.Page.Climb -> Copy("YOUR RATING", "Climb from Fresher to Architect", "Each subject has its own rating. Win duels to climb, keep a daily streak going and top your college leaderboard.")
     OnboardingModel.Page.Name -> Copy("ABOUT YOU", "What should friends call you?", "It's shown on challenges and leaderboards. You can change it any time in Profile.")
-    OnboardingModel.Page.Ready -> Copy("READY", "You're all set!", "Your first duel is one tap away. Tiko will be right there with you.")
+    OnboardingModel.Page.Ready -> Copy("READY", "You're all set!", "Pick what you're good at. Your first three duels in it are easy ones.")
 }
 
 // Clips the sides only, so a neighbour's Tiko never peeks in; the top
@@ -243,12 +245,14 @@ private fun Page(p: OnboardingModel.Page, progress: Float, w: Float, h: Float, s
             KineticText(copy.title, start)
             Text(copy.body, style = ui(16f, color = Theme.muted).copy(lineHeight = (16f * 1.21f + 3f).sp), modifier = Modifier.graphicsLayer { alpha = bodyAlpha })
         }
-        // Room for the controls laid over the bottom (dots, button, link).
-        Spacer(Modifier.height(CONTROLS_H.dp))
+        // Room for the controls laid over the bottom (dots, button, link;
+        // the last page's four subjects are taller).
+        Spacer(Modifier.height((if (p == OnboardingModel.Page.Ready) READY_CONTROLS_H else CONTROLS_H).dp))
     }
 }
 
 private const val CONTROLS_H = 152f
+private const val READY_CONTROLS_H = 262f
 
 @Composable
 private fun Controls(model: OnboardingModel, progress: Float, modifier: Modifier) {
@@ -257,19 +261,25 @@ private fun Controls(model: OnboardingModel, progress: Float, modifier: Modifier
         PageDots(progress, OnboardingModel.Page.entries.size)
         model.error?.let { Text(it, style = ui(13f, color = Theme.redSoft), textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
         if (model.isLast) {
-            val t by rememberWallClock()
-            val k = ((sin(t * 2.4) + 1) / 2).toFloat()
-            Box(Modifier.drawWithContent {
-                // A soft glow that breathes in and out.
-                val r = (10 + 12 * k) * density
-                drawIntoGlow(this, Theme.lime.copy(alpha = 0.18f + 0.27f * k), r)
-                drawContent()
-            }) {
-                PressButton({ scope.launch { model.finish(OnboardingModel.Exit.Play) } }, fill = Theme.lime, foreground = Theme.ink, pop = Theme.limePop, radius = 18.dp, height = 60.dp, font = ui(17f, Heavy)) {
-                    SymbolIcon(Sym.bolt, 17f, Theme.ink)
-                    Text("Find my first match", style = ui(17f, Heavy, Theme.ink))
+            // Pick what you're good at: one tap starts that duel (the first
+            // three in every subject are easy).
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            Text("PICK YOUR FIRST DUEL", style = mono(11f, Theme.faint).copy(letterSpacing = 1.4.sp))
+            val pick = { s: Subject ->
+                // Home opens on that subject's tab from now on.
+                ctx.getSharedPreferences("apticks", android.content.Context.MODE_PRIVATE).edit().putString("apticks-subject", s.raw).apply()
+                scope.launch { model.finish(OnboardingModel.Exit.Play(s)) }
+                Unit
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SubjectButton(Subject.Aptitude, Modifier.weight(1f), pick)
+                    SubjectButton(Subject.Coding, Modifier.weight(1f), pick)
                 }
-                Shine(Modifier.matchParentSizeFix())
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SubjectButton(Subject.English, Modifier.weight(1f), pick)
+                    SubjectButton(Subject.Gk, Modifier.weight(1f), pick)
+                }
             }
             Box(Modifier.height(30.dp).plainPress { scope.launch { model.finish(OnboardingModel.Exit.Explore) } }, contentAlignment = Alignment.Center) {
                 Text("Explore home first", style = ui(15f, Semibold, Theme.muted))
@@ -292,6 +302,27 @@ private fun Controls(model: OnboardingModel, progress: Float, modifier: Modifier
                 else Text(" ", style = ui(15f, Semibold, Theme.muted))
             }
         }
+    }
+}
+
+// One of the four subjects for the first duel, in its colour.
+@Composable
+private fun SubjectButton(s: Subject, modifier: Modifier, onPick: (Subject) -> Unit) {
+    val look = com.apticks.app.design.SubjectLook.of(s)
+    val minutes = when (s) { Subject.Coding -> "4 min"; Subject.Gk -> "2 min"; else -> "3 min" }
+    Box(modifier) {
+        PressButton({ onPick(s) }, fill = look.fill, foreground = Theme.ink, pop = look.pop, radius = 16.dp, height = 62.dp) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(30.dp).background(Theme.ink.copy(alpha = 0.12f), androidx.compose.foundation.shape.RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
+                    Text(look.glyph, style = mono(if (s == Subject.Coding) 11f else 15f, Theme.ink, Heavy))
+                }
+                Column(Modifier.weight(1f)) {
+                    Text(s.label, style = ui(16f, Heavy, Theme.ink), maxLines = 1, softWrap = false)
+                    Text(if (s == Subject.Aptitude) "Most popular" else minutes, style = ui(11f, Bold, Theme.ink.copy(alpha = 0.7f)), maxLines = 1, softWrap = false)
+                }
+            }
+        }
+        if (s == Subject.Aptitude) Shine(Modifier.matchParentSizeFix())
     }
 }
 

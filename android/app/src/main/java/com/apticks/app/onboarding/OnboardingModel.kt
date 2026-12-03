@@ -8,6 +8,7 @@ import com.apticks.app.core.AppTab
 import com.apticks.app.core.OnboardingState
 import com.apticks.app.core.Screen
 import com.apticks.app.domain.College
+import com.apticks.app.domain.Subject
 import com.apticks.app.net.Api
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -88,13 +89,18 @@ class OnboardingModel(private val api: Api, private val router: AppRouter, priva
         }
     }
 
-    enum class Exit { Play, Explore, SignIn }
+    sealed interface Exit {
+        // The subject the newcomer picked for their first duel.
+        data class Play(val subject: Subject) : Exit
+        data object Explore : Exit
+        data object SignIn : Exit
+    }
 
     suspend fun finish(exit: Exit) {
         if (exit != Exit.SignIn) saveProfile()
         onboarding.finish()
         when (exit) {
-            Exit.Play -> router.open(Screen.Matchmaking(null))
+            is Exit.Play -> router.open(if (exit.subject == Subject.Aptitude) Screen.Matchmaking(null) else Screen.SubjectMatch(exit.subject))
             Exit.Explore -> router.tab = AppTab.Home
             Exit.SignIn -> router.tab = AppTab.Profile
         }

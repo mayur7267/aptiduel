@@ -27,6 +27,11 @@ val COMPANIES = listOf(
     Company("hexaware", "Hexaware", "Numerical, verbal and reasoning", "🟠", "#e65100"),
     Company("mphasis", "Mphasis", "Quant, logical and verbal", "🟣", "#4a148c"),
     Company("deloitte", "Deloitte", "Numerical, logical and verbal", "🟢", "#006064"),
+    Company("ltimindtree", "LTIMindtree", "Quant, logical and verbal", "🔵", "#0b3b8c"),
+    Company("ibm", "IBM", "Cognitive and abstract reasoning", "🔵", "#1f70c1"),
+    Company("zoho", "Zoho", "Puzzles, reasoning and maths", "🔴", "#e42527"),
+    Company("virtusa", "Virtusa", "Quant, analytical and verbal", "🟢", "#5a2d82"),
+    Company("persistent", "Persistent", "Numerical, reasoning and verbal", "🟠", "#fd5f07"),
 )
 
 fun company(named: String?) = COMPANIES.firstOrNull { it.name == named }
@@ -139,12 +144,14 @@ fun inviteShareText(name: String, code: String, subject: Subject = Subject.Aptit
     Subject.English -> "$name challenged you to an English duel on Apticks. Same 5 questions for both of you: vocabulary, grammar and usage. About 3 minutes, no sign-up: ${Links.challenge(code)}"
     Subject.Coding -> "$name challenged you to a coding duel on Apticks. Same 5 short programs for both of you: say what each one prints, in C, C++, Java, Python or pseudocode. About 4 minutes, no sign-up: ${Links.challenge(code)}"
     Subject.Aptitude -> "$name challenged you to an aptitude duel on Apticks. Same 5 placement questions for both of you, about 3 minutes, no sign-up: ${Links.challenge(code)}"
+    Subject.Gk -> "$name challenged you to a GK duel on Apticks. Same 5 general knowledge questions for both of you: India, science, history, sport. About 2 minutes, no sign-up: ${Links.challenge(code)}"
 }
 
 fun liveInviteText(name: String, code: String, subject: Subject = Subject.Aptitude) = when (subject) {
     Subject.English -> "$name wants a live English duel with you on Apticks: the same 5 questions at the same time, vocabulary, grammar and usage. About 3 minutes. Join here: ${Links.challenge(code)}"
     Subject.Coding -> "$name wants a live coding duel with you on Apticks: the same 5 short programs at the same time, say what each one prints. C, C++, Java, Python or pseudocode, about 4 minutes. Join here: ${Links.challenge(code)}"
     Subject.Aptitude -> "$name wants to duel you live on Apticks: the same 5 placement aptitude questions at the same time, about 3 minutes. Join here: ${Links.challenge(code)}"
+    Subject.Gk -> "$name wants a live GK duel with you on Apticks: the same 5 general knowledge questions at the same time. About 2 minutes. Join here: ${Links.challenge(code)}"
 }
 
 fun challengeShareText(name: String, correct: Int, ms: Int, code: String, subject: Subject = Subject.Aptitude): String {
@@ -152,14 +159,17 @@ fun challengeShareText(name: String, correct: Int, ms: Int, code: String, subjec
         Subject.Aptitude -> "5 placement aptitude questions, 3 minutes"
         Subject.Coding -> "5 short programs, say what each one prints, 4 minutes"
         Subject.English -> "5 English questions on vocabulary and grammar, 3 minutes"
+        Subject.Gk -> "5 general knowledge questions, 2 minutes"
     }
     return "$name scored $correct/5 in ${clock(ms)} on Apticks. Think you can beat that? $what: ${Links.challenge(code)}"
 }
 
-fun dailyShareText(day: String, correct: Int, totalMs: Int, grid: List<Boolean>, streak: Int, code: String): String {
-    val lines = mutableListOf("Apticks Daily · ${shortDay(day)}", "${answerGrid(grid)}  $correct/5 · ${clock(totalMs)}")
+fun dailyShareText(day: String, correct: Int, totalMs: Int, grid: List<Boolean>, streak: Int, code: String, subject: Subject = Subject.Aptitude): String {
+    val name = if (subject == Subject.Aptitude) "" else "${subject.label} "
+    val what = when (subject) { Subject.Aptitude -> "placement"; Subject.Coding -> "coding"; Subject.English -> "English"; Subject.Gk -> "GK" }
+    val lines = mutableListOf("Apticks ${name}Daily · ${shortDay(day)}", "${answerGrid(grid)}  $correct/5 · ${clock(totalMs)}")
     if (streak >= 2) lines += "🔥 $streak-day streak"
-    lines += listOf("", "Same 5 placement questions for everyone today. Can you beat me? ${Links.daily(code)}")
+    lines += listOf("", "Same 5 $what questions for everyone today. Can you beat me? ${Links.daily(code)}")
     return lines.joinToString("\n")
 }
 

@@ -405,16 +405,19 @@ object SubjectLines {
         Subject.Coding -> "You race through the same 5 short programs, starting together: say what each one prints. Fast and right wins. About 4 minutes."
         Subject.English -> "You race through the same 5 English questions, starting together: vocabulary, grammar and usage. Fast and right wins. About 3 minutes."
         Subject.Aptitude -> "You race through the same 5 placement questions, starting together. Fast and right wins. About 3 minutes."
+        Subject.Gk -> "You race through the same 5 general knowledge questions, starting together: India, science, history, sport. Fast and right wins. About 2 minutes."
     }
     fun intro(s: Subject) = when (s) {
         Subject.Coding -> "5 short programs: say what each one prints. About 4 minutes. No sign-up. Just tap play."
         Subject.English -> "5 English questions: vocabulary, grammar and usage. About 3 minutes. No sign-up. Just tap play."
         Subject.Aptitude -> "5 placement-style questions. About 3 minutes. No sign-up. Just tap play."
+        Subject.Gk -> "5 general knowledge questions: India, science, history, sport. About 2 minutes. No sign-up. Just tap play."
     }
     fun points(s: Subject) = when (s) {
         Subject.Coding -> "C, C++, Java, Python or pseudocode"
         Subject.English -> "Vocabulary, grammar, usage"
         Subject.Aptitude -> "Quant and reasoning"
+        Subject.Gk -> "India, science, history, sport"
     }
 }
 

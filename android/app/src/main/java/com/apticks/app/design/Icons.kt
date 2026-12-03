@@ -6,6 +6,10 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.automirrored.rounded.Message
 import androidx.compose.material.icons.rounded.SportsEsports
+import androidx.compose.material.icons.rounded.ContentCut
+import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.Inventory2
+import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.AccountBalance
 import androidx.compose.material.icons.rounded.AddReaction
 import androidx.compose.material.icons.rounded.Apartment
@@ -108,6 +112,10 @@ object Sym {
     val xmark = Icons.Rounded.Close
     val reaction = Icons.Rounded.AddReaction
     val gamepad = Icons.Rounded.SportsEsports
+    val scissors = Icons.Rounded.ContentCut
+    val people = Icons.Rounded.Groups
+    val box = Icons.Rounded.Inventory2
+    val globe = Icons.Rounded.Public
 }
 
 // Image(systemName:).font(.system(size:)): a symbol drawn at about the

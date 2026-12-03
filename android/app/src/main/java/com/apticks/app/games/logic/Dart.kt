@@ -33,7 +33,7 @@ enum class DartHit(val points: Int, val label: String) {
 }
 
 object DartQuestions {
-    private fun r(lo: Int, hi: Int) = Random.nextInt(lo, hi + 1)
+    private fun r(lo: Int, hi: Int) = Dice.nextInt(lo, hi + 1)
 
     // Ten questions, getting a little harder as the round goes on.
     fun round(count: Int = 10): List<DartQuestion> {
@@ -41,7 +41,7 @@ object DartQuestions {
         val hard = listOf(::percent, ::multiply, ::divide, ::root, ::interest, ::fraction, ::speed)
         val out = mutableListOf<DartQuestion>()
         while (out.size < count) {
-            val q = (if (out.size < 4) easy else hard).random()()
+            val q = (if (out.size < 4) easy else hard).random(Dice)()
             if (out.none { it.prompt == q.prompt }) out.add(q)
         }
         return out
@@ -55,7 +55,7 @@ object DartQuestions {
         var tries = 0
         while (out.size < count) {
             tries++
-            val q = hard.random()()
+            val q = hard.random(Dice)()
             if (prompts.add(q.prompt) || tries > 200) out.add(q)
         }
         return out
@@ -63,7 +63,7 @@ object DartQuestions {
 
     // A round number comfortably past the answer: 1.35 to 2.4 times it.
     private fun lineEnd(answer: Double): Double {
-        val raw = answer * Random.nextDouble(1.35, 2.4)
+        val raw = answer * Dice.nextDouble(1.35, 2.4)
         val mag = 10.0.pow(floor(log10(max(raw, 1.0))))
         for (step in listOf(1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0)) if (step * mag >= raw) return step * mag
         return 10 * mag
@@ -72,7 +72,7 @@ object DartQuestions {
     fun n(x: Double) = if (Math.rint(x) == x) x.toLong().toString() else String.format(java.util.Locale.US, "%.1f", x)
 
     private fun percent(): DartQuestion {
-        val p = listOf(5, 12, 15, 18, 22, 25, 35, 45, 60, 75, 85).random()
+        val p = listOf(5, 12, 15, 18, 22, 25, 35, 45, 60, 75, 85).random(Dice)
         val base = r(6, 49) * 20
         val a = (p * base) / 100.0
         val ten = base / 10.0
@@ -88,7 +88,7 @@ object DartQuestions {
     }
 
     private fun fraction(): DartQuestion {
-        val (num, den) = listOf(1 to 3, 2 to 3, 3 to 4, 3 to 8, 5 to 8, 2 to 5, 4 to 5, 5 to 6, 7 to 8).random()
+        val (num, den) = listOf(1 to 3, 2 to 3, 3 to 4, 3 to 8, 5 to 8, 2 to 5, 4 to 5, 5 to 6, 7 to 8).random(Dice)
         val base = r(4, 40) * den * 3
         val a = (base * num).toDouble() / den
         return DartQuestion("$num/$den of $base", "", a, lineEnd(a), "$base ÷ $den = ${n(base.toDouble() / den)}, × $num = ${n(a)}.")
@@ -116,7 +116,7 @@ object DartQuestions {
 
     private fun divide(): DartQuestion {
         val d = r(3, 9); val q = r(24, 140)
-        val total = d * q + Random.nextInt(0, d)
+        val total = d * q + Dice.nextInt(0, d)
         val a = total.toDouble() / d
         return DartQuestion("$total ÷ $d", "", a, lineEnd(a), "$d × $q = ${d * q}, so it's just over $q: ${n(Math.round(a * 10) / 10.0)}.")
     }
@@ -129,7 +129,7 @@ object DartQuestions {
     }
 
     private fun interest(): DartQuestion {
-        val p = r(4, 30) * 500; val rate = listOf(4, 5, 6, 8, 10, 12).random(); val t = r(2, 5)
+        val p = r(4, 30) * 500; val rate = listOf(4, 5, 6, 8, 10, 12).random(Dice); val t = r(2, 5)
         val a = (p * rate * t) / 100.0
         return DartQuestion("Simple interest: ₹$p, $rate% for $t yrs", "₹", a, lineEnd(a), "$rate% of $p is ${n(p * rate / 100.0)} a year, × $t = ₹${n(a)}.")
     }
@@ -153,9 +153,9 @@ fun snapAim(f: Double, lineMax: Double): Double {
 object DartBot {
     fun guess(q: DartQuestion): Double {
         // Box-Muller: an error of about 6% of the line, now and then 15%.
-        val u1 = Random.nextDouble(0.0001, 1.0); val u2 = Random.nextDouble()
+        val u1 = Dice.nextDouble(0.0001, 1.0); val u2 = Dice.nextDouble()
         val z = sqrt(-2 * ln(u1)) * cos(2 * Math.PI * u2)
-        val spread = if (Random.nextDouble() < 0.15) 0.15 else 0.055
+        val spread = if (Dice.nextDouble() < 0.15) 0.15 else 0.055
         return min(max(q.answer + z * spread * q.lineMax, 0.0), q.lineMax)
     }
 }

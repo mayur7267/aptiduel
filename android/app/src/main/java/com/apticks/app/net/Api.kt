@@ -30,6 +30,13 @@ import com.apticks.app.domain.StreakInfo
 import com.apticks.app.domain.Subject
 import com.apticks.app.domain.SubjectRatings
 import com.apticks.app.domain.AnswerResult
+import com.apticks.app.domain.DailyToday
+import com.apticks.app.domain.PuzzleGame
+import com.apticks.app.domain.PuzzleInfo
+import com.apticks.app.domain.SprintAnswer
+import com.apticks.app.domain.SprintBoard
+import com.apticks.app.domain.SprintState
+import com.apticks.app.domain.SprintSubject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -239,6 +246,25 @@ class Api(context: Context) {
         if (subject == Subject.Aptitude) rpc("quick_match") else rpc("quick_match", params("p_subject" to subject.raw))
     suspend fun companyMatch(company: String): MatchStart = rpc("company_match", params("p_company" to company))
     suspend fun dailyChallenge(): DuelRef = rpc("daily_challenge")
+
+    // Today's Dailies, one per subject (0032_daily_subjects.sql); null on an
+    // older server, which has only the one Aptitude Daily.
+    suspend fun dailyToday(): DailyToday? = try { rpc<DailyToday>("daily_today") } catch (e: AppError) {
+        if (e.message?.contains("Could not find the function") == true) null else throw e
+    }
+    // Today's Daily in a subject. Aptitude uses the original call.
+    suspend fun dailyChallenge(subject: Subject): DuelRef =
+        if (subject == Subject.Aptitude) rpc("daily_challenge") else rpc("daily_challenge", params("p_subject" to subject.raw))
+    // The Daily Puzzle: today's game and board, and posting your score (the first one counts).
+    suspend fun dailyPuzzle(): PuzzleInfo = rpc("daily_puzzle")
+    suspend fun submitPuzzle(game: PuzzleGame, score: Int): PuzzleInfo =
+        rpc("daily_puzzle_submit", params("p_game" to game.name.lowercase(), "p_score" to maxOf(0, score)))
+    // Sprint: three minutes, as many as you can, a weekly board. A null choice is a skip.
+    suspend fun sprintStart(subject: SprintSubject): SprintState = rpc("sprint_start", params("p_subject" to subject.raw))
+    suspend fun sprintAnswer(runId: String, idx: Int, choice: Int?): SprintAnswer =
+        rpc("sprint_answer", params("p_run_id" to runId, "p_idx" to idx, "p_choice" to choice))
+    suspend fun sprintFinish(runId: String): SprintState = rpc("sprint_finish", params("p_run_id" to runId))
+    suspend fun sprintBoard(subject: SprintSubject): SprintBoard = rpc("sprint_board", params("p_subject" to subject.raw))
     suspend fun duel(id: String): Duel = rpc("get_duel", params("p_duel_id" to id))
     suspend fun nextQuestion(duelId: String): QuestionView {
         val obj = json.parseToJsonElement(call("next_question", params("p_duel_id" to duelId))).jsonObject

@@ -119,22 +119,22 @@ data class GatePuzzle(
                 fun attach(o: Open, child: Int) { if (o.left) raw[o.parent].l = child else raw[o.parent].r = child }
                 for (k in 1 until st.boxes) {
                     val shallow = open.minOf { it.depth }
-                    val ok = open.filter { it.depth <= 2 && (it.depth == shallow || Math.random() < 0.35) }
-                    val o = (ok.ifEmpty { open.filter { it.depth <= 2 } }).random()
+                    val ok = open.filter { it.depth <= 2 && (it.depth == shallow || Dice.nextDouble() < 0.35) }
+                    val o = (ok.ifEmpty { open.filter { it.depth <= 2 } }).random(Dice)
                     open.remove(o)
                     raw.add(Raw(true))
                     attach(o, raw.size - 1)
                     open += listOf(Open(raw.size - 1, true, o.depth + 1), Open(raw.size - 1, false, o.depth + 1))
                 }
                 for (o in open) { raw.add(Raw(false)); attach(o, raw.size - 1) }
-                val nodes: List<GateNode> = raw.map { if (it.isBox) GateNode.Box(it.l, it.r) else GateNode.Input(Math.random() < 0.5) }
+                val nodes: List<GateNode> = raw.map { if (it.isBox) GateNode.Box(it.l, it.r) else GateNode.Input(Dice.nextDouble() < 0.5) }
                 val ins = nodes.filterIsInstance<GateNode.Input>().map { it.on }
                 if (ins.all { it == ins[0] }) continue // all 1s or all 0s is no puzzle
                 val boxes = raw.indices.filter { raw[it].isBox }
-                val sockets = nodes.indices.shuffled().take(st.sockets).sorted()
-                val gates = if (st.boxes == 2) listOf(GatePiece.And, GatePiece.Or).shuffled() else boxes.map { if (Math.random() < 0.5) GatePiece.And else GatePiece.Or }
+                val sockets = nodes.indices.shuffled(Dice).take(st.sockets).sorted()
+                val gates = if (st.boxes == 2) listOf(GatePiece.And, GatePiece.Or).shuffled(Dice) else boxes.map { if (Dice.nextDouble() < 0.5) GatePiece.And else GatePiece.Or }
                 if (GatePiece.And !in gates || GatePiece.Or !in gates) continue
-                val notAt = (0 until st.sockets).shuffled().take(st.nots).toSet()
+                val notAt = (0 until st.sockets).shuffled(Dice).take(st.nots).toSet()
                 val solution: List<GatePiece?> = gates + (0 until st.sockets).map { if (it in notAt) GatePiece.Not else null }
                 val p = GatePuzzle(nodes, boxes, sockets, emptyList(), solution)
                 if (!p.lit(solution)) continue
@@ -142,7 +142,7 @@ data class GatePuzzle(
                 val count = p.solutions(ands, st.nots)
                 // Lit must mean every gate is in: no way to light it with a NOT left over.
                 val fewer = (0 until st.nots).any { p.solutions(ands, it) > 0 }
-                if (!fewer && (count == 1 || (attempt > 400 && count <= 2))) return p.copy(pieces = solution.filterNotNull().shuffled())
+                if (!fewer && (count == 1 || (attempt > 400 && count <= 2))) return p.copy(pieces = solution.filterNotNull().shuffled(Dice))
             }
         }
     }

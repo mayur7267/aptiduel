@@ -77,8 +77,8 @@ data class LockPuzzle(val digits: Int, val clues: List<LockClue>, val code: List
             val easy = level <= 1
             val maxClues = if (len == 3) 4 else 5
             while (true) {
-                val code = (0..9).shuffled().take(len)
-                val pool = all.shuffled().take(400).map { g -> val (r, m) = score(code, g); LockClue(g, r, m) }
+                val code = (0..9).shuffled(Dice).take(len)
+                val pool = all.shuffled(Dice).take(400).map { g -> val (r, m) = score(code, g); LockClue(g, r, m) }
                     .filter { it.right + it.moved < len } // never give the code away
                 val nothing = pool.filter { it.right + it.moved == 0 }
                 val onePlaced = pool.filter { it.right == 1 && it.moved == 0 }
@@ -111,7 +111,7 @@ data class LockPuzzle(val digits: Int, val clues: List<LockClue>, val code: List
                     if (code.all { it in shown } && answers(all, rest) == 1) clues = rest.toMutableList()
                 }
                 if (clues.size !in 3..maxClues) continue
-                return LockPuzzle(len, clues.shuffled(), code, keysOf(clues))
+                return LockPuzzle(len, clues.shuffled(Dice), code, keysOf(clues))
             }
         }
     }

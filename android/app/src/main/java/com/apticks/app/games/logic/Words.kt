@@ -22,7 +22,7 @@ data class WordSlice(val chunks: List<String>, val cut: List<Boolean>, val why: 
             }
         }
 
-        fun round(count: Int = bank.size): List<WordSlice> = bank.shuffled().take(count)
+        fun round(count: Int = bank.size): List<WordSlice> = bank.shuffled(Dice).take(count)
 
         private val raw = listOf(
         "The twins | returned | [back] | to the hostel | at 9 pm | [in the night]" to "Returned already means came back, and 9 pm is already night.",

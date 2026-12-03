@@ -15,8 +15,8 @@ android {
         applicationId = "com.apticks.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.3"
+        versionCode = 3
+        versionName = "1.5"
     }
 
     // Play upload key lives outside the repo (~/Apticks-keys). Without it, release falls back to the debug key.

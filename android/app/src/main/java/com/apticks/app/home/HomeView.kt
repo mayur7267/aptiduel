@@ -216,12 +216,16 @@ private fun Content(
                         Goal.Action.Quick -> router.open(Screen.Matchmaking(null))
                         Goal.Action.Friend -> model.startChallenge()
                     }
-                })
+                },
+                today = model.today, openingDaily = model.openingDaily,
+                onDailyRow = { row -> scope.launch { model.openDaily(row) } },
+                onPuzzle = { model.openPuzzle() },
+                onOpenSheet = { router.tab = AppTab.Daily })
         }
         Column(Modifier.rise(0.07), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("PLAY", style = mono(12f, Theme.faint).copy(letterSpacing = 1.6.sp))
             Box(Modifier.tourTarget("quick", c.tour)) {
-                SubjectPlayCard(me.rating, model.subjects?.coding, model.subjects?.english, Modifier.tourTarget("subjects", c.tour)) { s ->
+                SubjectPlayCard(me.rating, model.subjects?.coding, model.subjects?.english, model.subjects?.gk, Modifier.tourTarget("subjects", c.tour)) { s ->
                     router.open(if (s == Subject.Aptitude) Screen.Matchmaking(null) else Screen.SubjectMatch(s))
                 }
             }
@@ -229,6 +233,7 @@ private fun Content(
                 FriendTile(me, model.busy, Modifier.weight(1f).fillMaxHeight().tourTarget("challenge", c.tour)) { model.startChallenge() }
                 CompanyTile(model.drive.drive?.company, Modifier.weight(1f).fillMaxHeight().tourTarget("company", c.tour), onCompanies)
             }
+            if (model.today != null) SprintCard(Modifier.rise(0.1)) { router.open(Screen.Sprint) }
             // A challenge from before, or one a friend didn't join live.
             model.latestChallenge(now)?.takeIf { !it.finished }?.let { YourTurn(it) { router.open(Screen.Duel(it.id)) } }
         }

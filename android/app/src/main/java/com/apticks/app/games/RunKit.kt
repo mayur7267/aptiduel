@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.verticalScroll
 import com.apticks.app.design.Bold
 import com.apticks.app.design.Heavy
 import com.apticks.app.design.Semibold
@@ -116,8 +117,11 @@ private fun Modifier.blockTaps() = clickable(MutableInteractionSource(), indicat
 // The card before a timed run: rules, Tiko's score, START.
 @Composable
 fun RunIntro(title: String, rules: List<Pair<String, String>>, tikoLine: String, best: String?, ready: Boolean, start: () -> Unit, icon: @Composable () -> Unit) {
+    val daily = LocalDailyPuzzle.current
     Box(Modifier.fillMaxSize().background(Theme.ink.copy(alpha = 0.92f)).blockTaps(), contentAlignment = Alignment.Center) {
         Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            if (daily != null) Text("DAILY PUZZLE · SAME FOR ALL · ONE TRY", style = mono(12f, Theme.ink, Heavy).copy(letterSpacing = androidx.compose.ui.unit.TextUnit(0.8f, androidx.compose.ui.unit.TextUnitType.Sp)),
+                modifier = Modifier.graphicsLayer { rotationZ = -3f }.clay(com.apticks.app.design.Theme.sky, 10.dp, 3.dp).padding(horizontal = 12.dp, vertical = 6.dp))
             Box(Modifier.graphicsLayer { rotationZ = -6f }) { icon() }
             Text(title, style = display(30f, Theme.text, Heavy))
             Column(Modifier.fillMaxWidth().clay(Theme.surface, 20.dp, 5.dp, gloss = false).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -139,8 +143,11 @@ fun RunOver(score: Int, tiko: Int, tikoLine: String, stats: List<Triple<String, 
     val won = score > tiko
     val stamp = remember { Animatable(0f) }
     LaunchedEffect(Unit) { delay(150); stamp.animateTo(1f, swiftSpring(0.35, 0.5)) }
+    // Today's Daily Puzzle: one try, so the end card is the day's board.
+    val daily = LocalDailyPuzzle.current
     Box(Modifier.fillMaxSize().background(Theme.ink.copy(alpha = 0.92f)).blockTaps(), contentAlignment = Alignment.Center) {
-        Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        // Scrolls when the day's board makes it taller than the screen.
+        Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Text(
                 "TIME'S UP!", style = display(34f, Theme.ink, Heavy),
                 modifier = Modifier.graphicsLayer {
@@ -160,8 +167,13 @@ fun RunOver(score: Int, tiko: Int, tikoLine: String, stats: List<Triple<String, 
             }
             if (newBest) Text("NEW BEST RUN", style = mono(13f, Theme.ink, Heavy), modifier = Modifier.graphicsLayer { rotationZ = -4f }.clay(Sun, 10.dp, 3.dp).padding(horizontal = 12.dp, vertical = 6.dp))
             else if (best != null) Text(best, style = ui(13f, Semibold, Theme.muted))
-            ClayButton("Play again", again, height = 56.dp)
-            ClayButton("Done", done, color = Theme.raised, foreground = Theme.text, height = 50.dp, size = 16f)
+            if (daily != null) {
+                DailyRunResult(score, daily)
+                ClayButton("Back to Daily set", daily.backToSheet, height = 56.dp)
+            } else {
+                ClayButton("Play again", again, height = 56.dp)
+                ClayButton("Done", done, color = Theme.raised, foreground = Theme.text, height = 50.dp, size = 16f)
+            }
         }
     }
 }

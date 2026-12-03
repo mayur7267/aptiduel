@@ -243,20 +243,14 @@ fun BotIcon(size: Float = 20f, color: Color = Theme.text) = SvgFigure(BOT_SVG, M
 
 // MARK: Subject rating tiles
 
-object SubjectLook {
-    data class Look(val glyph: String, val fill: Color, val edge: Color)
-    fun of(s: Subject) = when (s) {
-        Subject.Aptitude -> Look("Σ", Theme.lime, Theme.limeEdge)
-        Subject.Coding -> Look("</>", Theme.violet, hex("8676e6"))
-        Subject.English -> Look("Aa", Theme.orange, hex("d4683a"))
-    }
-}
+// SubjectLook (each subject's colours) is in SubjectLook.kt.
 
 // A player's rating in each subject, side by side, in the subjects' colours.
 @Composable
 fun SubjectRatingTiles(ratings: SubjectRatings, selected: Subject? = null, mine: Boolean = false, onSelect: ((Subject) -> Unit)? = null) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Subject.entries.forEach { s ->
+        // GK once the server has it.
+        Subject.entries.filter { it != Subject.Gk || ratings.gkLive }.forEach { s ->
             val r = ratings[s]
             val played = (r?.games ?: 0) > 0
             val on = selected == s

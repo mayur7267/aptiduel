@@ -90,7 +90,7 @@ class SeatPuzzle(val people: List<SeatPerson>, val clues: List<SeatClue>, val so
             val total = all.size / n
             val people = names.take(n).mapIndexed { i, s -> SeatPerson(i, s) }
             while (true) {
-                val arrangement = (0 until n).shuffled()
+                val arrangement = (0 until n).shuffled(Dice)
                 val pos = IntArray(n)
                 arrangement.forEachIndexed { seat, person -> pos[person] = seat }
                 val pool = pool(pos, arrangement, n, level)
@@ -109,7 +109,7 @@ class SeatPuzzle(val people: List<SeatPerson>, val clues: List<SeatClue>, val so
                     val rest = clues.filter { it != c }
                     if (count(all, n, rest) == 1) clues = rest.toMutableList()
                 }
-                return SeatPuzzle(people, clues.shuffled(), arrangement)
+                return SeatPuzzle(people, clues.shuffled(Dice), arrangement)
             }
         }
 
@@ -134,7 +134,7 @@ class SeatPuzzle(val people: List<SeatPerson>, val clues: List<SeatClue>, val so
                 val l = arrangement[(pos[a] + 1) % n]; val r = arrangement[(pos[a] + n - 1) % n]
                 if (l != r) facts.add(SeatClue.Between(a, minOf(l, r), maxOf(l, r)))
             }
-            facts.shuffle()
+            facts.shuffle(Dice)
             val tier = if (level <= 1) 0 else if (level <= 3) 1 else 2
             if (tier >= 1) facts.removeAll { it is SeatClue.Between }
             if (tier == 2) facts.removeAll { it is SeatClue.NextTo }
@@ -143,7 +143,7 @@ class SeatPuzzle(val people: List<SeatPerson>, val clues: List<SeatClue>, val so
             val nots = facts.filter { it is SeatClue.NotNextTo }
             return when (tier) {
                 0 -> plain + twisty + nots
-                1 -> (plain + twisty).shuffled() + nots
+                1 -> (plain + twisty).shuffled(Dice) + nots
                 else -> twisty + nots + plain
             }
         }

@@ -242,6 +242,12 @@ fun GoalsPage(me: Me, busy: HomeAction?, onAction: (Goal.Action) -> Unit, modifi
 fun TodayDeck(
     me: Me, now: Date, busy: HomeAction?, drive: DriveModel, tour: TourState, page: TodayPage, onPage: (TodayPage) -> Unit,
     onDaily: () -> Unit, onCalendar: () -> Unit, onGoal: (Goal.Action) -> Unit,
+    // Daily set (0032), shown instead of the one Daily when there is one.
+    today: com.apticks.app.domain.DailyToday? = null,
+    openingDaily: com.apticks.app.domain.Subject? = null,
+    onDailyRow: (com.apticks.app.domain.DailyRow) -> Unit = {},
+    onPuzzle: () -> Unit = {},
+    onOpenSheet: () -> Unit = {},
 ) {
     val pager = rememberPagerState(initialPage = page.ordinal) { 3 }
     val scope = rememberCoroutineScope()
@@ -269,7 +275,7 @@ fun TodayDeck(
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 val testDetail = when (val s = drive.stage) { is Drive.Stage.Upcoming -> "${s.days}d"; Drive.Stage.Today -> "today"; else -> null }
                 listOf(
-                    Triple(TodayPage.Daily, "Daily", null as String?) to (me.quests.daily == 0),
+                    Triple(TodayPage.Daily, "Daily", today?.let { "${it.filled}/5" }) to (me.quests.daily == 0),
                     Triple(TodayPage.Goals, "Goals", "${me.goalsDone}/${me.goals.size}") to false,
                     Triple(TodayPage.Test, "Test", testDetail) to (drive.stage == Drive.Stage.HowDidItGo),
                 ).forEach { (t, dot) ->
@@ -289,7 +295,10 @@ fun TodayDeck(
         }
         // Pages a screen wide (less the margins), 24 apart, as tall as the tallest.
         val pages: List<@Composable (Modifier) -> Unit> = listOf(
-            { m -> DailyPage(me, now, busy, onDaily, onCalendar, m.tourTarget("daily", tour)) },
+            { m ->
+                if (today != null) SheetPage(today, now, openingDaily, onDailyRow, onPuzzle, onOpenSheet, m.tourTarget("daily", tour))
+                else DailyPage(me, now, busy, onDaily, onCalendar, m.tourTarget("daily", tour))
+            },
             { m -> GoalsPage(me, busy, onGoal, m.tourTarget("goals", tour)) },
             { m -> TestPage(drive, m) },
         )

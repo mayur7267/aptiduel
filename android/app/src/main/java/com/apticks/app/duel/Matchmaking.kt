@@ -114,6 +114,7 @@ class MatchmakingModel(val company: Company?, val subject: Subject = Subject.Apt
             Subject.Coding -> listOf("Looking for coders near your rating", "Checking recent runs", "Picking 5 programs on 5 topics")
             Subject.English -> listOf("Looking for players near your English rating", "Checking recent runs", "Picking 5 questions on 5 topics")
             Subject.Aptitude -> listOf("Looking for players near your rating", "Checking recent runs", "Lining up a fair match")
+            Subject.Gk -> listOf("Looking for players near your GK rating", "Checking recent runs", "Picking 5 questions on 5 topics")
         }
         return lines[statusIndex % lines.size]
     }

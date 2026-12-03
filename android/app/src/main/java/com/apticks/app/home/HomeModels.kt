@@ -58,6 +58,11 @@ class HomeModel(private val api: Api, val router: AppRouter, val streak: StreakS
         private set
     var subjects by mutableStateOf<SubjectRatings?>(null)
         private set
+    // Daily set (0032): null on an older server (one Aptitude Daily).
+    var today by mutableStateOf<com.apticks.app.domain.DailyToday?>(null)
+        private set
+    var openingDaily by mutableStateOf<Subject?>(null)
+        private set
     var error by mutableStateOf<String?>(null)
         private set
     var busy by mutableStateOf<HomeAction?>(null)
@@ -77,8 +82,10 @@ class HomeModel(private val api: Api, val router: AppRouter, val streak: StreakS
         val d = async { api.myDuels(8) }
         val b = async { api.leaderboard(BoardScope.College, 5, Subject.Aptitude) }
         val s = async { runCatching { api.mySubjects() }.getOrNull() }
+        val t = async { runCatching { api.dailyToday() }.getOrNull() }
         test.await()
         s.await()?.let { subjects = it }
+        t.await()?.let { today = it }
         try {
             val newMe = m.await()
             val newDuels = d.await()
@@ -116,8 +123,27 @@ class HomeModel(private val api: Api, val router: AppRouter, val streak: StreakS
         if (busy != null) return
         busy = HomeAction.Daily
         error = null
-        try { router.open(Screen.Duel(api.dailyChallenge().duelId)) } catch (e: CancellationException) { throw e } catch (e: Exception) { error = e.message }
+        // With Daily set, "the Daily" is your Daily (the subject you play most).
+        try {
+            val t = today
+            router.open(Screen.Duel((if (t != null) api.dailyChallenge(t.main) else api.dailyChallenge()).duelId))
+        } catch (e: CancellationException) { throw e } catch (e: Exception) { error = e.message }
         busy = null
+    }
+
+    // A tile of Daily set: your result if you've played it, else the run.
+    suspend fun openDaily(row: com.apticks.app.domain.DailyRow) {
+        val id = row.duelId
+        if (row.done && id != null) return router.open(Screen.Result(id))
+        if (openingDaily != null) return
+        openingDaily = row.subject
+        try { router.open(Screen.Duel(api.dailyChallenge(row.subject).duelId)) } catch (e: CancellationException) { throw e } catch (e: Exception) { error = e.message }
+        openingDaily = null
+    }
+
+    fun openPuzzle() {
+        val t = today ?: return
+        router.open(Screen.DailyPuzzle(t.puzzle.game))
     }
 
     // Your newest challenge link, while it can still be accepted (7 days).

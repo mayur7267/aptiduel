@@ -23,24 +23,24 @@ object SubjectSerializer : KSerializer<Subject> {
 
 @Serializable(with = SubjectSerializer::class)
 enum class Subject(val raw: String, val label: String) {
-    Aptitude("aptitude", "Aptitude"), Coding("coding", "Coding"), English("english", "English");
+    Aptitude("aptitude", "Aptitude"), Coding("coding", "Coding"), English("english", "English"), Gk("gk", "GK");
 
     // "Coding Quick Match", or just "Quick Match" for Aptitude.
     val quickMatchName get() = if (this == Aptitude) "Quick Match" else "$label Quick Match"
     val ratingLabel get() = if (this == Aptitude) "Rating" else "$label rating"
-    val duelPhrase get() = when (this) { Aptitude -> "an aptitude duel"; Coding -> "a coding duel"; English -> "an English duel" }
+    val duelPhrase get() = when (this) { Aptitude -> "an aptitude duel"; Coding -> "a coding duel"; English -> "an English duel"; Gk -> "a GK duel" }
 
     companion object { fun from(raw: String?) = entries.firstOrNull { it.raw == raw } ?: Aptitude }
 }
 
-// The four binder tabs on Home. GK is shown as coming soon.
+// The four binder tabs on Home. GK shows once the server has it
+// (SubjectRatings.gk); until then its tab says coming soon.
 enum class SubjectTab(val raw: String, val label: String, val glyph: String, val subject: Subject?) {
     Aptitude("aptitude", "Aptitude", "Σ", Subject.Aptitude),
     Coding("coding", "Coding", "</>", Subject.Coding),
     English("english", "English", "Aa", Subject.English),
-    Gk("gk", "GK", "?", null);
+    Gk("gk", "GK", "?", Subject.Gk);
 
-    val soon get() = subject == null
     companion object { fun from(raw: String?) = entries.firstOrNull { it.raw == raw } }
 }
 
@@ -59,14 +59,20 @@ data class CodeSet(val c: String, val cpp: String, val java: String, val python:
 data class SubjectRating(val rating: Int, val games: Int)
 
 @Serializable
-data class SubjectRatings(val aptitude: SubjectRating, val coding: SubjectRating, val english: SubjectRating? = null) {
-    operator fun get(s: Subject) = when (s) { Subject.Aptitude -> aptitude; Subject.Coding -> coding; Subject.English -> english }
+data class SubjectRatings(
+    val aptitude: SubjectRating, val coding: SubjectRating, val english: SubjectRating? = null,
+    val gk: SubjectRating? = null, // null before 0032_daily_subjects.sql: GK isn't live yet
+) {
+    operator fun get(s: Subject) = when (s) { Subject.Aptitude -> aptitude; Subject.Coding -> coding; Subject.English -> english; Subject.Gk -> gk }
+
+    // Whether the server has GK.
+    val gkLive get() = gk != null
 
     companion object {
         // One rating across subjects, for show: each subject's rating
         // weighted by the games played in it.
         fun overall(r: SubjectRatings?, aptitude: Int): Int {
-            val played = listOfNotNull(r?.aptitude, r?.coding, r?.english).filter { it.games > 0 }
+            val played = listOfNotNull(r?.aptitude, r?.coding, r?.english, r?.gk).filter { it.games > 0 }
             val games = played.sumOf { it.games }
             if (games == 0) return aptitude
             return Math.round(played.sumOf { (it.rating * it.games).toDouble() } / games).toInt()

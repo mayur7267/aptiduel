@@ -37,6 +37,8 @@ sealed interface Screen {
     data class Campus(val id: Int) : Screen // a college's campus link: join its board
     data object Streak : Screen // your Streak Tower
     data class Game(val game: com.apticks.app.games.MiniGame) : Screen // a solo mind game against Tiko
+    data class DailyPuzzle(val game: com.apticks.app.domain.PuzzleGame) : Screen // today's Daily Puzzle: seeded, one try
+    data object Sprint : Screen // three minutes, as many as you can
 }
 
 // One presented flow. Its screen changes in place (matchmaking → duel →

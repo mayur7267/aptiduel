@@ -47,6 +47,13 @@ object Theme {
     val redSoft = hex("ff8f9b")
     val redTint = hex("3a1e28")
     val cyan = hex("5ce1e6")
+    val sky = hex("6cc7ff")
+    val skySoft = hex("b5e3ff")
+    val skyTint = hex("10222c")
+    val skyStrong = hex("1f4a61")
+    val skyEdge = hex("3d9fd1")
+    val skyPop = hex("1f5f80")
+    val sun = hex("ffd66b")
 
     val pop = hex("2b3247") // default sticker shadow
     val meRow = hex("161d10")
