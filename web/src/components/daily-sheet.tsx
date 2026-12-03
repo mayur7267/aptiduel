@@ -120,8 +120,6 @@ export function TodaySheet({
       style={{ animationDelay: "140ms" }}
       className="sticker relative isolate flex flex-col gap-3 overflow-hidden rounded-[22px] border-2 border-line-strong bg-[repeating-linear-gradient(0deg,transparent_0_31px,rgb(255_255_255/0.025)_31px_32px),linear-gradient(160deg,#1a2030_0%,#131824_80%)] p-[18px] [--pop:#0b0e17] motion-safe:animate-rise sm:p-[22px]"
     >
-      {/* The sheet's red margin rule, like exam paper. */}
-      <span aria-hidden="true" className="absolute inset-y-0 left-[13px] w-px bg-red/25 sm:left-[15px]" />
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <h2 id="sheet-title" className="font-display text-[20px] leading-tight font-bold sm:text-[22px]">

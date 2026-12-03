@@ -13,8 +13,17 @@ export const COMPANIES = [
   { slug: "hexaware",      name: "Hexaware",       blurb: "Numerical, verbal and reasoning",     emoji: "🟠", mark: "Hx", color: "#e65100" },
   { slug: "mphasis",       name: "Mphasis",        blurb: "Quant, logical and verbal",           emoji: "🟣", mark: "Mp", color: "#4a148c" },
   { slug: "deloitte",      name: "Deloitte",       blurb: "Numerical, logical and verbal",       emoji: "🟢", mark: "D", color: "#006064" },
+  { slug: "ltimindtree",   name: "LTIMindtree",    blurb: "Quant, logical and verbal",           emoji: "🔵", mark: "LTI", color: "#0b3b8c" },
+  { slug: "ibm",           name: "IBM",            blurb: "Cognitive and abstract reasoning",    emoji: "🔵", mark: "IBM", color: "#1f70c1" },
+  { slug: "zoho",          name: "Zoho",           blurb: "Puzzles, reasoning and maths",        emoji: "🔴", mark: "Z", color: "#e42527" },
+  { slug: "virtusa",       name: "Virtusa",        blurb: "Quant, analytical and verbal",        emoji: "🟢", mark: "V", color: "#5a2d82" },
+  { slug: "persistent",    name: "Persistent",     blurb: "Numerical, reasoning and verbal",     emoji: "🟠", mark: "P", color: "#fd5f07" },
 ] as const;
 
 export type Company = (typeof COMPANIES)[number];
+
+// Each company's logo, in /public/logos (from Wikimedia Commons), shown on
+// the website only. The iOS app keeps letter badges (App Review 5.2.1).
+export const companyLogo = (slug: string) => `/logos/${slug}.svg`;
 
 export const companyBySlug = (slug: string): Company | null => COMPANIES.find((c) => c.slug === slug) ?? null;

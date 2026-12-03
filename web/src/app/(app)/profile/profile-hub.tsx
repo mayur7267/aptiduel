@@ -107,7 +107,7 @@ export function ProfileHub() {
               detail={saved ? (acct?.email ?? "Saved") : "Keep your rating on any device"}
               onClick={() => setSheet("account")}
             />
-            <Row icon="🏢" title="Practise for a company" detail="11 companies · TCS, Infosys, Cognizant, etc." onClick={() => setSheet("practice")} />
+            <Row icon="🏢" title="Practise for a company" detail={`${COMPANIES.length} companies · TCS, Infosys, Zoho, etc.`} onClick={() => setSheet("practice")} />
             <Row icon="?" title="Help & contact" detail="Questions, bugs and ideas" href="/support" />
             <Row icon="✋" title="Privacy policy" detail="What we collect and why" href="/privacy" />
           </div>
