@@ -27,7 +27,7 @@ public struct CrackLockView: View {
     @State private var runStart = Date()
     static let hintsPerRun = 2
     @State private var hints = hintsPerRun
-    @State private var crossed: Set<Int> = [] // the 0-9 notepad
+    @State private var crossed: Set<Int> = [] // the notepad (clue digits)
     @State private var cleared = 0
     @State private var confetti = 0
     @State private var newBest = false
@@ -59,7 +59,7 @@ public struct CrackLockView: View {
             hud
             if let puzzle {
                 lock(puzzle)
-                notepad
+                notepad(puzzle)
                 clues(puzzle)
                 Button(open ? "OPEN! 🔓" : "UNLOCK 🔑", action: unlock)
                     .buttonStyle(ClayButtonStyle(color: Theme.lime))
@@ -115,9 +115,9 @@ public struct CrackLockView: View {
                 .zIndex(0)
             VStack(spacing: 8) {
                 HStack(spacing: 10) {
-                    ForEach(0..<p.digits, id: \.self) { i in dial(i, width: dialW) }
+                    ForEach(0..<p.digits, id: \.self) { i in dial(i, p, width: dialW) }
                 }
-                Text(nudge ?? "No digit repeats").font(.mono(11, .heavy))
+                Text(nudge ?? "Only numbers from the clues · no repeats").font(.mono(11, .heavy))
                     .foregroundStyle(nudge == nil ? Color(hex: "6b4a0e") : Theme.red)
             }
             .padding(.vertical, 16)
@@ -131,15 +131,15 @@ public struct CrackLockView: View {
         .transition(.asymmetric(insertion: .scale(scale: 0.8).combined(with: .opacity), removal: .opacity))
     }
 
-    private func dial(_ i: Int, width: CGFloat) -> some View {
+    private func dial(_ i: Int, _ p: LockPuzzle, width: CGFloat) -> some View {
         let d = dials[i], locked = fixed.contains(i)
         return VStack(spacing: 2) {
-            Text("\((d + 9) % 10)").font(.mono(16, .bold)).foregroundStyle(Theme.faint.opacity(0.7))
+            Text("\(p.step(d, -1))").font(.mono(16, .bold)).foregroundStyle(Theme.faint.opacity(0.7))
             Text("\(d)")
                 .font(.display(40, .heavy)).foregroundStyle(locked ? Self.gold : Theme.text)
                 .contentTransition(.numericText())
                 .frame(height: 46)
-            Text("\((d + 1) % 10)").font(.mono(16, .bold)).foregroundStyle(Theme.faint.opacity(0.7))
+            Text("\(p.step(d, 1))").font(.mono(16, .bold)).foregroundStyle(Theme.faint.opacity(0.7))
         }
         .frame(width: width, height: 116)
         .background(
@@ -171,17 +171,20 @@ public struct CrackLockView: View {
     }
 
     private func roll(_ i: Int, _ by: Int) {
-        withAnimation(.spring(response: 0.25, dampingFraction: 0.7)) { dials[i] = ((dials[i] + by) % 10 + 10) % 10 }
+        // The dials turn through the clue digits only.
+        guard let p = puzzle else { return }
+        withAnimation(.spring(response: 0.25, dampingFraction: 0.7)) { dials[i] = p.step(dials[i], by) }
         Haptics.shared.tick(0.55)
         if nudge != nil { nudge = nil }
     }
 
     // MARK: Clues
 
-    // The notepad: tap a digit to cross it out once a clue rules it out.
-    private var notepad: some View {
+    // The notepad (the clue digits): tap one to cross it out once a clue
+    // rules it out.
+    private func notepad(_ p: LockPuzzle) -> some View {
         HStack(spacing: 4) {
-            ForEach(0..<10, id: \.self) { n in
+            ForEach(p.keys, id: \.self) { n in
                 let out = crossed.contains(n)
                 Button {
                     if out { crossed.remove(n) } else { crossed.insert(n) }
@@ -304,7 +307,7 @@ public struct CrackLockView: View {
     }
 
     private func reset(for p: LockPuzzle) {
-        dials = Array(0..<p.digits)
+        dials = Array(p.keys.prefix(p.digits))
         fixed = []
         crossed = []
         tried = false
@@ -392,8 +395,8 @@ public struct CrackLockView: View {
         RunIntro(title: "Crack the Lock",
                  rules: [("⏱", "3 minutes. Open as many locks as you can."),
                          ("🔢", "Each clue checks a guess. Green dot: right number, right place. Yellow: right number, wrong place."),
-                         ("✍️", "Tap 0–9 under the lock to cross out digits a clue rules out."),
-                         ("🚫", "No digit repeats. Locks start easy and grow from 3 digits to 4."),
+                         ("✍️", "Tap a number under the lock to cross it out once a clue rules it out."),
+                         ("🚫", "The code only uses numbers shown in the clues, never twice. Locks grow from 3 digits to 4."),
                          ("⏳", "A wrong try costs 5 seconds."),
                          ("💡", "2 hints for the whole run.")],
                  tiko: tiko, tikoLine: tikoLine,

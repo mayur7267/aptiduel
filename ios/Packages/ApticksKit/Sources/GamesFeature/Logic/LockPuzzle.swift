@@ -4,12 +4,16 @@ import Foundation
 // correct and well placed". No digit repeats. Same rules as the web app
 // (lib/games/lock.ts).
 //
-// Locks stay at 3 digits for the first six, then 4. The first two use
+// The code only uses numbers shown in the clues, and the dials and the
+// notepad offer only those (keys), so nothing hides in the other digits.
+// Every lock has exactly one answer among codes made from them.
+//
+// Locks stay at 3 digits for the first eight, then 4. The first two use
 // only plain clues ("nothing is correct", "one is correct and well /
 // wrongly placed") and always start from a "nothing is correct" one, which
 // rules out three digits at once. Locks 3-4 still start from it; 5-6 lead
 // with two plain clues and add mixed ones ("one well placed, one wrongly
-// placed"); from lock 7 mixed clues lead. Every lock has exactly one answer.
+// placed"); from lock 7 mixed clues lead.
 
 nonisolated struct LockClue: Sendable, Equatable {
     let guess: [Int]
@@ -36,8 +40,23 @@ nonisolated struct LockPuzzle: Sendable, Equatable {
     let digits: Int
     let clues: [LockClue]
     let code: [Int]
+    let keys: [Int] // the digits the clues show, smallest first
 
-    static func size(_ level: Int) -> Int { level < 6 ? 3 : 4 }
+    static func size(_ level: Int) -> Int { level < 8 ? 3 : 4 }
+
+    static func keys(_ clues: [LockClue]) -> [Int] { Array(Set(clues.flatMap(\.guess))).sorted() }
+
+    // Codes made only from the clue digits that fit every clue.
+    static func answers(_ all: [[Int]], _ clues: [LockClue]) -> Int {
+        let k = Set(keys(clues))
+        return all.filter { x in x.allSatisfy(k.contains) && clues.allSatisfy { $0.fits(x) } }.count
+    }
+
+    // The clue digit `by` places after `d` on a dial, wrapping round.
+    func step(_ d: Int, _ by: Int) -> Int {
+        let at = keys.firstIndex(of: d) ?? 0
+        return keys[((at + by) % keys.count + keys.count) % keys.count]
+    }
 
     // Digits a "nothing is correct" clue rules out, for Tiko's first tip.
     var ruledOut: [Int] { clues.first { $0.right + $0.moved == 0 }?.guess ?? [] }
@@ -65,7 +84,7 @@ nonisolated struct LockPuzzle: Sendable, Equatable {
         let len = size(level)
         let all = codes(len)
         let easy = level <= 1
-        let maxClues = easy ? 6 : len == 3 ? 5 : 6
+        let maxClues = len == 3 ? 4 : 5
         while true {
             let code = Array(Array(0...9).shuffled(using: &dice).prefix(len))
             let pool = all.shuffled(using: &dice).prefix(400).map { g -> LockClue in
@@ -89,15 +108,18 @@ nonisolated struct LockPuzzle: Sendable, Equatable {
                 if kept.count < cand.count { clues.append(c); cand = kept }
             }
             guard cand.count == 1 else { continue }
-            // Drop clues the others already imply (but keep the "nothing is
-            // correct" clue an easy lock starts from).
+            // Every digit of the code shows up in a clue.
+            guard code.allSatisfy({ d in clues.contains { $0.guess.contains(d) } }) else { continue }
+            // Drop clues the others already imply among the clue digits (but
+            // keep the "nothing is correct" clue an easy lock starts from).
             let keep = level <= 3 ? nothing.first : nil
             for c in clues where c != keep {
                 let rest = clues.filter { $0 != c }
-                if all.filter({ x in rest.allSatisfy { $0.fits(x) } }).count == 1 { clues = rest }
+                let shown = Set(keys(rest))
+                if code.allSatisfy(shown.contains) && answers(all, rest) == 1 { clues = rest }
             }
             guard (3...maxClues).contains(clues.count) else { continue }
-            return LockPuzzle(digits: len, clues: clues.shuffled(using: &dice), code: code)
+            return LockPuzzle(digits: len, clues: clues.shuffled(using: &dice), code: code, keys: keys(clues))
         }
     }
 }

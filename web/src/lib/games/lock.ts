@@ -2,18 +2,31 @@
 // correct and well placed". No digit repeats. Same rules as the iOS app
 // (GamesFeature/Logic/LockPuzzle.swift).
 //
-// Locks stay at 3 digits for the first six, then 4. The first two use
+// The code only uses numbers shown in the clues, and the dials and the
+// notepad offer only those (puzzle.keys), so nothing hides in the other
+// digits. Every lock has exactly one answer among codes made from them.
+//
+// Locks stay at 3 digits for the first eight, then 4. The first two use
 // only plain clues ("nothing is correct", "one is correct and well /
 // wrongly placed") and always start from a "nothing is correct" one, which
 // rules out three digits at once. Locks 3-4 still start from it; 5-6 lead
 // with two plain clues and add mixed ones ("one well placed, one wrongly
-// placed"); from lock 7 mixed clues lead. Every lock has exactly one answer.
+// placed"); from lock 7 mixed clues lead.
 import { rand } from "./rng";
 
 export type LockClue = { guess: number[]; right: number; moved: number };
-export type LockPuzzle = { digits: number; clues: LockClue[]; code: number[] };
+export type LockPuzzle = { digits: number; clues: LockClue[]; code: number[]; keys: number[] };
 
-export const lockSize = (level: number) => (level < 6 ? 3 : 4);
+export const lockSize = (level: number) => (level < 8 ? 3 : 4);
+
+// The digits the clues show, smallest first.
+const keysOf = (clues: LockClue[]) => [...new Set(clues.flatMap((c) => c.guess))].sort((a, b) => a - b);
+
+// Codes made only from those digits that fit every clue.
+const answers = (all: number[][], clues: LockClue[]) => {
+  const keys = new Set(keysOf(clues));
+  return all.filter((x) => x.every((d) => keys.has(d)) && clues.every((c) => fits(c, x)));
+};
 
 export function score(code: number[], guess: number[]) {
   let right = 0, moved = 0;
@@ -66,7 +79,7 @@ export function makeLock(level: number): LockPuzzle {
   const len = lockSize(level);
   const all = codes(len);
   const easy = level <= 1;
-  const maxClues = easy ? 6 : len === 3 ? 5 : 6;
+  const maxClues = len === 3 ? 4 : 5;
   for (;;) {
     const code = shuffle([...Array(10).keys()]).slice(0, len);
     const pool = shuffle(all)
@@ -92,15 +105,18 @@ export function makeLock(level: number): LockPuzzle {
       if (kept.length < cand.length) { clues.push(c); cand = kept; }
     }
     if (cand.length !== 1) continue;
-    // Drop clues the others already imply (but keep the "nothing is
-    // correct" clue an easy lock starts from).
+    // Every digit of the code shows up in a clue.
+    if (!code.every((d) => clues.some((c) => c.guess.includes(d)))) continue;
+    // Drop clues the others already imply among the clue digits (but keep
+    // the "nothing is correct" clue an easy lock starts from).
     for (const c of [...clues]) {
       if (level <= 3 && c === nothing[0]) continue;
       const rest = clues.filter((x) => x !== c);
-      if (all.filter((x) => rest.every((r) => fits(r, x))).length === 1) clues = rest;
+      const shown = new Set(keysOf(rest));
+      if (code.every((d) => shown.has(d)) && answers(all, rest).length === 1) clues = rest;
     }
     if (clues.length > maxClues || clues.length < 3) continue;
-    return { digits: len, clues: shuffle(clues), code };
+    return { digits: len, clues: shuffle(clues), code, keys: keysOf(clues) };
   }
 }
 

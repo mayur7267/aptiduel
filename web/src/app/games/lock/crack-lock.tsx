@@ -45,7 +45,7 @@ export function CrackLock() {
   const [runStart, setRunStart] = useState(0);
   const [now, setNow] = useState(0);
   const [hints, setHints] = useState(HINTS);
-  const [crossed, setCrossed] = useState<number[]>([]); // the 0-9 notepad
+  const [crossed, setCrossed] = useState<number[]>([]); // the notepad (clue digits)
   const [cleared, setCleared] = useState(0);
   const [newBest, setNewBest] = useState(false);
   const [confetti, setConfetti] = useState(0);
@@ -61,7 +61,7 @@ export function CrackLock() {
   const swipe = useRef<{ i: number; y: number; top: number } | null>(null);
 
   function fresh(p: LockPuzzle) {
-    setDials([...Array(p.digits).keys()]);
+    setDials(p.keys.slice(0, p.digits));
     setFixed([]);
     setTried(false);
     setOpen(false);
@@ -123,9 +123,16 @@ export function CrackLock() {
 
   if (!puzzle) return <main className="min-h-dvh" />;
 
+  // The clue digit `by` places after `d` on a dial, wrapping round.
+  const step = (d: number, by: number) => {
+    const k = puzzle.keys, at = Math.max(0, k.indexOf(d));
+    return k[(((at + by) % k.length) + k.length) % k.length];
+  };
+
   function roll(i: number, by: number) {
     if (phase !== "playing" || fixed.includes(i)) return;
-    setDials((d) => d.map((v, j) => (j === i ? (((v + by) % 10) + 10) % 10 : v)));
+    // The dials turn through the clue digits only.
+    setDials((d) => d.map((v, j) => (j === i ? step(v, by) : v)));
     setNudge(null);
     buzz(6);
   }
@@ -195,6 +202,7 @@ export function CrackLock() {
   }
 
   const dialW = puzzle.digits === 3 ? 64 : 56;
+  const keys = puzzle.keys;
 
   return (
     <main className="relative flex min-h-dvh flex-col items-center overflow-hidden px-4 pt-5 pb-5">
@@ -238,8 +246,8 @@ export function CrackLock() {
                     role="spinbutton"
                     aria-label={`Dial ${i + 1}`}
                     aria-valuenow={d}
-                    aria-valuemin={0}
-                    aria-valuemax={9}
+                    aria-valuemin={keys[0]}
+                    aria-valuemax={keys[keys.length - 1]}
                     tabIndex={0}
                     onKeyDown={(e) => {
                       if (e.key === "ArrowUp") { e.preventDefault(); roll(i, 1); }
@@ -266,20 +274,20 @@ export function CrackLock() {
                     }}
                   >
                     <span className="absolute top-1 right-2.5 left-2.5 h-[5px] rounded-full bg-white/20" />
-                    <span className="font-mono text-base font-bold text-faint/70">{(d + 9) % 10}</span>
+                    <span className="font-mono text-base font-bold text-faint/70">{step(d, -1)}</span>
                     <span key={d} className="game-pop-in font-display text-[40px] leading-[46px] font-black" style={{ color: locked ? GOLD : "#f2f4f8" }}>{d}</span>
-                    <span className="font-mono text-base font-bold text-faint/70">{(d + 1) % 10}</span>
+                    <span className="font-mono text-base font-bold text-faint/70">{step(d, 1)}</span>
                   </div>
                 );
               })}
             </div>
-            <div className="font-mono text-[11px] font-black" style={{ color: nudge ? "#ff6b7a" : "#6b4a0e" }}>{nudge ?? "No digit repeats"}</div>
+            <div className="font-mono text-[11px] font-black" style={{ color: nudge ? "#ff6b7a" : "#6b4a0e" }}>{nudge ?? "Only numbers from the clues · no repeats"}</div>
           </div>
         </div>
 
         {/* The notepad: tap a digit to cross it out once a clue rules it out. */}
         <div className="flex justify-between gap-1" aria-label="Notepad: tap a digit to cross it out">
-          {[...Array(10).keys()].map((n) => {
+          {keys.map((n) => {
             const out = crossed.includes(n);
             return (
               <button
@@ -361,8 +369,8 @@ export function CrackLock() {
           rules={[
             ["⏱", "3 minutes. Open as many locks as you can."],
             ["🔢", "Each clue checks a guess. Green dot: right number, right place. Yellow: right number, wrong place."],
-            ["✍️", "Tap 0–9 under the lock to cross out digits a clue rules out."],
-            ["🚫", "No digit repeats. Locks start easy and grow from 3 digits to 4."],
+            ["✍️", "Tap a number under the lock to cross it out once a clue rules it out."],
+            ["🚫", "The code only uses numbers shown in the clues, never twice. Locks grow from 3 digits to 4."],
             ["⏳", "A wrong try costs 5 seconds."],
             ["💡", "2 hints for the whole run."],
           ]}
