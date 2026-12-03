@@ -2,7 +2,8 @@ import Foundation
 
 // The Streak Tower: every day you play adds a block, milestones get a
 // badge. Same rules as the website (web/src/lib/streak.ts). Streaks
-// themselves are the server's: one finished duel a day, India time.
+// themselves are the server's: a finished duel, Sprint (5+ answers) or
+// Daily Puzzle each day, India time.
 public enum Streak {
     public static let milestones = [3, 7, 14, 30, 50, 100, 200, 365]
 

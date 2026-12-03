@@ -295,6 +295,12 @@ SHOTS.push(
     extras: () => [chip({ text: "GRAMMAR · WORDS · USAGE", tone: "ink", at: "tr", size: 40 })],
   },
   {
+    ...BASE, id: "11-brain-games", raw: "30-games", theme: "violet", crop: 1, fade: false,
+    l1: "5 BRAIN GAMES.", l2: "BEAT TIKO.", sub: "Aptitude, coding, English and logic in quick timed runs.",
+    ry: -8, rz: -3, ipad: { pw: 660, crop: 0.84, fadeAt: 95 },
+    extras: () => [chip({ text: "NEW", tone: "lime", ic: "bolt", at: "tr", size: 54 })],
+  },
+  {
     ...BASE, id: "10-rating-every-subject", raw: "23-profile-subjects", theme: "lime", crop: 1, fade: false,
     l1: "A RATING FOR", l2: "EVERY SUBJECT.", sub: "And an overall rating on your player card.",
     ry: 8, rz: 3, ipad: { pw: 820, crop: 0.64, fadeAt: 95 },

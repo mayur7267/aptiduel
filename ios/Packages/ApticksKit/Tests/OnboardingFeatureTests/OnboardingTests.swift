@@ -62,7 +62,7 @@ struct OnboardingViewModelTests {
     @Test func finishingStartsAMatch() async {
         state.replay()
         let m = model()
-        await m.finish(.play)
+        await m.finish(.play(.aptitude))
         #expect(!state.showing)
         #expect(router.flow?.screen == .matchmaking(nil))
     }

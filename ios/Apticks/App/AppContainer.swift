@@ -4,6 +4,7 @@ import DailyFeature
 import DuelFeature
 import Domain
 import FeedbackFeature
+import GamesFeature
 import Foundation
 import HomeFeature
 import LeaderboardFeature
@@ -102,6 +103,9 @@ final class AppContainer {
         case let .player(id): "player \(id)"
         case let .campus(id): "campus link \(id)"
         case .streak: "streak tower"
+        case let .game(g): "game \(g.rawValue)"
+        case let .dailyPuzzle(g): "daily puzzle \(g.rawValue)"
+        case .sprint: "sprint"
         case nil: "\(router.tab) tab"
         }
     }
@@ -131,6 +135,23 @@ final class AppContainer {
             CampusJoinView(model: CampusJoinViewModel(id: id, api: api, router: router))
         case .streak:
             StreakTowerView(model: StreakTowerViewModel(api: api, router: router))
+        case let .game(g):
+            gameView(g)
+        case let .dailyPuzzle(g):
+            DailyPuzzleHost(game: g, api: api, router: router) { gameView(g) }
+        case .sprint:
+            SprintView(model: SprintViewModel(api: api, router: router))
+        }
+    }
+
+    @ViewBuilder
+    func gameView(_ g: MiniGame) -> some View {
+        switch g {
+        case .dartRange: DartRangeView()
+        case .seatThem: SeatThemView()
+        case .codeRunner: CodeRunnerView()
+        case .wordSlice: WordSliceView()
+        case .crackLock: CrackLockView()
         }
     }
 }

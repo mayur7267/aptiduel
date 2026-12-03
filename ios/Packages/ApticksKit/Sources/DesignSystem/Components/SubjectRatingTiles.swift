@@ -20,7 +20,8 @@ public struct SubjectRatingTiles: View {
 
     public var body: some View {
         HStack(spacing: 8) {
-            ForEach(Subject.allCases, id: \.self) { s in
+            // GK once the server has it (0032).
+            ForEach(Subject.allCases.filter { $0 != .gk || ratings.gkLive }, id: \.self) { s in
                 if let onSelect {
                     Button { onSelect(s) } label: { tile(s) }
                         .buttonStyle(.plain)
@@ -84,6 +85,27 @@ public struct SubjectRatingTiles: View {
         case .aptitude: ("Σ", Theme.lime, Theme.limeEdge)
         case .coding: ("</>", Theme.violet, Color(hex: "8676e6"))
         case .english: ("Aa", Theme.orange, Color(hex: "d4683a"))
+        case .gk: ("?", Theme.sky, Theme.skyEdge)
+        }
+    }
+}
+
+// Each subject's colours, for the Daily sheet, Sprint and GK (the
+// website's DAILY_LOOK in components/daily-sheet.tsx).
+public struct SubjectLook: Sendable {
+    public let glyph: String
+    public let fill: Color   // the subject's colour
+    public let edge: Color   // its border
+    public let tint: Color   // a dark tint of it, for row backgrounds
+    public let strong: Color // a darker edge for rows
+    public let pop: Color    // its sticker shadow
+
+    public static func of(_ s: Subject) -> SubjectLook {
+        switch s {
+        case .aptitude: SubjectLook(glyph: "Σ", fill: Theme.lime, edge: Theme.limeEdge, tint: Theme.limeTint, strong: Color(hex: "3d4a14"), pop: Theme.limePop)
+        case .coding: SubjectLook(glyph: "</>", fill: Theme.violet, edge: Color(hex: "8676e6"), tint: Theme.violetTint, strong: Theme.violetStrong, pop: Color(hex: "4b3fa6"))
+        case .english: SubjectLook(glyph: "Aa", fill: Theme.orange, edge: Color(hex: "d4683a"), tint: Theme.orangeTint, strong: Color(hex: "5a3420"), pop: Color(hex: "9c4a1f"))
+        case .gk: SubjectLook(glyph: "?", fill: Theme.sky, edge: Theme.skyEdge, tint: Theme.skyTint, strong: Theme.skyStrong, pop: Theme.skyPop)
         }
     }
 }

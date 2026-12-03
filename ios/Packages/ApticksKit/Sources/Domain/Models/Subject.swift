@@ -1,9 +1,10 @@
 import Foundation
 
 // What a Quick Match is about (supabase/migrations/0022_subjects.sql,
-// 0024_english.sql). Every duel before Coding is Aptitude.
+// 0024_english.sql, 0032_daily_subjects.sql). Every duel before Coding is
+// Aptitude.
 public enum Subject: String, Codable, Sendable, Hashable, CaseIterable {
-    case aptitude, coding, english
+    case aptitude, coding, english, gk
 
     // A subject this version doesn't know yet reads as Aptitude, so a newer
     // server never breaks an older app.
@@ -25,6 +26,7 @@ extension Subject {
         case .aptitude: "Aptitude"
         case .coding: "Coding"
         case .english: "English"
+        case .gk: "GK"
         }
     }
 
@@ -39,12 +41,13 @@ extension Subject {
         case .aptitude: "an aptitude duel"
         case .coding: "a coding duel"
         case .english: "an English duel"
+        case .gk: "a GK duel"
         }
     }
 }
 
-// The four binder tabs on Home, like the website's. GK is shown as
-// coming soon.
+// The four binder tabs on Home, like the website's. GK shows once the
+// server has it (SubjectRatings.gk).
 public enum SubjectTab: String, Sendable, Hashable, CaseIterable, Identifiable {
     case aptitude, coding, english, gk
 
@@ -74,7 +77,7 @@ public enum SubjectTab: String, Sendable, Hashable, CaseIterable, Identifiable {
         case .aptitude: .aptitude
         case .coding: .coding
         case .english: .english
-        case .gk: nil
+        case .gk: .gk
         }
     }
 
@@ -142,19 +145,34 @@ public struct CodeSet: Codable, Sendable, Hashable {
 public struct SubjectRating: Decodable, Sendable, Hashable {
     public let rating: Int
     public let games: Int
+    public init(rating: Int, games: Int) {
+        self.rating = rating
+        self.games = games
+    }
 }
 
 public struct SubjectRatings: Decodable, Sendable, Hashable {
     public let aptitude: SubjectRating
     public let coding: SubjectRating
     public let english: SubjectRating? // nil before 0024_english.sql
+    public let gk: SubjectRating? // nil before 0032_daily_subjects.sql: GK isn't live yet
+
+    public init(aptitude: SubjectRating, coding: SubjectRating, english: SubjectRating?, gk: SubjectRating?) {
+        self.aptitude = aptitude
+        self.coding = coding
+        self.english = english
+        self.gk = gk
+    }
+
+    // Whether the server has GK.
+    public var gkLive: Bool { gk != nil }
 
     // One rating across subjects, for show (the player card, a profile's
     // tier): each subject's rating weighted by the games played in it, so
     // a subject never played doesn't count. Matchmaking and Ranks stay per
     // subject. Port of overallRating in web/src/lib/format.ts.
     public static func overall(_ ratings: SubjectRatings?, aptitude: Int) -> Int {
-        let played = [ratings?.aptitude, ratings?.coding, ratings?.english].compactMap { $0 }.filter { $0.games > 0 }
+        let played = [ratings?.aptitude, ratings?.coding, ratings?.english, ratings?.gk].compactMap { $0 }.filter { $0.games > 0 }
         let games = played.reduce(0) { $0 + $1.games }
         guard games > 0 else { return aptitude }
         let sum = played.reduce(0.0) { $0 + Double($1.rating * $1.games) }
@@ -166,6 +184,7 @@ public struct SubjectRatings: Decodable, Sendable, Hashable {
         case .aptitude: aptitude
         case .coding: coding
         case .english: english
+        case .gk: gk
         }
     }
 }

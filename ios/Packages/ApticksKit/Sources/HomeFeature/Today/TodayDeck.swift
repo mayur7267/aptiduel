@@ -39,6 +39,12 @@ struct PinnedBottom<Top: View, Bottom: View>: View {
 // card. The tabs above say what's on each page before you swipe to it.
 struct TodayDeck: View {
     let me: Me
+    // Today's sheet (0032), shown instead of the one Daily when there is one.
+    var today: DailyToday? = nil
+    var openingDaily: Subject? = nil
+    var onDailyRow: (DailyRow) -> Void = { _ in }
+    var onPuzzle: () -> Void = {}
+    var onOpenSheet: () -> Void = {}
     let now: Date
     let busy: HomeAction?
     let drive: DriveViewModel
@@ -51,14 +57,20 @@ struct TodayDeck: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 4) {
-                tab(.daily, "Daily", label: "Daily Challenge", dot: me.quests.daily == 0)
+                tab(.daily, "Daily", label: "Daily Challenge", detail: today.map { "\($0.filled)/5" }, dot: me.quests.daily == 0)
                 tab(.goals, "Goals", label: "Today's goals", detail: "\(me.goalsDone)/\(me.goals.count)")
                 tab(.test, "Test", label: "Placement test", detail: testDetail, dot: drive.stage == .howDidItGo)
                 Spacer(minLength: 0)
             }
             ScrollView(.horizontal) {
                 HStack(alignment: .top, spacing: 24) {
-                    DailyPage(me: me, now: now, busy: busy, onPlay: onDaily, onCalendar: onCalendar)
+                    Group {
+                        if let today {
+                            SheetPage(today: today, now: now, busy: openingDaily, onSubject: onDailyRow, onPuzzle: onPuzzle, onOpenSheet: onOpenSheet)
+                        } else {
+                            DailyPage(me: me, now: now, busy: busy, onPlay: onDaily, onCalendar: onCalendar)
+                        }
+                    }
                         .tourTarget("daily")
                         .containerRelativeFrame(.horizontal)
                         .id(TodayPage.daily)

@@ -16,6 +16,10 @@ public final class DailyViewModel {
     public private(set) var ready = false
     public private(set) var starting = false
     public private(set) var error: String?
+    // Today's sheet (0032): every subject's Daily and the puzzle. nil on
+    // an older server, which has the one Aptitude Daily above.
+    public private(set) var today: DailyToday?
+    public private(set) var opening: Subject?
 
     private let api: any APIClient
     private let router: AppRouter
@@ -29,6 +33,12 @@ public final class DailyViewModel {
 
     public func load() async {
         do {
+            if let t = try await api.dailyToday() {
+                today = t
+                error = nil
+                return
+            }
+            today = nil
             if try await api.me().quests.daily == 0 {
                 duel = nil
                 ready = true
@@ -59,5 +69,23 @@ public final class DailyViewModel {
     public func open() {
         guard let duel else { return }
         router.open(.result(duel.id))
+    }
+
+    // A row of today's sheet: your result if you've played it, else the run.
+    public func open(_ row: DailyRow) async {
+        if row.done, let id = row.duelId { return router.open(.result(id)) }
+        guard opening == nil else { return }
+        opening = row.subject
+        defer { opening = nil }
+        do {
+            router.open(.duel(try await api.dailyChallenge(row.subject).duelId))
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
+    public func openPuzzle() {
+        guard let today else { return }
+        router.open(.dailyPuzzle(MiniGame(today.puzzle.game)))
     }
 }

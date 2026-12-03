@@ -132,7 +132,11 @@ public struct HomeView: View {
 
             if let error = model.error { ErrorNote(error) }
 
-            TodayDeck(me: me, now: now, busy: model.busy, drive: model.drive, page: deckPage,
+            TodayDeck(me: me, today: model.today, openingDaily: model.openingDaily,
+                      onDailyRow: { row in Task { await model.openDaily(row) } },
+                      onPuzzle: model.openPuzzle,
+                      onOpenSheet: { router.tab = .daily },
+                      now: now, busy: model.busy, drive: model.drive, page: deckPage,
                       onDaily: { Task { await model.startDaily() } },
                       onCalendar: { showingCalendar = true },
                       onGoal: { goal in
@@ -158,7 +162,7 @@ public struct HomeView: View {
 
             VStack(alignment: .leading, spacing: 10) {
                 Text("PLAY").font(.mono(12)).tracking(1.6).foregroundStyle(Theme.faint)
-                SubjectPlayCard(rating: me.rating, coding: model.subjects?.coding, english: model.subjects?.english) { subject in
+                SubjectPlayCard(rating: me.rating, coding: model.subjects?.coding, english: model.subjects?.english, gk: model.subjects?.gk) { subject in
                     router.open(subject == .aptitude ? .matchmaking(nil) : .subjectMatch(subject))
                 }
                 .tourTarget("quick")
@@ -175,6 +179,10 @@ public struct HomeView: View {
                 }
             }
             .rise(0.07)
+
+            if model.today != nil {
+                SprintCard { router.open(.sprint) }.rise(0.1)
+            }
 
             RecentDuels(duels: model.duels) { line in router.open(line.finished ? .result(line.id) : .duel(line.id)) }
                 .padding(.top, 8)

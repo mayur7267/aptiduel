@@ -44,6 +44,7 @@ public final class MatchmakingViewModel {
             switch subject {
             case .coding: ["Looking for coders near your rating", "Checking recent runs", "Picking 5 programs on 5 topics"]
             case .english: ["Looking for players near your English rating", "Checking recent runs", "Picking 5 questions on 5 topics"]
+            case .gk: ["Looking for players near your GK rating", "Checking recent runs", "Picking 5 questions on 5 topics"]
             case .aptitude: ["Looking for players near your rating", "Checking recent runs", "Lining up a fair match"]
             }
         }()

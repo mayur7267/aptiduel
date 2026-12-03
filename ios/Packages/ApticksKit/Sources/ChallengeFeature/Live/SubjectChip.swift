@@ -30,6 +30,8 @@ struct SubjectChip: View {
             "You race through the same 5 short programs, starting together: say what each one prints. Fast and right wins. About 4 minutes."
         case .english:
             "You race through the same 5 English questions, starting together: vocabulary, grammar and usage. Fast and right wins. About 3 minutes."
+        case .gk:
+            "You race through the same 5 general knowledge questions, starting together: India, science, history, sport. Fast and right wins. About 2 minutes."
         case .aptitude:
             "You race through the same 5 placement questions, starting together. Fast and right wins. About 3 minutes."
         }
@@ -40,6 +42,7 @@ struct SubjectChip: View {
         switch s {
         case .coding: "5 short programs: say what each one prints. About 4 minutes. No sign-up. Just tap play."
         case .english: "5 English questions: vocabulary, grammar and usage. About 3 minutes. No sign-up. Just tap play."
+        case .gk: "5 general knowledge questions: India, science, history, sport. About 2 minutes. No sign-up. Just tap play."
         case .aptitude: "5 placement-style questions. About 3 minutes. No sign-up. Just tap play."
         }
     }
@@ -48,6 +51,7 @@ struct SubjectChip: View {
         switch s {
         case .coding: "C, C++, Java, Python or pseudocode"
         case .english: "Vocabulary, grammar, usage"
+        case .gk: "India, science, history, sport"
         case .aptitude: "Quant and reasoning"
         }
     }
@@ -61,7 +65,8 @@ struct SubjectPicker: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("SUBJECT").font(.mono(11)).tracking(1.2).foregroundStyle(Theme.faint)
-            HStack(spacing: 8) {
+            // Two by two: four subjects don't fit one row on a phone.
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], alignment: .leading, spacing: 8) {
                 ForEach(Subject.allCases, id: \.self) { s in
                     let look = SubjectLook(s)
                     let on = s == subject
@@ -72,6 +77,7 @@ struct SubjectPicker: View {
                         }
                         .foregroundStyle(on ? Theme.ink : look.fill)
                         .padding(.horizontal, 16)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                         .frame(height: 44)
                         .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(on ? look.fill : Theme.surface))
                         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
@@ -99,6 +105,7 @@ private struct SubjectLook {
         case .aptitude: (glyph, fill, edge) = ("Σ", Theme.lime, Theme.limeEdge)
         case .coding: (glyph, fill, edge) = ("</>", Theme.violet, Color(hex: "8676e6"))
         case .english: (glyph, fill, edge) = ("Aa", Theme.orange, Color(hex: "d4683a"))
+        case .gk: (glyph, fill, edge) = ("?", Theme.sky, Theme.skyEdge)
         }
     }
 }

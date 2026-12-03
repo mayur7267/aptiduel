@@ -1,5 +1,6 @@
 import AppCore
 import DesignSystem
+import Domain
 import SwiftUI
 
 // The first-launch intro. Six pages you can swipe or step through; each
@@ -10,6 +11,9 @@ public struct OnboardingView: View {
     @State private var model: OnboardingViewModel
     @State private var tilt = Tilt()
     @State private var starts: [Int: Date] = [:]
+    // Height of the last page's controls (the four subjects), so its words
+    // sit above them on every phone size.
+    @State private var readyControls: CGFloat = 300
     @GestureState(resetTransaction: Transaction(animation: .spring(response: 0.45, dampingFraction: 0.86)))
     private var drag: CGFloat = 0
     @FocusState private var nameFocused: Bool
@@ -38,6 +42,9 @@ public struct OnboardingView: View {
                 .offset(x: -progress * w)
                 topBar
                 controls(progress: progress)
+                    .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) { h in
+                        if model.isLast { readyControls = h }
+                    }
                     .frame(maxHeight: .infinity, alignment: .bottom)
             }
             .contentShape(Rectangle())
@@ -96,7 +103,9 @@ public struct OnboardingView: View {
         return VStack(spacing: 0) {
             Color.clear.frame(height: 64)
             scene(p, start: start)
-                .frame(height: size.height * (p == .name ? 0.48 : 0.5))
+                // The scene gives up height first when the words and controls
+                // need it (the last page's subject grid is tall).
+                .frame(minHeight: 120, maxHeight: size.height * (p == .name ? 0.48 : 0.5))
                 // Clip the sides so a neighbour's Tiko, waiting off its own
                 // edge, never peeks in; the top stays open for big jumps.
                 .mask(Rectangle().padding(.vertical, -1_000))
@@ -105,6 +114,7 @@ public struct OnboardingView: View {
                                   anchor: d > 0 ? .leading : .trailing, perspective: 0.55)
                 .scaleEffect(1 - near * 0.1)
                 .opacity(1 - near * 0.4)
+                .layoutPriority(1)
             VStack(alignment: .leading, spacing: 12) {
                 Text(copy.kicker)
                     .font(.mono(11))
@@ -126,6 +136,7 @@ public struct OnboardingView: View {
             .offset(x: d * size.width * 0.28)
             .opacity(1 - near * 0.9)
             Spacer(minLength: 0)
+            Color.clear.frame(height: p == .ready ? readyControls + 16 : 0)
         }
         .accessibilityElement(children: .contain)
         .accessibilityHidden(p != model.page)
@@ -171,12 +182,12 @@ public struct OnboardingView: View {
                 Text(error).font(.ui(13)).foregroundStyle(Theme.redSoft).multilineTextAlignment(.center)
             }
             if model.isLast {
-                Button { Task { await model.finish(.play) } } label: {
-                    Label("Find my first match", systemImage: "bolt.fill").font(.ui(17, .heavy))
+                // Pick what you're good at: one tap starts that duel (the
+                // first three in every subject are easy).
+                Text("PICK YOUR FIRST DUEL").font(.mono(11, .bold)).tracking(1.4).foregroundStyle(Theme.faint)
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                    ForEach(Subject.allCases, id: \.self) { s in subjectButton(s) }
                 }
-                .buttonStyle(PressableStyle(fill: Theme.lime, foreground: Theme.ink, pop: Theme.limePop, radius: 18, height: 60))
-                .overlay { Shine().clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous)).allowsHitTesting(false) }
-                .modifier(Breathe())
                 Button("Explore home first") { Task { await model.finish(.explore) } }
                     .font(.ui(15, .semibold))
                     .foregroundStyle(Theme.muted)
@@ -208,6 +219,38 @@ public struct OnboardingView: View {
         .padding(.bottom, 10)
     }
 
+    private func subjectButton(_ s: Subject) -> some View {
+        let look = SubjectLook.of(s)
+        let minutes = switch s {
+        case .coding: "4 min"
+        case .gk: "2 min"
+        default: "3 min"
+        }
+        return Button { Task { await model.finish(.play(s)) } } label: {
+            HStack(spacing: 8) {
+                Text(look.glyph).font(.mono(s == .coding ? 11 : 15, .heavy)).foregroundStyle(Theme.ink)
+                    .frame(width: 30, height: 30)
+                    .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Theme.ink.opacity(0.12)))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(s.label).font(.ui(16, .heavy)).foregroundStyle(Theme.ink)
+                    Text(s == .aptitude ? "Most popular" : minutes).font(.ui(11, .bold)).foregroundStyle(Theme.ink.opacity(0.7))
+                }
+                // One line each, shrinking a little before ever wrapping.
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .dynamicTypeSize(...DynamicTypeSize.xLarge)
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 14)
+        }
+        .buttonStyle(PressableStyle(fill: look.fill, foreground: Theme.ink, pop: look.pop, radius: 16, height: 62))
+        .overlay {
+            if s == .aptitude { Shine().clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous)).allowsHitTesting(false) }
+        }
+        .accessibilityLabel("Start my first duel in \(s.label)")
+        .accessibilityIdentifier("first-duel-\(s.rawValue)")
+    }
+
     private var primaryLabel: String {
         switch model.page {
         case .hello: "Let's go"
@@ -227,22 +270,22 @@ private struct Copy {
         switch page {
         case .hello:
             Copy(kicker: "WELCOME TO APTICKS", title: "Hi, I'm Tiko!",
-                 body: "Your sidekick for placement season. Let's make aptitude practice feel like a game.")
+                 body: "Your sidekick for placement season. Aptitude, coding, English and GK, all played as quick duels.")
         case .duel:
             Copy(kicker: "QUICK MATCH", title: "5 questions. 3 minutes. One winner.",
-                 body: "Race a player near your rating. A right answer scores 100, and speed adds up to 50 more.")
+                 body: "Pick aptitude, coding, English or GK, then race a player near your rating. Right answers score 100, plus up to 50 for speed.")
         case .challenge:
             Copy(kicker: "CHALLENGES", title: "Challenge your friends",
                  body: "Send a link on WhatsApp. You both get the same 5 questions, and whoever plays second races the other's run.")
         case .climb:
             Copy(kicker: "YOUR RATING", title: "Climb from Fresher to Architect",
-                 body: "Win duels to grow your rating, keep a daily streak going and top your college leaderboard.")
+                 body: "Each subject has its own rating. Win duels to climb, keep a daily streak going and top your college leaderboard.")
         case .name:
             Copy(kicker: "ABOUT YOU", title: "What should friends call you?",
                  body: "It's shown on challenges and leaderboards. You can change it any time in Profile.")
         case .ready:
             Copy(kicker: "READY", title: "You're all set!",
-                 body: "Your first duel is one tap away. Tiko will be right there with you.")
+                 body: "Pick what you're good at. Your first three duels in it are easy ones.")
         }
     }
 }

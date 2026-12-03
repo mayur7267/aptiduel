@@ -109,9 +109,9 @@ public struct StreakTowerView: View {
                         Text("\(s.streak)").font(.display(84)).foregroundStyle(Theme.lime)
                         Text(s.streak == 1 ? "day" : "days").font(.display(22)).foregroundStyle(Theme.text)
                     }
-                    Text(s.streak == 0 ? "No tower yet. One duel today lays the first block."
+                    Text(s.streak == 0 ? "No tower yet. One duel, Sprint or Daily Puzzle today lays the first block."
                          : s.playedToday ? "Today's block is on. Come back tomorrow for day \(s.streak + 1)."
-                         : "Play one duel today to stack day \(s.streak + 1), or the tower falls at midnight.")
+                         : "A duel, a Sprint or the Daily Puzzle today stacks day \(s.streak + 1). Skip it and the tower falls at midnight.")
                         .font(.ui(14)).foregroundStyle(Theme.muted)
                         .fixedSize(horizontal: false, vertical: true)
                     HStack(spacing: 8) {

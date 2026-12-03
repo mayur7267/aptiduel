@@ -34,6 +34,23 @@ public protocol APIClient: AnyObject, Sendable {
     func mySubjects() async throws -> SubjectRatings
     func companyMatch(_ company: String) async throws -> MatchStart
     func dailyChallenge() async throws -> DuelRef
+    // Today's Dailies, one per subject (0032_daily_subjects.sql); nil on an
+    // older server, which has only the one Aptitude Daily.
+    func dailyToday() async throws -> DailyToday?
+    // Today's Daily in a subject. Aptitude uses the original call.
+    func dailyChallenge(_ subject: Subject) async throws -> DuelRef
+    // A finished Daily next to everyone else's; nil on an older server.
+    func dailyResult(_ duelId: String) async throws -> DailyResult?
+    // The Daily Puzzle: today's game and board, and posting your score
+    // (the first one counts).
+    func dailyPuzzle() async throws -> PuzzleInfo
+    func submitPuzzle(_ game: PuzzleGame, score: Int) async throws -> PuzzleInfo
+    // Sprint: three minutes, as many as you can, a weekly board. A nil
+    // choice is a skip.
+    func sprintStart(_ subject: SprintSubject) async throws -> SprintState
+    func sprintAnswer(_ runId: String, idx: Int, choice: Int?) async throws -> SprintAnswer
+    func sprintFinish(_ runId: String) async throws -> SprintState
+    func sprintBoard(_ subject: SprintSubject) async throws -> SprintBoard
     func duel(_ id: String) async throws -> Duel
     func nextQuestion(_ duelId: String) async throws -> QuestionView
     func submitAnswer(_ duelId: String, question: Int, choice: Int?) async throws -> AnswerResult

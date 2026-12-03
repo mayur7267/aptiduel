@@ -4,6 +4,7 @@ import DailyFeature
 import DesignSystem
 import Domain
 import FeedbackFeature
+import GamesFeature
 import HomeFeature
 import LeaderboardFeature
 import OnboardingFeature
@@ -21,6 +22,7 @@ struct RootView: View {
                 switch router.tab {
                 case .home: HomeView(model: container.home)
                 case .daily: DailyView(model: container.daily)
+                case .games: GamesHubView()
                 case .ranks: LeaderboardView(model: container.leaderboard)
                 case .profile: ProfileView(profile: container.profile, account: container.account)
                 }
@@ -95,6 +97,16 @@ struct RootView: View {
         // Challenge links: apticks://c/CODE, or the website's link once
         // universal links are set up (see ios/README.md).
         .onOpenURL { router.handle($0) }
+        #if DEBUG
+        // Screenshots and quick checks: -OpenGamesTab, or -OpenGame dartRange|seatThem.
+        .task {
+            let args = ProcessInfo.processInfo.arguments
+            if args.contains("-OpenGamesTab") { try? await Task.sleep(for: .seconds(2.5)); router.tab = .games }
+            guard let i = args.firstIndex(of: "-OpenGame"), i + 1 < args.count, let game = MiniGame(rawValue: args[i + 1]) else { return }
+            try? await Task.sleep(for: .seconds(2.5))
+            router.open(.game(game))
+        }
+        #endif
     }
 }
 
@@ -106,6 +118,7 @@ struct TabBar: View {
     private let items: [(AppTab, String, String)] = [
         (.home, "Home", "house.fill"),
         (.daily, "Daily", "calendar"),
+        (.games, "Games", "gamecontroller.fill"),
         (.ranks, "Ranks", "chart.bar.fill"),
         (.profile, "Profile", "person.fill"),
     ]

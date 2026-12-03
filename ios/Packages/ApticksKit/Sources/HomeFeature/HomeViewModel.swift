@@ -17,6 +17,9 @@ public final class HomeViewModel {
     // Your rating in each subject, for the Coding card. Optional: Home
     // works without it.
     public private(set) var subjects: SubjectRatings?
+    // Today's sheet (0032): nil on an older server (one Aptitude Daily).
+    public private(set) var today: DailyToday?
+    public private(set) var openingDaily: Subject?
     public private(set) var error: String?
     public private(set) var busy: HomeAction?
 
@@ -50,8 +53,10 @@ public final class HomeViewModel {
         async let d = api.myDuels(limit: 8)
         async let b = api.leaderboard(.college, limit: 5)
         async let s = try? api.mySubjects()
+        async let t = try? api.dailyToday()
         await test
         if let ratings = await s { subjects = ratings }
+        if let sheet = await t { today = sheet }
         do {
             let (me, duels, board) = try await (m, d, b)
             dailyJustDone = self.me.map { $0.quests.daily == 0 && me.quests.daily > 0 } ?? false
@@ -92,11 +97,31 @@ public final class HomeViewModel {
         busy = .daily
         error = nil
         do {
-            router.open(.duel(try await api.dailyChallenge().duelId))
+            // With today's sheet, "the Daily" is your Daily (the subject you play most).
+            let ref = if let today { try await api.dailyChallenge(today.main) } else { try await api.dailyChallenge() }
+            router.open(.duel(ref.duelId))
         } catch {
             self.error = error.localizedDescription
         }
         busy = nil
+    }
+
+    // A row of today's sheet: your result if you've played it, else the run.
+    public func openDaily(_ row: DailyRow) async {
+        if row.done, let id = row.duelId { return router.open(.result(id)) }
+        guard openingDaily == nil else { return }
+        openingDaily = row.subject
+        defer { openingDaily = nil }
+        do {
+            router.open(.duel(try await api.dailyChallenge(row.subject).duelId))
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
+    public func openPuzzle() {
+        guard let today else { return }
+        router.open(.dailyPuzzle(MiniGame(today.puzzle.game)))
     }
 
     // Your newest challenge link, while it can still be accepted (7 days).

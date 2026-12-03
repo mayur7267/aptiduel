@@ -154,6 +154,37 @@ public final class SupabaseBackend: APIClient, AccountClient {
     public func mySubjects() async throws -> SubjectRatings { try await rpc("my_subjects") }
     public func companyMatch(_ company: String) async throws -> MatchStart { try await rpc("company_match", ["p_company": .string(company)]) }
     public func dailyChallenge() async throws -> DuelRef { try await rpc("daily_challenge") }
+    public func dailyToday() async throws -> DailyToday? {
+        do {
+            return try await rpc("daily_today") as DailyToday
+        } catch let error as AppError where error.message.contains("Could not find the function") {
+            return nil
+        }
+    }
+    public func dailyChallenge(_ subject: Subject) async throws -> DuelRef {
+        subject == .aptitude ? try await rpc("daily_challenge") : try await rpc("daily_challenge", ["p_subject": .string(subject.rawValue)])
+    }
+    public func dailyResult(_ duelId: String) async throws -> DailyResult? {
+        do {
+            return try await rpc("daily_result", ["p_duel_id": .string(duelId)]) as DailyResult?
+        } catch let error as AppError where error.message.contains("Could not find the function") {
+            return nil
+        }
+    }
+    public func dailyPuzzle() async throws -> PuzzleInfo { try await rpc("daily_puzzle") }
+    public func submitPuzzle(_ game: PuzzleGame, score: Int) async throws -> PuzzleInfo {
+        try await rpc("daily_puzzle_submit", ["p_game": .string(game.rawValue), "p_score": .integer(max(0, score))])
+    }
+    public func sprintStart(_ subject: SprintSubject) async throws -> SprintState {
+        try await rpc("sprint_start", ["p_subject": .string(subject.rawValue)])
+    }
+    public func sprintAnswer(_ runId: String, idx: Int, choice: Int?) async throws -> SprintAnswer {
+        try await rpc("sprint_answer", ["p_run_id": .string(runId), "p_idx": .integer(idx), "p_choice": choice.map { .integer($0) } ?? .null])
+    }
+    public func sprintFinish(_ runId: String) async throws -> SprintState { try await rpc("sprint_finish", ["p_run_id": .string(runId)]) }
+    public func sprintBoard(_ subject: SprintSubject) async throws -> SprintBoard {
+        try await rpc("sprint_board", ["p_subject": .string(subject.rawValue)])
+    }
     public func duel(_ id: String) async throws -> Duel { try await rpc("get_duel", ["p_duel_id": .string(id)]) }
     public func nextQuestion(_ duelId: String) async throws -> QuestionView { try await rpc("next_question", ["p_duel_id": .string(duelId)]) }
     public func submitAnswer(_ duelId: String, question: Int, choice: Int?) async throws -> AnswerResult {

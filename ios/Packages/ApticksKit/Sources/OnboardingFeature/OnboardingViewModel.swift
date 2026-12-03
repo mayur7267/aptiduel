@@ -104,15 +104,19 @@ public final class OnboardingViewModel {
         }
     }
 
-    public enum Exit {
-        case play, explore, signIn
+    public enum Exit: Equatable {
+        // The subject the newcomer picked for their first duel.
+        case play(Subject), explore, signIn
     }
 
     public func finish(_ exit: Exit) async {
         if exit != .signIn { await saveProfile() }
         onboarding.finish()
         switch exit {
-        case .play: router.open(.matchmaking(nil))
+        case let .play(subject):
+            // Home opens on that subject's tab from now on (the website's key).
+            UserDefaults.standard.set(subject.rawValue, forKey: "apticks-subject")
+            router.open(subject == .aptitude ? .matchmaking(nil) : .subjectMatch(subject))
         case .explore: router.tab = .home
         case .signIn: router.tab = .profile
         }

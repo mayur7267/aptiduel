@@ -47,6 +47,7 @@ let package = Package(
         .library(name: "ChallengeFeature", targets: ["ChallengeFeature"]),
         .library(name: "OnboardingFeature", targets: ["OnboardingFeature"]),
         .library(name: "FeedbackFeature", targets: ["FeedbackFeature"]),
+        .library(name: "GamesFeature", targets: ["GamesFeature"]),
     ],
     dependencies: [
         .package(url: "https://github.com/supabase/supabase-swift", from: "2.55.0"),
@@ -72,6 +73,7 @@ let package = Package(
         .target(name: "ChallengeFeature", dependencies: feature, swiftSettings: ui),
         .target(name: "OnboardingFeature", dependencies: feature, swiftSettings: ui),
         .target(name: "FeedbackFeature", dependencies: feature, swiftSettings: ui),
+        .target(name: "GamesFeature", dependencies: feature, swiftSettings: ui),
 
         .testTarget(name: "DomainTests", dependencies: ["Domain"]),
         .testTarget(name: "DesignSystemTests", dependencies: ["DesignSystem"], swiftSettings: ui),

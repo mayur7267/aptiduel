@@ -50,7 +50,7 @@ final class ScreensUITests: XCTestCase {
         snap("84-name-2")
         app.textFields.firstMatch.typeText("\n") // Return saves and moves on
         film("85-ready", frames: 8, every: 0.35)
-        tap("Find my first match")
+        tap("Start my first duel in Aptitude")
         XCTAssertTrue(app.staticTexts["Quick Match"].waitForExistence(timeout: 10))
     }
 

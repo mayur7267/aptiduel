@@ -2,7 +2,7 @@ import Domain
 import SwiftUI
 
 public enum AppTab: Hashable, Sendable {
-    case home, daily, ranks, profile
+    case home, daily, games, ranks, profile
 }
 
 // Full-screen flows over the tabs, like the website's /play and /duel pages.
@@ -17,6 +17,39 @@ public enum Screen: Hashable, Sendable {
     case player(String) // someone's public profile
     case campus(Int) // a college's campus link: join its board
     case streak // your Streak Tower
+    case game(MiniGame) // a solo mind game against Tiko
+    case dailyPuzzle(MiniGame) // today's Daily Puzzle: seeded, one try
+    case sprint // three minutes, as many as you can
+}
+
+// The mind games: quick solo games on top of the subject duels.
+public enum MiniGame: String, Hashable, Sendable, CaseIterable {
+    case dartRange // aptitude: estimate on a number line
+    case seatThem // reasoning: circular seating puzzles
+    case codeRunner // coding: what does this code print? (plus surprise gate puzzles)
+    case wordSlice // english: slice the words that add nothing
+    case crackLock // logic: find a lock's code from clues
+
+    // The website's name for it (the Daily Puzzle's game).
+    public var puzzle: PuzzleGame {
+        switch self {
+        case .dartRange: .dart
+        case .seatThem: .seat
+        case .codeRunner: .code
+        case .wordSlice: .words
+        case .crackLock: .lock
+        }
+    }
+
+    public init(_ puzzle: PuzzleGame) {
+        switch puzzle {
+        case .dart: self = .dartRange
+        case .seat: self = .seatThem
+        case .code: self = .codeRunner
+        case .words: self = .wordSlice
+        case .lock: self = .crackLock
+        }
+    }
 }
 
 // One presented flow. Its screen changes in place (matchmaking → duel →

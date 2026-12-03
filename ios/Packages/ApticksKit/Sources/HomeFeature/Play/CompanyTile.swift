@@ -2,10 +2,49 @@ import DesignSystem
 import Domain
 import SwiftUI
 
-// A company's initials on its brand colour: "TCS", "HCL", "TM", "I".
+// Company logos come from the website (Links.site/logos/<slug>.png), not
+// the app bundle, so one can be taken down without a new build. Loaded
+// once per launch; a failed load is tried again next time it's shown.
+@MainActor
+final class CompanyLogos {
+    static let shared = CompanyLogos()
+    private var loads: [String: Task<UIImage?, Never>] = [:]
+    private var images: [String: UIImage] = [:]
+
+    func cached(_ slug: String) -> UIImage? { images[slug] }
+
+    func load(_ slug: String) async -> UIImage? {
+        if let image = images[slug] { return image }
+        let task = loads[slug] ?? Task { await Self.fetch(slug) }
+        loads[slug] = task
+        let image = await task.value
+        loads[slug] = nil
+        if let image { images[slug] = image }
+        return image
+    }
+
+    nonisolated private static func fetch(_ slug: String) async -> UIImage? {
+        guard let url = URL(string: "\(Links.site)/logos/\(slug).png"),
+              let (data, response) = try? await URLSession.shared.data(from: url),
+              (response as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+        return UIImage(data: data)
+    }
+}
+
+// A company's logo on white (a circle, or a tile 1.75× as wide), or until
+// it loads, its initials on its brand colour: "TCS", "HCL", "TM", "I".
 struct CompanyMark: View {
     let company: Company
     var size: CGFloat = 36
+    var wide = false
+    @State private var logo: UIImage?
+
+    init(company: Company, size: CGFloat = 36, wide: Bool = false) {
+        self.company = company
+        self.size = size
+        self.wide = wide
+        _logo = State(initialValue: CompanyLogos.shared.cached(company.slug))
+    }
 
     private var initials: String {
         let words = company.name.split(separator: " ")
@@ -15,12 +54,36 @@ struct CompanyMark: View {
     }
 
     var body: some View {
-        Text(initials)
-            .font(.system(size: size * (initials.count > 2 ? 0.28 : 0.36), weight: .heavy))
-            .foregroundStyle(.white)
-            .frame(width: size, height: size)
-            .background(Circle().fill(Color(hex: String(company.hex.dropFirst()))))
-            .accessibilityHidden(true)
+        Group {
+            if let logo {
+                Image(uiImage: logo)
+                    .resizable()
+                    .interpolation(.high)
+                    .scaledToFit()
+                    .padding(.horizontal, size * (wide ? 0.18 : 0.15))
+                    .padding(.vertical, size * (wide ? 0.22 : 0.15))
+                    .frame(width: wide ? size * 1.75 : size, height: size)
+                    .background {
+                        if wide {
+                            RoundedRectangle(cornerRadius: size * 0.28, style: .continuous).fill(.white)
+                        } else {
+                            Circle().fill(.white)
+                        }
+                    }
+                    .transition(.opacity)
+            } else {
+                Text(initials)
+                    .font(.system(size: size * (initials.count > 2 ? 0.28 : 0.36), weight: .heavy))
+                    .foregroundStyle(.white)
+                    .frame(width: size, height: size)
+                    .background(Circle().fill(Color(hex: String(company.hex.dropFirst()))))
+            }
+        }
+        .task(id: company.slug) {
+            guard logo == nil, let image = await CompanyLogos.shared.load(company.slug) else { return }
+            withAnimation(.easeOut(duration: 0.2)) { logo = image }
+        }
+        .accessibilityHidden(true)
     }
 }
 
@@ -98,7 +161,7 @@ struct CompanySheet: View {
                         Button { onPick(c) } label: {
                             VStack(alignment: .leading, spacing: 8) {
                                 HStack(alignment: .top) {
-                                    CompanyMark(company: c)
+                                    CompanyMark(company: c, wide: true)
                                     Spacer(minLength: 0)
                                     if mine { Chip("Your test", fg: Theme.violet, bg: Theme.violetTint, size: 10) }
                                 }
@@ -117,6 +180,10 @@ struct CompanySheet: View {
                         .accessibilityHint(c.blurb)
                     }
                 }
+                Text("Not affiliated with these companies. Logos belong to their owners.")
+                    .font(.ui(11)).foregroundStyle(Theme.muted)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .multilineTextAlignment(.center)
             }
             .padding(20)
         }

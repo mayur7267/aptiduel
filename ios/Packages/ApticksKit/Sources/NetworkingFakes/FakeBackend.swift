@@ -40,6 +40,7 @@ public final class FakeBackend: APIClient, AccountClient {
         switch subject {
         case .coding: codingRating = value; codingGames = games
         case .english: englishRating = value; englishGames = games
+        case .gk: gkRating = value; gkGames = games
         case .aptitude: rating = value
         }
     }
@@ -93,6 +94,27 @@ public final class FakeBackend: APIClient, AccountClient {
     private var codingGames = 0
     private var englishRating = 1000
     private var englishGames = 0
+    private var gkRating = 1000
+    private var gkGames = 0
+    // The Daily Puzzle and Sprint (0032).
+    private var puzzleScore: Int?
+    private var sprints: [String: SprintRun] = [:]
+    private var sprintBest: [SprintSubject: Int] = [:]
+
+    final class SprintRun {
+        let id: String
+        let subject: SprintSubject
+        let endsAt: Date
+        var score = 0, correct = 0, answered = 0, combo = 0, bestCombo = 0
+        var asked: [Int] = [] // indexes into the subject's questions
+        var open: Int?
+        var finished = false
+        init(id: String, subject: SprintSubject, endsAt: Date) {
+            self.id = id
+            self.subject = subject
+            self.endsAt = endsAt
+        }
+    }
     private var guest = true
     // The pretend player's id (the number on the Profile card is made from it).
     private var meId = "fake-user"
@@ -210,11 +232,29 @@ public final class FakeBackend: APIClient, AccountClient {
                             "pseudo": "// \"/\" is integer division: 7 / 2 = 3\n\nInteger x = 123\nInteger s = 0\nwhile (x > 0)\n  s = s + x mod 10\n  x = x / 10\nend while\nprint s"]),
     ]
 
-    private func questions(for r: Run) -> [FakeQuestion] {
-        switch r.subject {
-        case .coding: Self.codingQuestions
-        case .english: Self.englishQuestions
-        case .aptitude: Self.questions
+    // GK: five topics (the real ones come from scripts/generate-gk.ts).
+    static let gkQuestions: [FakeQuestion] = [
+        FakeQuestion(section: "gk", topic: "States & capitals", body: "What is the capital of Meghalaya?",
+                     options: ["Aizawl", "Shillong", "Kohima", "Imphal"], correctIdx: 1, explanation: "Shillong is the capital of Meghalaya."),
+        FakeQuestion(section: "gk", topic: "Science", body: "What is the SI unit of force?",
+                     options: ["Joule", "Pascal", "Newton", "Watt"], correctIdx: 2, explanation: "The SI unit of force is the newton."),
+        FakeQuestion(section: "gk", topic: "Indian geography", body: "Which river is called the \"Sorrow of Bihar\"?",
+                     options: ["Kosi", "Gandak", "Son", "Ganga"], correctIdx: 0, explanation: "The Kosi floods often, so it is called the Sorrow of Bihar."),
+        FakeQuestion(section: "gk", topic: "Books & authors", body: "Who wrote \"Wings of Fire\"?",
+                     options: ["R.K. Narayan", "A.P.J. Abdul Kalam", "Ruskin Bond", "Khushwant Singh"], correctIdx: 1,
+                     explanation: "\"Wings of Fire\" was written by A.P.J. Abdul Kalam."),
+        FakeQuestion(section: "gk", topic: "Space", body: "What was the name of Chandrayaan-3's rover?",
+                     options: ["Vikram", "Pragyan", "Aryabhata", "Rohini"], correctIdx: 1, explanation: "The rover was Pragyan; the lander was Vikram."),
+    ]
+
+    private func questions(for r: Run) -> [FakeQuestion] { Self.bank(r.subject) }
+
+    static func bank(_ s: Subject) -> [FakeQuestion] {
+        switch s {
+        case .coding: codingQuestions
+        case .english: englishQuestions
+        case .gk: gkQuestions
+        case .aptitude: questions
         }
     }
 
@@ -513,6 +553,7 @@ public final class FakeBackend: APIClient, AccountClient {
             "aptitude": ["rating": rating, "games": 6 + runs.count],
             "coding": ["rating": codingRating, "games": codingGames],
             "english": ["rating": englishRating, "games": englishGames],
+            "gk": ["rating": gkRating, "games": gkGames],
         ])
     }
 
@@ -521,10 +562,137 @@ public final class FakeBackend: APIClient, AccountClient {
         return try decode(["duel_id": newRun(.quick, company: company, opponent: "Bolt", bot: true).id, "resumed": false])
     }
 
-    public func dailyChallenge() async throws -> DuelRef {
+    public func dailyChallenge() async throws -> DuelRef { try await dailyChallenge(.aptitude) }
+
+    public func dailyChallenge(_ subject: Subject) async throws -> DuelRef {
         try await pause()
-        let daily = runs.values.first { $0.mode == .daily } ?? newRun(.daily, opponent: nil, bot: false)
+        let daily = runs.values.first { $0.mode == .daily && $0.subject == subject } ?? newRun(.daily, subject: subject, opponent: nil, bot: false)
         return try decode(["duel_id": daily.id])
+    }
+
+    // Pretend crowds, so the sheet looks lived in.
+    private static let dailyPlayers: [Subject: Int] = [.aptitude: 1240, .coding: 512, .english: 803, .gk: 377]
+
+    public func dailyToday() async throws -> DailyToday? {
+        try await pause()
+        let rows: [[String: Any]] = Subject.allCases.map { s in
+            let r = runs.values.first { $0.mode == .daily && $0.subject == s }
+            let done = r?.finished ?? false
+            let base = Self.dailyPlayers[s] ?? 0
+            return [
+                "subject": s.rawValue, "started": r != nil, "done": done, "duel_id": opt(r?.id),
+                "correct": opt(r.map { $0.answers.filter(\.correct).count }), "score": opt(r.map { $0.answers.reduce(0) { $0 + $1.points } }),
+                "total_ms": opt(r.map { $0.answers.reduce(0) { $0 + $1.ms } }), "grid": opt(done ? r?.answers.map(\.correct) : nil),
+                "players": base + (done ? 1 : 0), "rank": opt(done ? max(1, base / 9) : nil),
+            ]
+        }
+        let main = order.compactMap { runs[$0] }.first.map(\.subject) ?? .aptitude
+        return try decode(["day": "2026-12-03", "main": main.rawValue, "subjects": rows, "puzzle": puzzleJSON()])
+    }
+
+    public func dailyResult(_ duelId: String) async throws -> DailyResult? {
+        try await pause()
+        let r = try run(duelId)
+        guard r.mode == .daily, r.finished else { return nil }
+        let base = Self.dailyPlayers[r.subject] ?? 100
+        let right = r.answers.filter(\.correct).count
+        return try decode([
+            "subject": r.subject.rawValue, "players": base + 1, "rank": max(1, base / (right + 2)), "beat_pct": min(99, 18 * right + 7),
+            "college": ["name": collegeName ?? "Your college", "players": 23, "rank": max(1, 6 - right)],
+            "q_rates": [88, 71, 54, 39, 18],
+            "top": [["name": "Riya S.", "score": 742, "correct": 5, "total_ms": 52_000, "is_me": false],
+                    ["name": "Arjun K.", "score": 731, "correct": 5, "total_ms": 58_000, "is_me": false],
+                    ["name": "You", "score": r.answers.reduce(0) { $0 + $1.points }, "correct": right, "total_ms": r.answers.reduce(0) { $0 + $1.ms }, "is_me": true]],
+        ])
+    }
+
+    private func puzzleJSON() -> [String: Any] {
+        let seed = PuzzleGame.todaySeed(now())
+        let game = PuzzleGame.allCases[((seed % 5) + 5) % 5]
+        var top: [[String: Any]] = [["name": "Riya S.", "score": 1840, "is_me": false], ["name": "Kabir M.", "score": 1520, "is_me": false]]
+        if let s = puzzleScore { top.append(["name": name, "score": s, "is_me": true]); top.sort { ($0["score"] as! Int) > ($1["score"] as! Int) } }
+        return ["game": game.rawValue, "seed": seed, "done": puzzleScore != nil, "score": opt(puzzleScore), "players": 96 + (puzzleScore == nil ? 0 : 1),
+                "rank": opt(puzzleScore.map { s in 1 + top.filter { ($0["score"] as! Int) > s }.count }), "best": 1840, "top": top]
+    }
+
+    public func dailyPuzzle() async throws -> PuzzleInfo {
+        try await pause()
+        return try decode(puzzleJSON())
+    }
+
+    public func submitPuzzle(_ game: PuzzleGame, score: Int) async throws -> PuzzleInfo {
+        try await pause()
+        if puzzleScore == nil { puzzleScore = max(0, score) }
+        return try decode(puzzleJSON())
+    }
+
+    // Sprint ------------------------------------------------------------------
+    private static func sprintBank(_ s: SprintSubject) -> [FakeQuestion] {
+        bank(s.subject).filter { $0.figure == nil && $0.code == nil }
+    }
+
+    private func sprintJSON(_ r: SprintRun) -> [String: Any] {
+        if r.finished || now() > r.endsAt.addingTimeInterval(1.5) {
+            r.finished = true
+            let before = sprintBest[r.subject]
+            if r.score > (before ?? -1) { sprintBest[r.subject] = r.score }
+            return ["run_id": r.id, "done": true, "subject": r.subject.rawValue, "score": r.score, "correct": r.correct, "answered": r.answered,
+                    "best_combo": r.bestCombo, "best_before": opt(before), "week_rank": 4, "week_players": 61]
+        }
+        let bank = Self.sprintBank(r.subject)
+        if r.open == nil { r.open = r.asked.count; r.asked.append(r.asked.count % bank.count) }
+        let q = bank[r.asked[r.open!]]
+        return ["run_id": r.id, "done": false, "subject": r.subject.rawValue, "remaining_ms": max(0, Int(r.endsAt.timeIntervalSince(now()) * 1000)),
+                "score": r.score, "correct": r.correct, "answered": r.answered, "combo": r.combo,
+                "question": ["idx": r.open!, "section": q.section, "topic": q.topic, "body": q.body, "options": q.options]]
+    }
+
+    public func sprintStart(_ subject: SprintSubject) async throws -> SprintState {
+        try await pause()
+        counter += 1
+        let r = SprintRun(id: "fake-sprint-\(counter)", subject: subject, endsAt: now().addingTimeInterval(180))
+        sprints[r.id] = r
+        return try decode(sprintJSON(r))
+    }
+
+    public func sprintAnswer(_ runId: String, idx: Int, choice: Int?) async throws -> SprintAnswer {
+        try await pause()
+        guard let r = sprints[runId] else { throw AppError("That sprint isn't yours.") }
+        guard !r.finished, now() <= r.endsAt.addingTimeInterval(1.5), r.open == idx else {
+            return try decode(["result": NSNull(), "state": sprintJSON(r)])
+        }
+        let q = Self.sprintBank(r.subject)[r.asked[idx]]
+        let ok = choice == q.correctIdx
+        r.combo = ok ? r.combo + 1 : 0
+        let mult = ok ? SprintState.multiplier(r.combo) : 1
+        let pts = ok ? 10 * mult : 0
+        r.score += pts
+        r.correct += ok ? 1 : 0
+        r.answered += choice == nil ? 0 : 1
+        r.bestCombo = max(r.bestCombo, r.combo)
+        r.open = nil
+        return try decode(["result": ["idx": idx, "correct": ok, "correct_idx": q.correctIdx, "points": pts, "mult": mult, "skipped": choice == nil],
+                           "state": sprintJSON(r)])
+    }
+
+    public func sprintFinish(_ runId: String) async throws -> SprintState {
+        try await pause()
+        guard let r = sprints[runId] else { throw AppError("That sprint isn't yours.") }
+        r.finished = true
+        return try decode(sprintJSON(r))
+    }
+
+    public func sprintBoard(_ subject: SprintSubject) async throws -> SprintBoard {
+        try await pause()
+        var top: [[String: Any]] = [["name": "Riya S.", "score": 410, "rank": 1, "is_me": false], ["name": "Arjun K.", "score": 380, "rank": 2, "is_me": false],
+                                    ["name": "Neha P.", "score": 290, "rank": 3, "is_me": false]]
+        if let b = sprintBest[subject] {
+            top.append(["name": name, "score": b, "rank": 0, "is_me": true])
+            top.sort { ($0["score"] as! Int) > ($1["score"] as! Int) }
+            top = top.enumerated().map { i, x in var y = x; y["rank"] = i + 1; return y }
+        }
+        let mine = top.firstIndex { $0["is_me"] as! Bool }
+        return try decode(["players": 61, "me": opt(mine.map { ["rank": $0 + 1, "score": sprintBest[subject]!] }), "best_ever": opt(sprintBest[subject]), "top": top])
     }
 
     public func duel(_ id: String) async throws -> Duel {

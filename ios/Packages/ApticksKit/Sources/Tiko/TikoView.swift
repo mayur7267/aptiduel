@@ -4,7 +4,8 @@ import UIKit
 
 // Tiko, the Apticks mascot: a little lime alien whose antenna is the
 // stopwatch button. Drawn from the same shapes as the website's SVG
-// (web/src/components/tiko.tsx) so it looks and moves the same. Idle
+// (web/src/components/tiko.tsx) so it looks and moves the same, shaded
+// like soft 3D clay to match the games. Idle
 // motion (hops, blinking, antenna wiggle) runs off one timeline. Tapping
 // Tiko gets a reaction: a physics jump, a flip or a giggle, with a burst
 // of stars; five quick taps make it dizzy. Motion is skipped for people
@@ -33,6 +34,12 @@ private let INK = Theme.ink
 private let LIME = Theme.lime
 private let ORANGE = Theme.orange
 private let VIOLET = Theme.violet
+// Clay shading: a light top, the lime, a deep underside.
+private let LIME_LIGHT = Color(red: 0.918, green: 1, blue: 0.604)
+private let LIME_DARK = Color(red: 0.435, green: 0.549, blue: 0.071)
+private let LIME_DEEP = Color(red: 0.373, green: 0.478, blue: 0.055)
+private let ORANGE_LIGHT = Color(red: 1, green: 0.824, blue: 0.71)
+private let ORANGE_DARK = Color(red: 0.722, green: 0.314, blue: 0.11)
 
 // Arm shapes, from shoulder to hand.
 private enum Arm: String {
@@ -214,12 +221,28 @@ enum TikoArt {
         return c
     }
 
+    // A soft clay ball: lit from the top left.
+    private static func ball(_ c: GraphicsContext, _ cx: CGFloat, _ cy: CGFloat, _ rx: CGFloat, _ ry: CGFloat,
+                             _ colors: [Color] = [LIME_LIGHT, LIME, LIME_DARK]) {
+        c.fill(ellipse(cx, cy, rx, ry), with: .radialGradient(Gradient(colors: colors), center: CGPoint(x: cx - rx * 0.3, y: cy - ry * 0.4),
+                                                               startRadius: 0, endRadius: max(rx, ry) * 1.5))
+    }
+
+    private static func shine(_ c: GraphicsContext, _ cx: CGFloat, _ cy: CGFloat, _ r: CGFloat) {
+        var s = around(c, cx, cy) { $0.rotate(by: .degrees(-30)) }
+        s.opacity = 0.8
+        s.fill(ellipse(cx, cy, r, r * 0.65), with: .color(.white))
+    }
+
     private static func arm(_ c: GraphicsContext, _ a: Arm, rotate: Double = 0) {
         let c = rotate == 0 ? c : around(c, 90, 74) { $0.rotate(by: .degrees(rotate)) }
-        line(c, a.rawValue, 10)
-        line(c, a.rawValue, 4.5, LIME)
+        line(c, a.rawValue, 9, LIME_DARK)
+        var top = c
+        top.translateBy(x: -0.6, y: -0.8)
+        line(top, a.rawValue, 5.5, LIME)
         let h = a.hand
-        blob(c, ellipse(h.x, h.y, 5.5, 5.5), fill: LIME, stroke: 3)
+        ball(c, h.x, h.y, 6.2, 6.2)
+        shine(c, h.x - 1.8, h.y - 2, 1.8)
     }
 
     // t is seconds since Tiko appeared, or nil for no motion at all.
@@ -241,12 +264,21 @@ enum TikoArt {
         // Antenna: the stopwatch button.
         let tilt = t.map { Idle.antenna.loop($0, period: 2.6)[0] } ?? 0
         let antenna = around(body, 60, 36) { $0.rotate(by: .degrees(tilt)) }
-        line(antenna, "M60 36 Q57 22 64 12", 3.5)
-        blob(antenna, ellipse(64, 11, 6.5, 6.5), fill: ORANGE, stroke: 3)
+        line(antenna, "M60 36 Q57 22 64 12", 4, LIME_DARK)
+        ball(antenna, 64, 11, 7, 7, [ORANGE_LIGHT, ORANGE, ORANGE_DARK])
+        shine(antenna, 61.5, 8.5, 2.6)
+
+        // A soft shadow on the floor (it stays put while Tiko hops).
+        var floor = ctx
+        floor.addFilter(.blur(radius: 2))
+        floor.opacity = 0.32
+        floor.fill(ellipse(60, 117, 30, 5), with: .color(.black))
 
         // Feet, then arms, behind the body.
-        blob(body, ellipse(46, 109, 10, 6.5), fill: LIME, stroke: 3)
-        blob(body, ellipse(74, 109, 10, 6.5), fill: LIME, stroke: 3)
+        for x: CGFloat in [46, 74] {
+            body.fill(ellipse(x, 111, 10.5, 6.5), with: .color(LIME_DARK))
+            ball(body, x, 109, 10, 6.5)
+        }
 
         let waveAngle = t.map { Idle.wave.loop($0, period: 1.2)[0] } ?? 0
         func arms() {
@@ -260,10 +292,16 @@ enum TikoArt {
         }
         if mood != .think { arms() }
 
-        blob(body, ellipse(60, 71, 36, 35), fill: LIME, stroke: 3.5)
-        var shine = around(body, 45, 50) { $0.rotate(by: .degrees(-25)) }
-        shine.opacity = 0.35
-        shine.fill(ellipse(45, 50, 11, 6), with: .color(.white))
+        // Body: a soft underside, the shaded ball, a gloss highlight.
+        body.fill(ellipse(60, 74, 36, 35), with: .color(LIME_DEEP))
+        ball(body, 60, 71, 36, 35, [LIME_LIGHT, LIME, LIME_DARK])
+        var gloss = around(body, 43, 48) { $0.rotate(by: .degrees(-25)) }
+        gloss.opacity = 0.6
+        gloss.addFilter(.blur(radius: 2))
+        gloss.fill(ellipse(43, 48, 13, 7), with: .color(.white))
+        var spot = around(body, 41, 46) { $0.rotate(by: .degrees(-25)) }
+        spot.opacity = 0.8
+        spot.fill(ellipse(41, 46, 5, 2.6), with: .color(.white))
         var cheeks = body
         cheeks.opacity = mood == .giggle ? 0.9 : 0.55
         cheeks.fill(ellipse(34, 81, 5.5, 3.2), with: .color(ORANGE))
@@ -307,7 +345,7 @@ enum TikoArt {
             let blink = t.map { Idle.blink.loop($0, period: 4.6)[0] } ?? 1
             let e = around(c, 60, 66) { $0.scaleBy(x: 1, y: blink) }
             for cx: CGFloat in [47, 73] {
-                blob(e, ellipse(cx, 66, 9.5, 11.5), fill: .white, stroke: 3)
+                blob(e, ellipse(cx, 66, 9.5, 11.5), fill: .white, stroke: 2.5)
                 e.fill(ellipse(cx + look.0, 66 + look.1, 5, 5), with: .color(INK))
                 e.fill(ellipse(cx + look.0 + 1.8, 66 + look.1 - 2, 1.6, 1.6), with: .color(.white))
             }

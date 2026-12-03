@@ -18,9 +18,11 @@ struct SubjectPlayCard: View {
     let rating: Int
     let coding: SubjectRating?
     let english: SubjectRating?
+    // nil until the server has GK (0032): its tab says "coming soon".
+    var gk: SubjectRating? = nil
     let onPlay: (Subject) -> Void
 
-    // GK shows as "coming soon". App Review can reject apps for
+    // GK shows as "coming soon" until the server has it. App Review can reject apps for
     // unfinished features (guideline 2.1): set false to hide them in a build.
     static let showComingSoon = true
 
@@ -39,7 +41,8 @@ struct SubjectPlayCard: View {
     @State private var progress: Double = 1
     @State private var pours = 0
 
-    private var tabs: [SubjectTab] { SubjectTab.allCases.filter { Self.showComingSoon || !$0.soon } }
+    private var gkSoon: Bool { gk == nil }
+    private var tabs: [SubjectTab] { SubjectTab.allCases.filter { $0 != .gk || !gkSoon || Self.showComingSoon } }
     private var tab: SubjectTab {
         let t = shown ?? SubjectTab(rawValue: storedTab) ?? .aptitude
         return tabs.contains(t) ? t : .aptitude
@@ -50,7 +53,7 @@ struct SubjectPlayCard: View {
         VStack(spacing: 0) {
             HStack(alignment: .bottom, spacing: PourShape.gap) {
                 ForEach(tabs) { t in
-                    SubjectTabButton(tab: t, on: t == tab) { select(t) }
+                    SubjectTabButton(tab: t, on: t == tab, soon: t == .gk && gkSoon) { select(t) }
                 }
             }
             .padding(.horizontal, PourShape.inset)
@@ -86,7 +89,8 @@ struct SubjectPlayCard: View {
         case .aptitude: QuickMatchCard(rating: rating) { onPlay(.aptitude) }
         case .coding: CodingCard(lang: lang, coding: coding, onPlay: { onPlay(.coding) }, onLang: { storedLang = $0.rawValue })
         case .english: EnglishCard(english: english) { onPlay(.english) }
-        case .gk: SoonCard(tab: t) { select(.aptitude) }
+        case .gk:
+            if gkSoon { SoonCard(tab: t) { select(.aptitude) } } else { GKCard(gk: gk) { onPlay(.gk) } }
         }
     }
 
@@ -175,7 +179,7 @@ private struct TabLook {
     let onEdge: Color, offEdge: Color
     let onText: Color, offText: Color
 
-    init(_ tab: SubjectTab) {
+    init(_ tab: SubjectTab, soon: Bool) {
         switch tab {
         case .aptitude:
             (base, fill, onEdge, offEdge, onText, offText) = (Theme.limeTint, Theme.lime, Theme.limeEdge, Color(hex: "3d4a14"), Theme.ink, Theme.lime)
@@ -183,6 +187,8 @@ private struct TabLook {
             (base, fill, onEdge, offEdge, onText, offText) = (Theme.violetTint, Theme.violet, CodingCard.edge, Theme.violetStrong, Theme.ink, Theme.violet)
         case .english:
             (base, fill, onEdge, offEdge, onText, offText) = (Theme.orangeTint, Theme.orange, EnglishCard.edge, Color(hex: "5a3420"), Theme.ink, Theme.orange)
+        case .gk where !soon:
+            (base, fill, onEdge, offEdge, onText, offText) = (Theme.skyTint, Theme.sky, Theme.skyEdge, Theme.skyStrong, Theme.ink, Theme.sky)
         case .gk:
             (base, fill, onEdge, offEdge, onText, offText) = (Color(hex: "0e1a21"), SoonCard.gkFill, SoonCard.gkEdge, Color(hex: "1f3a48"),
                                                             SoonCard.gkAccent, SoonCard.gkAccent.opacity(0.8))
@@ -212,10 +218,11 @@ nonisolated private struct TabShape: Shape {
 private struct SubjectTabButton: View {
     let tab: SubjectTab
     let on: Bool
+    var soon = false
     let action: () -> Void
 
     var body: some View {
-        let look = TabLook(tab)
+        let look = TabLook(tab, soon: soon)
         Button(action: action) {
             VStack(spacing: 4) {
                 Text(tab.glyph).font(.mono(17))
@@ -233,7 +240,7 @@ private struct SubjectTabButton: View {
             }
             .overlay { TabShape(open: true).stroke(on ? look.onEdge : look.offEdge, lineWidth: 2) }
             .overlay(alignment: .topTrailing) {
-                if tab.soon {
+                if soon {
                     Text("SOON")
                         .font(.mono(8))
                         .tracking(0.8)
@@ -252,7 +259,7 @@ private struct SubjectTabButton: View {
         // The open tab overlaps the card's top border, so they read as one.
         .offset(y: on ? 2 : 0)
         .animation(.easeOut(duration: SubjectPlayCard.riseSeconds), value: on)
-        .accessibilityLabel(tab.soon ? "\(tab.label), coming soon" : tab.label)
+        .accessibilityLabel(soon ? "\(tab.label), coming soon" : tab.label)
         .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
     }
 }
@@ -462,5 +469,89 @@ struct EnglishCard: View {
     private var ratingLine: String {
         guard let english, english.games > 0 else { return "A rating of its own" }
         return "English rating \(english.rating)"
+    }
+}
+
+// GK, the fourth subject (0032_daily_subjects.sql): sky blue, rings like a
+// quiz buzzer's.
+struct GKCard: View {
+    let gk: SubjectRating?
+    let onPlay: () -> Void
+
+    static let ink = Color(hex: "0b2a3a")
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
+        Button(action: onPlay) {
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(spacing: 14) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("1V1 · GK")
+                            .font(.mono(11))
+                            .tracking(1.2)
+                            .foregroundStyle(Theme.lime)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(RoundedRectangle(cornerRadius: 6).fill(Theme.ink))
+                            .rotationEffect(.degrees(-3))
+                            .padding(.bottom, 2)
+                        Text("Quick Match").font(.display(22)).foregroundStyle(Theme.ink)
+                        Text("India, science, history, sport · 2 min").font(.ui(13, .medium)).foregroundStyle(Self.ink)
+                        Label(ratingLine, systemImage: "globe.asia.australia.fill")
+                            .font(.ui(12, .bold))
+                            .foregroundStyle(Self.ink.opacity(0.8))
+                    }
+                    .multilineTextAlignment(.leading)
+                    Spacer(minLength: 0)
+                    VStack(spacing: 2) {
+                        Image(systemName: "bolt.fill").font(.system(size: 22, weight: .black))
+                        Text("PLAY").font(.display(11))
+                    }
+                    .foregroundStyle(Theme.sky)
+                    .frame(width: 62, height: 62)
+                    .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.ink))
+                    .sticker(18, pop: Theme.skyPop)
+                    .rotationEffect(.degrees(6))
+                }
+                Spacer(minLength: 12)
+                Text("Capitals · Polity · Science · Firsts")
+                    .font(.mono(12))
+                    .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .padding(.horizontal, 10)
+                    .frame(maxWidth: .infinity, minHeight: 30, alignment: .leading)
+                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Theme.ink.opacity(0.1)))
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background {
+                ZStack {
+                    shape.fill(Theme.skyPop).offset(x: 4, y: 4)
+                    shape.fill(Theme.sky)
+                    // Rings from the top corner, like a buzzer going off. A
+                    // Canvas is exactly the card's size, so nothing spills out.
+                    Canvas { ctx, size in
+                        let c = CGPoint(x: size.width - 24, y: 20)
+                        for i in 1..<9 {
+                            let r = CGFloat(i) * 34
+                            ctx.stroke(Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: r * 2, height: r * 2)),
+                                       with: .color(Theme.ink.opacity(0.05)), lineWidth: 1)
+                        }
+                    }
+                    .clipShape(shape)
+                }
+            }
+            .overlay(shape.strokeBorder(Theme.skyEdge, lineWidth: 2))
+            .contentShape(shape)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("GK Quick Match")
+        .accessibilityHint("5 general knowledge questions. About 2 minutes.")
+    }
+
+    private var ratingLine: String {
+        guard let gk, gk.games > 0 else { return "A rating of its own" }
+        return "GK rating \(gk.rating)"
     }
 }

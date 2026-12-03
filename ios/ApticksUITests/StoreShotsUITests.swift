@@ -264,4 +264,14 @@ final class StoreShotsUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Accept challenge"].waitForExistence(timeout: 10))
         shot("16-challenge")
     }
+
+    // The Games tab (from 1.3): five brain games against Tiko.
+    @MainActor
+    func testGames() {
+        start()
+        tap("Games")
+        XCTAssertTrue(app.staticTexts["Dart Range"].waitForExistence(timeout: 10))
+        sleep(1)
+        shot("30-games")
+    }
 }

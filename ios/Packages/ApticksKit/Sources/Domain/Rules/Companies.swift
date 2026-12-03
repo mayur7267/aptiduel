@@ -33,6 +33,11 @@ public let COMPANIES: [Company] = [
     Company(slug: "hexaware",      name: "Hexaware",       blurb: "Numerical, verbal and reasoning",   emoji: "🟠", hex: "#e65100"),
     Company(slug: "mphasis",       name: "Mphasis",        blurb: "Quant, logical and verbal",         emoji: "🟣", hex: "#4a148c"),
     Company(slug: "deloitte",      name: "Deloitte",       blurb: "Numerical, logical and verbal",     emoji: "🟢", hex: "#006064"),
+    Company(slug: "ltimindtree",   name: "LTIMindtree",    blurb: "Quant, logical and verbal",         emoji: "🔵", hex: "#0b3b8c"),
+    Company(slug: "ibm",           name: "IBM",            blurb: "Cognitive and abstract reasoning",  emoji: "🔵", hex: "#1f70c1"),
+    Company(slug: "zoho",          name: "Zoho",           blurb: "Puzzles, reasoning and maths",      emoji: "🔴", hex: "#e42527"),
+    Company(slug: "virtusa",       name: "Virtusa",        blurb: "Quant, analytical and verbal",      emoji: "🟢", hex: "#5a2d82"),
+    Company(slug: "persistent",    name: "Persistent",     blurb: "Numerical, reasoning and verbal",   emoji: "🟠", hex: "#fd5f07"),
 ]
 
 public func company(named name: String?) -> Company? {

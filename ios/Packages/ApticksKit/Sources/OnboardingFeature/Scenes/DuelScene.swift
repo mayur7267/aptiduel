@@ -1,4 +1,5 @@
 import DesignSystem
+import Domain
 import SwiftUI
 import Tiko
 
@@ -93,6 +94,7 @@ struct DuelScene: View {
         // The fuse burns while Tiko decides, and stops at the answer.
         let left = answered ? 0.62 : 1 - 0.38 * phase(t, 0.9, T.toB + 0.45, .linear)
         return VStack(alignment: .leading, spacing: 10) {
+            subjects(t: t)
             HStack {
                 Text("Question 1 of 5").font(.ui(12, .semibold)).foregroundStyle(Theme.muted)
                 Spacer()
@@ -120,6 +122,29 @@ struct DuelScene: View {
         .card(20, border: Theme.line, width: 2)
         .sticker(20)
         .position(x: x + width / 2, y: top + height / 2)
+    }
+
+    // The three subjects pop in along the top of the card, Aptitude picked
+    // (this card's question), like the tabs on Home.
+    private func subjects(t: Double) -> some View {
+        HStack(spacing: 6) {
+            ForEach(Array(Subject.allCases.enumerated()), id: \.offset) { i, s in
+                let look = SubjectRatingTiles.look(s)
+                let on = s == .aptitude
+                let k = phase(t, 0.35 + Double(i) * 0.12, 0.75 + Double(i) * 0.12, .easeOut)
+                HStack(spacing: 4) {
+                    Text(look.glyph).font(.mono(10))
+                    Text(s.label).font(.ui(11, .bold))
+                }
+                .foregroundStyle(on ? Theme.ink : look.fill)
+                .padding(.horizontal, 9)
+                .frame(height: 24)
+                .background(Capsule().fill(on ? look.fill : look.fill.opacity(0.12)))
+                .overlay(Capsule().strokeBorder(on ? look.edge : look.fill.opacity(0.45), lineWidth: 1.5))
+                .scaleEffect(0.6 + 0.4 * k)
+                .opacity(k)
+            }
+        }
     }
 
     private enum OptionState { case idle, wrong, right }

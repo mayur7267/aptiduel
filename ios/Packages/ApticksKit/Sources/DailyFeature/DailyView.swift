@@ -14,9 +14,23 @@ public struct DailyView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 Logo()
-                Text("Daily Challenge").font(.display(24)).foregroundStyle(Theme.text)
+                if model.today == nil {
+                    Text("Daily Challenge").font(.display(24)).foregroundStyle(Theme.text)
+                }
                 if let error = model.error {
                     ErrorNote(error) { Task { await model.load() } }
+                } else if let today = model.today {
+                    HStack(alignment: .bottom, spacing: 12) {
+                        TikoView(mood: .wave, size: 58)
+                        Text("Four subjects and a puzzle. Five questions each, easy to hard, the same for everyone. One try each.")
+                            .font(.ui(14)).foregroundStyle(Theme.muted)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    TodaySheet(today: today, resetsIn: untilIstMidnight(Date()), big: true, busy: model.opening,
+                               onSubject: { row in Task { await model.open(row) } }, onPuzzle: model.openPuzzle)
+                    Text("Any one Daily keeps your streak alive.")
+                        .font(.ui(13)).foregroundStyle(Theme.faint)
+                        .frame(maxWidth: .infinity)
                 } else if model.duel != nil || model.ready {
                     card(model.duel).rise()
                 } else {
