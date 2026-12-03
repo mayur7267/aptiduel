@@ -1,5 +1,6 @@
 // Dart Range: estimate the answer by throwing a dart at a number line.
 // Same rules as the iOS app (GamesFeature/Logic/DartQuestions.swift).
+import { rand } from "./rng";
 
 export type DartQuestion = { prompt: string; unit: string; answer: number; lineMax: number; tip: string };
 export type DartHit = "bullseye" | "great" | "good" | "close" | "miss";
@@ -17,13 +18,13 @@ export function hitFor(error: number, lineMax: number): DartHit {
   return e <= 0.015 ? "bullseye" : e <= 0.04 ? "great" : e <= 0.08 ? "good" : e <= 0.15 ? "close" : "miss";
 }
 
-const int = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
-const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
+const int = (a: number, b: number) => a + Math.floor(rand() * (b - a + 1));
+const pick = <T,>(xs: T[]) => xs[Math.floor(rand() * xs.length)];
 const n = (x: number) => (Math.round(x) === x ? String(x) : x.toFixed(1));
 
 // A round number comfortably past the answer: 1.35 to 2.4 times it.
 function lineEnd(answer: number) {
-  const raw = answer * (1.35 + Math.random() * 1.05);
+  const raw = answer * (1.35 + rand() * 1.05);
   const mag = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1))));
   for (const step of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (step * mag >= raw) return step * mag;
   return 10 * mag;

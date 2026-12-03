@@ -11,8 +11,10 @@ const LOOK: Record<Subject, { label: string; glyph: string; on: string; accent: 
   aptitude: { label: "Aptitude", glyph: "Σ", on: "border-[#9fc41f] bg-lime text-ink", accent: "text-lime" },
   coding: { label: "Coding", glyph: "</>", on: "border-[#8676e6] bg-violet text-ink", accent: "text-violet" },
   english: { label: "English", glyph: "Aa", on: "border-[#d4683a] bg-orange text-ink", accent: "text-orange" },
+  gk: { label: "GK", glyph: "?", on: "border-[#3d9fd1] bg-sky text-ink", accent: "text-sky" },
 };
-const ORDER: Subject[] = ["aptitude", "coding", "english"];
+// GK shows once the server has it (0032).
+const order = (s: Subjects): Subject[] => (["aptitude", "coding", "english", "gk"] as Subject[]).filter((x) => x !== "gk" || s.gk !== undefined);
 
 export function SubjectRatings({
   subjects,
@@ -28,8 +30,12 @@ export function SubjectRatings({
   // The tiles size to the row, not the screen: on the profile page's
   // narrow column (about 80px a tile) the numbers and padding shrink.
   return (
-    <div role={onSelect ? "radiogroup" : undefined} aria-label="Rating in each subject" className="@container grid grid-cols-3 gap-2">
-      {ORDER.map((s) => {
+    <div
+      role={onSelect ? "radiogroup" : undefined}
+      aria-label="Rating in each subject"
+      className={`@container grid gap-2 ${order(subjects).length === 4 ? "grid-cols-2 @min-[360px]:grid-cols-4" : "grid-cols-3"}`}
+    >
+      {order(subjects).map((s) => {
         const r = subjects[s];
         const played = r !== undefined && r.games > 0;
         const on = selected === s;

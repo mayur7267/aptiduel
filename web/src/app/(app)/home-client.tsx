@@ -1,9 +1,11 @@
 "use client";
 
+import { CompanyBadge } from "@/components/company-badge";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { api, readHomeCache, writeHomeCache, type Board, type DuelSummary, type Me } from "@/lib/api";
+import { api, readHomeCache, writeHomeCache, type Board, type DailyToday, type DuelSummary, type Me } from "@/lib/api";
+import { TodaySheet } from "@/components/daily-sheet";
 import { CARD, QuickMatchCard } from "./play-card";
 import { roomSubject } from "@/lib/subjects";
 import { COMPANIES } from "@/lib/companies";
@@ -46,6 +48,8 @@ export function HomeClient() {
   const [me, setMe] = useState<Me | null>(null);
   const [duels, setDuels] = useState<DuelSummary[]>([]);
   const [board, setBoard] = useState<Board | null>(null);
+  // Today's sheet (0032): null when the server has only the one Daily.
+  const [today, setToday] = useState<DailyToday | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [busy, setBusy] = useState<Action | null>(null);
@@ -84,8 +88,20 @@ export function HomeClient() {
         setMe((m) => m ?? cached.me);
         setDuels((d) => (d.length ? d : cached.duels));
         setBoard((b) => b ?? cached.board);
+        setToday((t) => t ?? cached.today ?? null);
       });
     }
+    // Its own call: an older server without daily_today just keeps the
+    // single Daily card.
+    api.dailyToday().then(
+      (t) => {
+        if (!active) return;
+        setToday(t);
+        const c = readHomeCache<HomeCache>();
+        if (c?.me) writeHomeCache({ ...c, today: t } satisfies HomeCache);
+      },
+      () => {},
+    );
     Promise.all([api.getMe(), api.myDuels(8), api.leaderboard("college", 5)])
       .then(([m, d, b]) => {
         if (!active) return;
@@ -93,7 +109,7 @@ export function HomeClient() {
         setDuels(d);
         setBoard(b);
         setError(null);
-        writeHomeCache({ me: m, duels: d, board: b } satisfies HomeCache);
+        writeHomeCache({ me: m, duels: d, board: b, today: readHomeCache<HomeCache>()?.today ?? null } satisfies HomeCache);
         const c = demoCelebration() ?? decideCelebration(m);
         setCelebrate(c);
         // The full moment already says it; otherwise a small note.
@@ -134,7 +150,8 @@ export function HomeClient() {
         await openRoom();
         return;
       }
-      const { duel_id } = await api.dailyChallenge();
+      // With today's sheet, "the Daily" is your Daily (the subject you play most).
+      const { duel_id } = today ? await api.dailyIn(today.main) : await api.dailyChallenge();
       router.push(`/duel/${duel_id}`);
     } catch (e) {
       setError((e as Error).message);
@@ -284,15 +301,25 @@ export function HomeClient() {
           <QuickMatchCard />
           <ChallengeCard me={me} latest={latestChallenge} busy={busy} onStart={() => start("challenge")} />
           <DuelSignIn open={signIn} onClose={() => setSignIn(false)} onDone={signedIn} />
-          <DailyCard
-            me={me}
-            now={new Date(minute * 60_000)}
-            resetsIn={untilIstMidnight(minute * 60_000)}
-            busy={busy}
-            onPlay={() => start("daily")}
-            onCalendar={() => setCalendar(true)}
-          />
+          {today ? (
+            <TodaySheet
+              today={today}
+              resetsIn={untilIstMidnight(minute * 60_000)}
+              week={{ days: me.daily_week, todayIdx: me.today_idx }}
+              onCalendar={() => setCalendar(true)}
+            />
+          ) : (
+            <DailyCard
+              me={me}
+              now={new Date(minute * 60_000)}
+              resetsIn={untilIstMidnight(minute * 60_000)}
+              busy={busy}
+              onPlay={() => start("daily")}
+              onCalendar={() => setCalendar(true)}
+            />
+          )}
         </div>
+        {today && <SprintCard />}
         <DailyCalendar
           open={calendar}
           onClose={() => setCalendar(false)}
@@ -396,12 +423,7 @@ function CompanyCard() {
                   : "border-line bg-raised hover:border-violet/60 hover:text-text cursor-pointer"
               }`}
             >
-              <span
-                className="flex size-9 shrink-0 items-center justify-center rounded-xl text-base shadow-sm"
-                style={{ backgroundColor: `${c.color}25`, border: `1.5px solid ${c.color}50` }}
-              >
-                {c.emoji}
-              </span>
+              <CompanyBadge c={c} />
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1.5 font-bold text-sm">
                   <span className="truncate">{c.name}</span>
@@ -596,6 +618,33 @@ function DailyCard({
         {busy === "daily" ? "Opening…" : doneToday ? "See today's rank" : "Play today's set"}
       </button>
     </div>
+  );
+}
+
+// Sprint (0032): three minutes, as many as you can, combos, a weekly board.
+function SprintCard() {
+  return (
+    <Link
+      href="/sprint"
+      style={{ animationDelay: "200ms" }}
+      className="sticker group relative isolate flex items-center gap-4 overflow-hidden rounded-[22px] border-2 border-[#5a3420] bg-[linear-gradient(110deg,#2a1c12_0%,#151a26_70%)] p-4 text-text [--pop:#4a2612] hover:text-text motion-safe:animate-rise sm:p-5"
+    >
+      <span aria-hidden="true" className="sticker grid size-12 shrink-0 -rotate-6 place-items-center rounded-2xl bg-orange text-ink [--pop:#9c4a1f] sm:size-14">
+        <Flame size={26} strokeWidth={2.4} className="motion-safe:animate-wiggle" />
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="flex items-center gap-2">
+          <span className="font-display text-[19px] font-bold">Sprint</span>
+          <span className="rounded-md bg-ink px-1.5 py-px font-mono text-[10px] font-black tracking-wider text-orange">3 MIN · NEW</span>
+        </span>
+        <span className="text-[13px] text-muted">As many as you can. Three right in a row doubles it, six triples it. Weekly board.</span>
+      </span>
+      <span className="hidden shrink-0 items-center gap-1 rounded-xl bg-orange px-4 py-2.5 text-sm font-bold text-ink sm:flex">
+        Start
+        <ChevronRight size={16} strokeWidth={2.6} />
+      </span>
+      <ChevronRight size={20} className="shrink-0 text-muted sm:hidden" />
+    </Link>
   );
 }
 
@@ -914,7 +963,7 @@ function demoCelebration(): Celebration | null {
   return null;
 }
 
-type HomeCache = { me: Me; duels: DuelSummary[]; board: Board | null };
+type HomeCache = { me: Me; duels: DuelSummary[]; board: Board | null; today?: DailyToday | null };
 
 function HomeLoading({ error, onRetry }: { error: string | null; onRetry: () => void }) {
   return (

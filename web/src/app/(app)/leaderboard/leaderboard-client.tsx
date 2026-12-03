@@ -8,6 +8,7 @@ import { batch, signed, siteUrl } from "@/lib/format";
 import { Copy, Message } from "@/components/icons";
 import { useCompanionPage } from "@/lib/companion";
 import type { Subject } from "@/lib/subjects";
+import { useGkLive } from "@/lib/gk-live";
 import { Avatar, ErrorNote, Logo, Spinner } from "@/components/ui";
 
 type Scope = "college" | "india";
@@ -18,11 +19,13 @@ const SUBJECTS: { id: Subject; label: string; glyph: string; on: string; off: st
   { id: "aptitude", label: "Aptitude", glyph: "Σ", on: "border-[#9fc41f] bg-lime text-ink", off: "text-lime" },
   { id: "coding", label: "Coding", glyph: "</>", on: "border-[#8676e6] bg-violet text-ink", off: "text-violet" },
   { id: "english", label: "English", glyph: "Aa", on: "border-[#d4683a] bg-orange text-ink", off: "text-orange" },
+  { id: "gk", label: "GK", glyph: "?", on: "border-[#3d9fd1] bg-sky text-ink", off: "text-sky" },
 ];
-const PLAY_HREF: Record<Subject, string> = { aptitude: "/play", coding: "/play/coding", english: "/play/english" };
+const PLAY_HREF: Record<Subject, string> = { aptitude: "/play", coding: "/play/coding", english: "/play/english", gk: "/play/gk" };
 
 export function LeaderboardClient() {
   const [subject, setSubject] = useState<Subject>("aptitude");
+  const gk = useGkLive();
   const [scope, setScope] = useState<Scope>("college");
   const [boards, setBoards] = useState<Partial<Record<Key, Board>>>({});
   const [error, setError] = useState<string | null>(null);
@@ -67,8 +70,8 @@ export function LeaderboardClient() {
         </span>
       </div>
 
-      <div role="radiogroup" aria-label="Subject" className="grid grid-cols-3 gap-2">
-        {SUBJECTS.map((s) => {
+      <div role="radiogroup" aria-label="Subject" className={`grid gap-2 ${gk ? "grid-cols-4" : "grid-cols-3"}`}>
+        {SUBJECTS.filter((s) => s.id !== "gk" || gk).map((s) => {
           const on = s.id === subject;
           return (
             <button

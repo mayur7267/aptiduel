@@ -10,6 +10,7 @@
 // "next to", and leans on "second / third to the right", "opposite" and
 // "not next to". Every puzzle is trimmed to the fewest clues that still
 // give one answer.
+import { rand } from "./rng";
 
 type Pair = "rightOf" | "leftOf" | "secondRightOf" | "secondLeftOf" | "thirdRightOf" | "thirdLeftOf" | "opposite" | "nextTo" | "notNextTo";
 export type Clue = { kind: Pair; a: number; b: number } | { kind: "between"; a: number; b: number; c: number };
@@ -90,7 +91,7 @@ function arrangements(n: number): Uint8Array {
 const shuffle = <T,>(xs: T[]) => {
   const a = [...xs];
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rand() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;

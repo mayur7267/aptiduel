@@ -10,6 +10,7 @@ import { useLiveState } from "@/lib/live";
 import { type Subject } from "@/lib/subjects";
 import { hasSavedSession } from "@/lib/supabase";
 import { publicSupabase } from "@/lib/supabase-public";
+import { useGkLive } from "@/lib/gk-live";
 import { Bolt, Check, Play } from "@/components/icons";
 import { SharePanel } from "@/components/share-panel";
 import { DuelSignIn } from "@/components/sign-in-form";
@@ -44,6 +45,12 @@ const ABOUT: Record<Subject, { label: string; glyph: string; line: string; point
     glyph: "Aa",
     line: "You race through the same 5 English questions, starting together: vocabulary, grammar and usage. Fast and right wins. About 3 minutes.",
     points: "Vocabulary, grammar, usage",
+  },
+  gk: {
+    label: "GK",
+    glyph: "?",
+    line: "You race through the same 5 general knowledge questions, starting together: India, science, history, sport. Fast and right wins. About 2 minutes.",
+    points: "India, science, history, sport",
   },
 };
 
@@ -370,6 +377,7 @@ const SUBJECT_LOOK: Record<Subject, { on: string; off: string }> = {
   aptitude: { on: "border-[#9fc41f] bg-lime text-ink", off: "border-line bg-surface text-lime hover:bg-raised" },
   coding: { on: "border-[#8676e6] bg-violet text-ink", off: "border-line bg-surface text-violet hover:bg-raised" },
   english: { on: "border-[#d4683a] bg-orange text-ink", off: "border-line bg-surface text-orange hover:bg-raised" },
+  gk: { on: "border-[#3d9fd1] bg-sky text-ink", off: "border-line bg-surface text-sky hover:bg-raised" },
 };
 
 function SubjectChip({ subject }: { subject: Subject }) {
@@ -383,11 +391,12 @@ function SubjectChip({ subject }: { subject: Subject }) {
 
 // The host's choice while waiting: the friend sees it change.
 function SubjectPicker({ subject, onPick }: { subject: Subject; onPick: (s: Subject) => void }) {
+  const gk = useGkLive();
   return (
     <div className="flex flex-col gap-2">
       <span className="font-mono text-[11px] font-bold tracking-wider text-faint uppercase">Subject</span>
       <div role="radiogroup" aria-label="Subject" className="flex flex-wrap gap-2">
-        {(Object.keys(ABOUT) as Subject[]).map((s) => {
+        {(Object.keys(ABOUT) as Subject[]).filter((s) => s !== "gk" || gk || s === subject).map((s) => {
           const on = s === subject;
           return (
             <button

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Tiko, type TikoMood } from "@/components/tiko";
 import { SUN, clay, records } from "@/components/game-fx";
+import { DailyRunResult } from "@/components/daily-puzzle";
+import { dailyPuzzleGame } from "@/lib/games/rng";
 
 // Tiko is the rival in every game. In the timed runs Tiko posts a
 // score near your best; beat it and Tiko sulks, miss it and Tiko teases.
@@ -66,9 +68,15 @@ export function ClayButton({ children, onClick, color = "#c8f135", text = "#0b0e
 
 // The card before a timed run: rules, Tiko's score, START.
 export function RunIntro({ title, icon, rules, tikoLine, best, ready, onStart }: { title: string; icon: ReactNode; rules: [string, string][]; tikoLine: string; best: string | null; ready: boolean; onStart: () => void }) {
+  const daily = dailyPuzzleGame() !== null;
   return (
     <div className="absolute inset-0 z-40 grid place-items-center overflow-y-auto bg-ink/92 p-6">
       <div className="game-pop-in flex w-full max-w-sm flex-col items-center gap-3.5">
+        {daily && (
+          <div className="game-slam rounded-lg px-3 py-1.5 font-mono text-[12px] font-black tracking-wider text-ink" style={{ ...clay("#6cc7ff", 3), ["--tilt" as string]: "-3deg" }}>
+            DAILY PUZZLE · SAME FOR ALL · ONE TRY
+          </div>
+        )}
         <div style={{ transform: "rotate(-6deg)" }}>{icon}</div>
         <div className="font-display text-3xl font-black">{title}</div>
         <div className="flex w-full flex-col gap-2.5 rounded-[20px] p-4" style={clay("#151a26", 5)}>
@@ -90,6 +98,8 @@ export function RunIntro({ title, icon, rules, tikoLine, best, ready, onStart }:
 // The card when the clock runs out: how you did against Tiko.
 export function RunOver({ score, tiko, tikoLine, stats, newBest, best, onAgain }: { score: number; tiko: number; tikoLine: string; stats: [string, string, string][]; newBest: boolean; best: string | null; onAgain: () => void }) {
   const won = score > tiko;
+  // Today's Daily Puzzle: one try, so the end card is the day's board.
+  const daily = dailyPuzzleGame() !== null;
   return (
     <div className="absolute inset-0 z-40 grid place-items-center overflow-y-auto bg-ink/92 p-6">
       <div className="flex w-full max-w-sm flex-col items-center gap-3.5">
@@ -113,8 +123,19 @@ export function RunOver({ score, tiko, tikoLine, stats, newBest, best, onAgain }
         ) : best ? (
           <div className="text-[13px] font-semibold text-muted">{best}</div>
         ) : null}
-        <ClayButton onClick={onAgain} className="h-14 w-full text-lg">Play again</ClayButton>
-        <Link href="/games" className="clay clay-press grid h-12 w-full place-items-center rounded-[18px] font-bold text-text hover:text-text" style={clay("#1d2333", 5)}>Done</Link>
+        {daily ? (
+          <>
+            <DailyRunResult score={score} />
+            <Link href="/daily" className="clay clay-press clay-gloss grid h-14 w-full place-items-center rounded-[18px] font-display text-lg font-black text-ink hover:text-ink" style={clay("#c8f135")}>
+              Back to Daily set
+            </Link>
+          </>
+        ) : (
+          <>
+            <ClayButton onClick={onAgain} className="h-14 w-full text-lg">Play again</ClayButton>
+            <Link href="/games" className="clay clay-press grid h-12 w-full place-items-center rounded-[18px] font-bold text-text hover:text-text" style={clay("#1d2333", 5)}>Done</Link>
+          </>
+        )}
       </div>
     </div>
   );

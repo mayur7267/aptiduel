@@ -17,7 +17,7 @@ export type Mark = "right" | "wrong" | "unknown";
 export type Phase = "loading" | "question" | "submitting" | "reveal";
 
 const KEYS = ["A", "B", "C", "D"];
-const SECTION_LABEL: Record<string, string> = { quant: "Quant", reasoning: "Reasoning", verbal: "Verbal", coding: "Coding" };
+const SECTION_LABEL: Record<string, string> = { quant: "Quant", reasoning: "Reasoning", verbal: "Verbal", coding: "Coding", gk: "GK" };
 
 export function DuelPlay({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);

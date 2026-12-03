@@ -7,6 +7,7 @@
 //
 // Circuits grow with `level`: more boxes, more sockets, a second NOT. Each
 // one is picked so only one way of placing the tray lights the bulb.
+import { rand } from "./rng";
 
 export type Piece = "AND" | "OR" | "NOT";
 export type GNode = { kind: "in"; v: boolean } | { kind: "box"; l: number; r: number };
@@ -30,7 +31,7 @@ const STEPS = [
 ];
 export const step = (level: number) => STEPS[Math.min(level, STEPS.length - 1)];
 
-const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
+const pick = <T,>(xs: T[]) => xs[Math.floor(rand() * xs.length)];
 
 // Each node's output after its socket (null while a box above it is empty).
 // The bulb is lit when wire[0] is true.
@@ -119,7 +120,7 @@ export function makeGates(level: number): GatePuzzle {
     ];
     for (let k = 1; k < B; k++) {
       const shallow = Math.min(...open.map((o) => o.depth));
-      const choices = open.filter((o) => o.depth <= 2 && (o.depth === shallow || Math.random() < 0.35));
+      const choices = open.filter((o) => o.depth <= 2 && (o.depth === shallow || rand() < 0.35));
       const o = pick(choices.length ? choices : open.filter((x) => x.depth <= 2));
       open.splice(open.indexOf(o), 1);
       raw.push({ kind: "box", l: -1, r: -1, depth: o.depth });
@@ -130,7 +131,7 @@ export function makeGates(level: number): GatePuzzle {
       raw.push({ kind: "in", l: -1, r: -1, depth: o.depth });
       raw[o.parent][o.side] = raw.length - 1;
     }
-    const nodes: GNode[] = raw.map((r) => (r.kind === "in" ? { kind: "in", v: Math.random() < 0.5 } : { kind: "box", l: r.l, r: r.r }));
+    const nodes: GNode[] = raw.map((r) => (r.kind === "in" ? { kind: "in", v: rand() < 0.5 } : { kind: "box", l: r.l, r: r.r }));
     const ins = nodes.filter((n) => n.kind === "in") as { kind: "in"; v: boolean }[];
     if (ins.every((n) => n.v === ins[0].v)) continue; // all 1s or all 0s is no puzzle
     const boxes = raw.map((r, i) => (r.kind === "box" ? i : -1)).filter((i) => i >= 0);
@@ -139,7 +140,7 @@ export function makeGates(level: number): GatePuzzle {
     const sockets = wiresAll.slice(0, S).sort((a, b) => a - b);
     // A random answer: each box AND or OR (both used), NOT on some sockets.
     const boxGates: Piece[] = boxes.map((_, i) => (B === 2 ? (i === 0 ? "AND" : "OR") : pick<Piece>(["AND", "OR"])));
-    if (B === 2 && Math.random() < 0.5) boxGates.reverse();
+    if (B === 2 && rand() < 0.5) boxGates.reverse();
     if (!boxGates.includes("AND") || !boxGates.includes("OR")) continue;
     const notAt = new Set(shuffle([...Array(S).keys()]).slice(0, N));
     const solution: (Piece | null)[] = [...boxGates, ...sockets.map((_, j) => (notAt.has(j) ? "NOT" : null))];
@@ -159,7 +160,7 @@ export function makeGates(level: number): GatePuzzle {
 function shuffle<T>(xs: T[]) {
   const a = [...xs];
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rand() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;

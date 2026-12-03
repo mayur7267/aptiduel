@@ -8,6 +8,7 @@
 // rules out three digits at once. Locks 3-4 still start from it; 5-6 lead
 // with two plain clues and add mixed ones ("one well placed, one wrongly
 // placed"); from lock 7 mixed clues lead. Every lock has exactly one answer.
+import { rand } from "./rng";
 
 export type LockClue = { guess: number[]; right: number; moved: number };
 export type LockPuzzle = { digits: number; clues: LockClue[]; code: number[] };
@@ -55,7 +56,7 @@ function codes(len: number) {
 const shuffle = <T,>(xs: T[]) => {
   const a = [...xs];
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rand() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;

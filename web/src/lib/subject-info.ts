@@ -20,4 +20,10 @@ export const SUBJECT_INFO: Record<Subject, { duel: string; what: string; live: s
     live: "Join and answer the same 5 English questions at the same time: vocabulary, grammar and usage. About 3 minutes.",
     points: "Vocabulary, grammar, usage",
   },
+  gk: {
+    duel: "a GK duel",
+    what: "5 general knowledge questions, about 2 minutes",
+    live: "Join and answer the same 5 GK questions at the same time: India, science, history, sport and more. About 2 minutes.",
+    points: "India, science, history, sport",
+  },
 };

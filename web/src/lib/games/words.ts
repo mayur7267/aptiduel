@@ -5,6 +5,7 @@
 //
 // Each sentence is written as chunks split by " | "; [brackets] mark the
 // chunks to cut. The full stop is added after.
+import { rand } from "./rng";
 
 export type Slice = { chunks: string[]; cut: boolean[]; why: string };
 
@@ -314,7 +315,7 @@ export const sentence = (s: Slice, gone: boolean[]) => {
 export function sliceRound(count = SLICES.length): Slice[] {
   const a = [...SLICES];
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rand() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a.slice(0, count);

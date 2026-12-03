@@ -16,8 +16,9 @@ const SUBJECT_STATUS: Record<Subject, string[]> = {
   aptitude: STATUS,
   coding: ["Looking for coders near your rating", "Checking recent runs", "Picking 5 programs on 5 topics"],
   english: ["Looking for players near your English rating", "Checking recent runs", "Picking 5 questions on 5 topics"],
+  gk: ["Looking for players near your GK rating", "Checking recent runs", "Picking 5 questions on 5 topics"],
 };
-const KIND: Record<Subject, string> = { aptitude: "Quick Match", coding: "Coding Quick Match", english: "English Quick Match" };
+const KIND: Record<Subject, string> = { aptitude: "Quick Match", coding: "Coding Quick Match", english: "English Quick Match", gk: "GK Quick Match" };
 const companyStatus = (c: Company) => [`Picking ${c.name} pattern questions`, "Finding a bot near your rating", "Lining up a fair match"];
 
 // Quick Match lobby: a short radar search, then the opponent reveal and

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { isAndroid } from "@/lib/app-store";
 import { Tiko } from "@/components/tiko";
 import { COMPANIES } from "@/lib/companies";
 import { Bars, Bolt, Calendar, ChevronRight, Clock, Swords } from "@/components/icons";
@@ -10,7 +11,8 @@ import { Modal } from "@/components/modal";
 import { ErrorNote, Logo } from "@/components/ui";
 import { DriveCard } from "./drive-card";
 import { SubjectStage, SubjectTabs } from "./play-card";
-import { useSubjectTab, type Subject } from "@/lib/subjects";
+import { SUBJECT_TABS, useSubjectTab, type Subject } from "@/lib/subjects";
+import { useGkLive } from "@/lib/gk-live";
 
 type Busy = "quick" | "challenge" | "daily" | null;
 
@@ -41,14 +43,18 @@ export function FirstVisit({
   // The four subjects on top, so a newcomer sees at once there's more
   // than aptitude. Play stays one tap in whichever is open.
   const [tab, setTab] = useSubjectTab();
+  const gk = useGkLive();
 
   return (
     <div className="flex-1 bg-[radial-gradient(700px_320px_at_10%_-60px,rgba(200,241,53,0.09),transparent),radial-gradient(600px_300px_at_100%_0%,rgba(165,148,255,0.08),transparent)]">
       <main className="mx-auto flex w-full max-w-[1180px] flex-col gap-3 px-4 pt-4 pb-10 sm:px-6 lg:gap-5 lg:px-10 lg:pt-10">
         <div className="flex items-center justify-between gap-3 lg:hidden">
           <Logo />
-          <span className="rounded-full border border-lime/30 bg-lime-tint px-3 py-1.5 font-mono text-[10px] font-bold tracking-wider text-lime">
-            FREE · NO SIGN-UP
+          <span className="flex items-center gap-1.5">
+            <AndroidSoon />
+            <span className="rounded-full border border-lime/30 bg-lime-tint px-3 py-1.5 font-mono text-[10px] font-bold tracking-wider text-lime">
+              FREE · NO SIGN-UP
+            </span>
           </span>
         </div>
 
@@ -56,9 +62,9 @@ export function FirstVisit({
 
         <div className="grid gap-3 lg:grid-cols-[1.35fr_1fr] lg:items-stretch lg:gap-5">
           <div className="flex flex-col">
-            <SubjectTabs current={tab} onPick={setTab} />
+            <SubjectTabs tabs={SUBJECT_TABS.map((t) => (t.id === "gk" && !gk ? { ...t, soon: true as const } : t))} current={tab} onPick={setTab} />
             <SubjectStage current={tab}>
-              {(t) => (t === "gk" ? <SoonHero which={t} onBack={() => setTab("aptitude")} /> : <Hero subject={t} />)}
+              {(t) => (t === "gk" && !gk ? <SoonHero which={t} onBack={() => setTab("aptitude")} /> : <Hero subject={t} />)}
             </SubjectStage>
           </div>
           <div className="hidden flex-col gap-4 lg:mt-[74px] lg:flex">
@@ -200,6 +206,19 @@ const HERO = {
     minutes: "3 MIN",
     bubble: "Tap Play! Words are my thing.",
   },
+  gk: {
+    box: "border-[#3d9fd1] bg-sky bg-[repeating-radial-gradient(circle_at_85%_15%,transparent_0_18px,rgb(11_14_23/0.04)_18px_19px)] [--pop:#1f5f80]",
+    tag: "GK · 1V1",
+    sticker: "?",
+    title: "GK, but it's a duel.",
+    blurb: <>India, science, history, sport and the world: 5 quick questions for bank, SSC and government exams. Right and fast wins.</>,
+    sub: "text-[#0b2a3a]",
+    accent: "text-sky",
+    pop: "[--pop:#1f5f80]",
+    href: "/play/gk",
+    minutes: "2 MIN",
+    bubble: "Tap Play! I know my capitals.",
+  },
 } as const;
 
 function Hero({ subject }: { subject: Subject }) {
@@ -245,7 +264,7 @@ function Hero({ subject }: { subject: Subject }) {
           <span className={`ml-1 rounded-full bg-text/10 px-2 py-0.5 font-mono text-[11px] font-bold lg:hidden ${h.accent}`}>{h.minutes}</span>
         </Link>
         <p className={`hidden text-[13px] font-semibold lg:block ${h.sub}`}>
-          Free · no sign-up · about {subject === "coding" ? 4 : 3} minutes
+          Free · no sign-up · about {subject === "coding" ? 4 : subject === "gk" ? 2 : 3} minutes
         </p>
       </div>
       {/* Laptops: Tiko in the hero's empty corner, beside the button. */}
@@ -544,5 +563,17 @@ function SampleQuestion() {
         <span>You 2 · 1 Rival</span>
       </div>
     </div>
+  );
+}
+
+// On Android phones: the app is on its way.
+const noChanges = () => () => {};
+function AndroidSoon() {
+  const android = useSyncExternalStore(noChanges, isAndroid, () => false);
+  if (!android) return null;
+  return (
+    <span className="rotate-[-3deg] rounded-full bg-text px-2.5 py-1.5 font-mono text-[10px] font-black tracking-wider text-ink">
+      ANDROID APP SOON
+    </span>
   );
 }

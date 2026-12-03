@@ -350,8 +350,84 @@ export type StreakInfo = {
 export type MatchStart = { duel_id: string; resumed?: boolean };
 
 // Your rating and games in each subject (my_subjects).
-// English is missing until 0024_english is applied.
-export type Subjects = Record<Exclude<Subject, "english">, { rating: number; games: number }> & { english?: { rating: number; games: number } };
+// English is missing until 0024_english is applied, GK until 0032.
+type SubjectRating = { rating: number; games: number };
+export type Subjects = Record<"aptitude" | "coding", SubjectRating> & { english?: SubjectRating; gk?: SubjectRating };
+
+// Today's Dailies, one per subject, and the Daily Puzzle (daily_today,
+// 0032_daily_subjects.sql).
+export type DailySubject = {
+  subject: Subject;
+  started: boolean;
+  done: boolean;
+  duel_id: string | null;
+  correct: number | null;
+  score: number | null;
+  total_ms: number | null;
+  grid: boolean[] | null;
+  players: number;
+  rank: number | null;
+};
+export type PuzzleGame = "dart" | "code" | "words" | "seat" | "lock";
+export type PuzzleInfo = {
+  game: PuzzleGame;
+  seed: number;
+  done: boolean;
+  score: number | null;
+  players: number;
+  rank: number | null;
+  best: number | null;
+  top: { name: string; score: number; is_me: boolean }[];
+};
+export type DailyToday = { day: string; main: Subject; subjects: DailySubject[]; puzzle: PuzzleInfo };
+// A finished Daily next to everyone else's (daily_result).
+export type DailyResult = {
+  subject: Subject;
+  players: number;
+  rank: number;
+  beat_pct: number | null;
+  college: { name: string; players: number; rank: number } | null;
+  q_rates: number[] | null;
+  top: { name: string; score: number; correct: number; total_ms: number; is_me: boolean }[] | null;
+};
+
+// Sprint: three minutes, as many as you can (sprint_*, 0032).
+export type SprintSubject = "aptitude" | "english" | "gk";
+export type SprintQuestion = { idx: number; section: string; topic: string; body: string; options: string[] };
+export type SprintLive = {
+  run_id: string;
+  done: false;
+  subject: SprintSubject;
+  remaining_ms: number;
+  score: number;
+  correct: number;
+  answered: number;
+  combo: number;
+  question: SprintQuestion | null;
+};
+export type SprintDone = {
+  run_id: string;
+  done: true;
+  subject: SprintSubject;
+  score: number;
+  correct: number;
+  answered: number;
+  best_combo: number;
+  best_before: number | null;
+  week_rank: number | null;
+  week_players: number;
+};
+export type SprintState = SprintLive | SprintDone;
+export type SprintAnswer = {
+  result: { idx: number; correct: boolean; correct_idx: number; points: number; mult: number; skipped: boolean } | null;
+  state: SprintState;
+};
+export type SprintBoard = {
+  players: number;
+  me: { rank: number; score: number } | null;
+  best_ever: number | null;
+  top: { name: string; score: number; rank: number; is_me: boolean }[];
+};
 
 // Before a migration is applied its new functions don't exist yet.
 const missingFunction = (e: unknown) => e instanceof Error && /Could not find the function/i.test(e.message);
@@ -365,6 +441,24 @@ export const api = {
   mySubjects: () => rpc<Subjects>("my_subjects").catch((e) => (missingFunction(e) ? null : Promise.reject(e))),
   companyMatch: (company: string) => rpc<MatchStart>("company_match", { p_company: company }),
   dailyChallenge: () => rpc<{ duel_id: string }>("daily_challenge"),
+  // A Daily in a subject (0032). Aptitude uses the original call, so it
+  // works with or without 0032.
+  dailyIn: (subject: Subject) =>
+    subject === "aptitude"
+      ? rpc<{ duel_id: string }>("daily_challenge")
+      : rpc<{ duel_id: string }>("daily_challenge", { p_subject: subject }),
+  // null until 0032 is live: Home keeps the single Aptitude Daily.
+  dailyToday: () => rpc<DailyToday>("daily_today").catch((e) => (missingFunction(e) ? null : Promise.reject(e))),
+  dailyResult: (duelId: string) =>
+    rpc<DailyResult | null>("daily_result", { p_duel_id: duelId }).catch((e) => (missingFunction(e) ? null : Promise.reject(e))),
+  dailyPuzzle: () => rpc<PuzzleInfo>("daily_puzzle"),
+  submitPuzzle: (game: PuzzleGame, score: number) =>
+    rpc<PuzzleInfo>("daily_puzzle_submit", { p_game: game, p_score: Math.max(0, Math.round(score)) }),
+  sprintStart: (subject: SprintSubject) => rpc<SprintState>("sprint_start", { p_subject: subject }),
+  sprintAnswer: (runId: string, idx: number, choice: number | null) =>
+    rpc<SprintAnswer>("sprint_answer", { p_run_id: runId, p_idx: idx, p_choice: choice }),
+  sprintFinish: (runId: string) => rpc<SprintState>("sprint_finish", { p_run_id: runId }),
+  sprintBoard: (subject: SprintSubject) => rpc<SprintBoard>("sprint_board", { p_subject: subject }),
   // The IST days you finished the Daily, oldest first (0016_daily_calendar.sql).
   dailyDays: () => rpc<string[]>("daily_days"),
   // A board per subject (0025_subject_ranks). Aptitude uses the original

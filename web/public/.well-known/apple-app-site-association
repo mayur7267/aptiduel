@@ -4,7 +4,7 @@
     "details": [
       {
         "appID": "H22HNLMF3Z.com.apticks.app",
-        "paths": ["/c/*", "/play/*", "/duel/*"],
+        "paths": ["/c/*", "/play/*", "/duel/*", "/app"],
         "components": [
           {
             "/": "/c/*"
@@ -14,6 +14,10 @@
           },
           {
             "/": "/duel/*"
+          },
+          {
+            "/": "/app",
+            "comment": "The QR code: opens the app when it's installed"
           }
         ]
       }

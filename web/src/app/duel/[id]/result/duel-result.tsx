@@ -1,5 +1,6 @@
 "use client";
 
+import { DailyInsights } from "@/components/daily-sheet";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { use, useEffect, useEffectEvent, useState, type FormEvent } from "react";
@@ -185,7 +186,7 @@ export function DuelResult({ params }: { params: Promise<{ id: string }> }) {
           before={me.rating_before}
           after={me.rating_after}
           delta={delta}
-          label={duel.subject === "coding" ? "Coding rating" : duel.subject === "english" ? "English rating" : "Rating"}
+          label={duel.subject === "coding" ? "Coding rating" : duel.subject === "english" ? "English rating" : duel.subject === "gk" ? "GK rating" : "Rating"}
         />
       )}
       {live && delta === 0 && (
@@ -207,6 +208,8 @@ export function DuelResult({ params }: { params: Promise<{ id: string }> }) {
 
       {duel.review && <AnswerDots review={duel.review} />}
 
+      {duel.mode === "daily" && <DailyInsights duelId={duel.id} grid={grid} subject={duel.subject ?? "aptitude"} />}
+
       {guestName && <NameForm current={profile.name} profile={profile} onSaved={named} />}
 
       <section className="mt-1 flex flex-col gap-2.5" aria-label="Share">
@@ -226,6 +229,7 @@ export function DuelResult({ params }: { params: Promise<{ id: string }> }) {
               grid,
               streak: profile?.streak ?? 0,
               code: duel.code,
+              subject: duel.subject,
             })}
             onShare={logShare("daily")}
             beside={story}

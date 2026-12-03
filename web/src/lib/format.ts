@@ -120,13 +120,15 @@ export function shortDay(day: string) {
 
 // The Daily result, Wordle-style: a grid that gives nothing away, and a
 // link that says who sent it.
-export function dailyShareText(r: { day: string; correct: number; total_ms: number; grid: boolean[]; streak: number; code: string }) {
+export function dailyShareText(r: { day: string; correct: number; total_ms: number; grid: boolean[]; streak: number; code: string; subject?: Subject }) {
+  const name = { aptitude: "", coding: "Coding ", english: "English ", gk: "GK " }[r.subject ?? "aptitude"];
+  const what = { aptitude: "placement", coding: "coding", english: "English", gk: "GK" }[r.subject ?? "aptitude"];
   return [
-    `Apticks Daily · ${shortDay(r.day)}`,
+    `Apticks ${name}Daily · ${shortDay(r.day)}`,
     `${answerGrid(r.grid)}  ${r.correct}/5 · ${clock(r.total_ms)}`,
     ...(r.streak >= 2 ? [`🔥 ${r.streak}-day streak`] : []),
     "",
-    `Same 5 placement questions for everyone today. Can you beat me? ${siteUrl(`/d/${r.code}`)}`,
+    `Same 5 ${what} questions for everyone today. Can you beat me? ${siteUrl(`/d/${r.code}`)}`,
   ].join("\n");
 }
 
@@ -135,6 +137,7 @@ export function challengeShareText(name: string, correct: number, ms: number, co
     aptitude: "5 placement aptitude questions, 3 minutes",
     coding: "5 short programs, say what each one prints, 4 minutes",
     english: "5 English questions on vocabulary and grammar, 3 minutes",
+    gk: "5 general knowledge questions, 2 minutes",
   }[subject];
   return `${name} scored ${correct}/5 in ${clock(ms)} on Apticks. Think you can beat that? ${what}: ${siteUrl(`/c/${code}`)}`;
 }

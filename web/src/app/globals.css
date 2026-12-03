@@ -23,6 +23,10 @@
   --color-violet-soft: #dcd5ff;
   --color-violet-tint: #241f45;
   --color-violet-strong: #3a3270;
+  --color-sky: #6cc7ff;
+  --color-sky-soft: #b5e3ff;
+  --color-sky-tint: #10222c;
+  --color-sky-strong: #1f4a61;
   --color-red: #ff6b7a;
   --color-red-soft: #ff8f9b;
   --color-red-tint: #3a1e28;
@@ -47,6 +51,17 @@
   --animate-rise: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-xp-fill: xp-fill 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
   --animate-xp-shimmer: xp-shimmer 1.8s linear 1.2s infinite;
+  --animate-grow-up: grow-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-arc: arc 0.6s ease-out both;
+
+  @keyframes grow-up {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes arc {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 
   @keyframes rise {
     from { transform: translateY(14px); opacity: 0; }

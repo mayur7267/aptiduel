@@ -1,0 +1,3392 @@
+{
+ "fetched": "2026-12-02",
+ "capitals": [
+  {
+   "c": "http://www.wikidata.org/entity/Q145",
+   "links": "396",
+   "cLabel": "United Kingdom",
+   "capLabel": "London"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q148",
+   "links": "401",
+   "cLabel": "People's Republic of China",
+   "capLabel": "Beijing"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q155",
+   "links": "387",
+   "cLabel": "Brazil",
+   "capLabel": "Brasília"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q159",
+   "links": "421",
+   "cLabel": "Russia",
+   "capLabel": "Moscow"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q16",
+   "links": "398",
+   "cLabel": "Canada",
+   "capLabel": "Ottawa"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q17",
+   "links": "419",
+   "cLabel": "Japan",
+   "capLabel": "Tokyo"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q183",
+   "links": "405",
+   "cLabel": "Germany",
+   "capLabel": "Berlin"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q183",
+   "links": "405",
+   "cLabel": "Germany",
+   "capLabel": "Berlin"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q184",
+   "links": "360",
+   "cLabel": "Belarus",
+   "capLabel": "Minsk"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q189",
+   "links": "356",
+   "cLabel": "Iceland",
+   "capLabel": "Reykjavík"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q191",
+   "links": "354",
+   "cLabel": "Estonia",
+   "capLabel": "Tallinn"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q20",
+   "links": "394",
+   "cLabel": "Norway",
+   "capLabel": "Q585"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q211",
+   "links": "336",
+   "cLabel": "Latvia",
+   "capLabel": "Riga"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q212",
+   "links": "390",
+   "cLabel": "Ukraine",
+   "capLabel": "Kyiv"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q213",
+   "links": "355",
+   "cLabel": "Czech Republic",
+   "capLabel": "Prague"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q214",
+   "links": "341",
+   "cLabel": "Slovakia",
+   "capLabel": "Bratislava"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q215",
+   "links": "332",
+   "cLabel": "Slovenia",
+   "capLabel": "Ljubljana"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q217",
+   "links": "331",
+   "cLabel": "Moldova",
+   "capLabel": "Chișinău"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q218",
+   "links": "349",
+   "cLabel": "Romania",
+   "capLabel": "Bucharest"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q219060",
+   "links": "226",
+   "cLabel": "Palestine",
+   "capLabel": "East Jerusalem"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q219060",
+   "links": "226",
+   "cLabel": "Palestine",
+   "capLabel": "Ramallah"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q219",
+   "links": "361",
+   "cLabel": "Bulgaria",
+   "capLabel": "Sofia"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q221",
+   "links": "327",
+   "cLabel": "North Macedonia",
+   "capLabel": "Skopje"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q222",
+   "links": "387",
+   "cLabel": "Albania",
+   "capLabel": "Tirana"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q224",
+   "links": "357",
+   "cLabel": "Croatia",
+   "capLabel": "Zagreb"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q225",
+   "links": "342",
+   "cLabel": "Bosnia and Herzegovina",
+   "capLabel": "Sarajevo"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q227",
+   "links": "364",
+   "cLabel": "Azerbaijan",
+   "capLabel": "Baku"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q228",
+   "links": "333",
+   "cLabel": "Andorra",
+   "capLabel": "Andorra la Vella"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q229",
+   "links": "327",
+   "cLabel": "Cyprus",
+   "capLabel": "Nicosia"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q230",
+   "links": "351",
+   "cLabel": "Georgia",
+   "capLabel": "Tbilisi"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q232",
+   "links": "350",
+   "cLabel": "Kazakhstan",
+   "capLabel": "Astana"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q233",
+   "links": "327",
+   "cLabel": "Malta",
+   "capLabel": "Valletta"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q236",
+   "links": "323",
+   "cLabel": "Montenegro",
+   "capLabel": "Podgorica"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q238",
+   "links": "314",
+   "cLabel": "San Marino",
+   "capLabel": "San Marino"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q241",
+   "links": "312",
+   "cLabel": "Cuba",
+   "capLabel": "Havana"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q242",
+   "links": "282",
+   "cLabel": "Belize",
+   "capLabel": "Belmopan"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q244",
+   "links": "278",
+   "cLabel": "Barbados",
+   "capLabel": "Bridgetown"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q252",
+   "links": "366",
+   "cLabel": "Indonesia",
+   "capLabel": "Jakarta"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q258",
+   "links": "368",
+   "cLabel": "South Africa",
+   "capLabel": "Cape Town"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q258",
+   "links": "368",
+   "cLabel": "South Africa",
+   "capLabel": "Pretoria"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q258",
+   "links": "368",
+   "cLabel": "South Africa",
+   "capLabel": "Bloemfontein"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q262",
+   "links": "374",
+   "cLabel": "Algeria",
+   "capLabel": "Algiers"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q265",
+   "links": "310",
+   "cLabel": "Uzbekistan",
+   "capLabel": "Tashkent"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q27",
+   "links": "343",
+   "cLabel": "Ireland",
+   "capLabel": "Dublin"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q28",
+   "links": "359",
+   "cLabel": "Hungary",
+   "capLabel": "Budapest"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q298",
+   "links": "384",
+   "cLabel": "Chile",
+   "capLabel": "Santiago"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q29",
+   "links": "397",
+   "cLabel": "Spain",
+   "capLabel": "Madrid"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q29999",
+   "links": "108",
+   "cLabel": "Kingdom of the Netherlands",
+   "capLabel": "Amsterdam"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q30",
+   "links": "427",
+   "cLabel": "United States",
+   "capLabel": "Washington, D.C."
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q31",
+   "links": "385",
+   "cLabel": "Belgium",
+   "capLabel": "Brussels"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q32",
+   "links": "335",
+   "cLabel": "Luxembourg",
+   "capLabel": "Luxembourg"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q334",
+   "links": "333",
+   "cLabel": "Singapore",
+   "capLabel": "Singapore"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q33",
+   "links": "403",
+   "cLabel": "Finland",
+   "capLabel": "Helsinki"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q347",
+   "links": "316",
+   "cLabel": "Liechtenstein",
+   "capLabel": "Vaduz"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q34",
+   "links": "370",
+   "cLabel": "Sweden",
+   "capLabel": "Stockholm"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q36",
+   "links": "391",
+   "cLabel": "Poland",
+   "capLabel": "Warsaw"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q37",
+   "links": "352",
+   "cLabel": "Lithuania",
+   "capLabel": "Vilnius"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q38",
+   "links": "409",
+   "cLabel": "Italy",
+   "capLabel": "Rome"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q398",
+   "links": "307",
+   "cLabel": "Bahrain",
+   "capLabel": "Manama"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q39",
+   "links": "387",
+   "cLabel": "Switzerland",
+   "capLabel": "Bern"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q399",
+   "links": "357",
+   "cLabel": "Armenia",
+   "capLabel": "Yerevan"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q403",
+   "links": "352",
+   "cLabel": "Serbia",
+   "capLabel": "Belgrade"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q408",
+   "links": "400",
+   "cLabel": "Australia",
+   "capLabel": "Canberra"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q40",
+   "links": "372",
+   "cLabel": "Austria",
+   "capLabel": "Vienna"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q414",
+   "links": "372",
+   "cLabel": "Argentina",
+   "capLabel": "Buenos Aires"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q41",
+   "links": "378",
+   "cLabel": "Greece",
+   "capLabel": "Athens"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q41",
+   "links": "378",
+   "cLabel": "Greece",
+   "capLabel": "Athens"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q419",
+   "links": "333",
+   "cLabel": "Peru",
+   "capLabel": "Lima"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q423",
+   "links": "314",
+   "cLabel": "North Korea",
+   "capLabel": "Pyongyang"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q424",
+   "links": "333",
+   "cLabel": "Cambodia",
+   "capLabel": "Phnom Penh"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q43",
+   "links": "434",
+   "cLabel": "Turkey",
+   "capLabel": "Ankara"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q45",
+   "links": "373",
+   "cLabel": "Portugal",
+   "capLabel": "Lisbon"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q574",
+   "links": "293",
+   "cLabel": "Timor-Leste",
+   "capLabel": "Dili"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q657",
+   "links": "319",
+   "cLabel": "Chad",
+   "capLabel": "N'Djamena"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q664",
+   "links": "353",
+   "cLabel": "New Zealand",
+   "capLabel": "Wellington"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q668",
+   "links": "404",
+   "cLabel": "India",
+   "capLabel": "New Delhi"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q672",
+   "links": "255",
+   "cLabel": "Tuvalu",
+   "capLabel": "Funafuti"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q678",
+   "links": "263",
+   "cLabel": "Tonga",
+   "capLabel": "Nukuʻalofa"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q683",
+   "links": "264",
+   "cLabel": "Samoa",
+   "capLabel": "Apia"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q685",
+   "links": "245",
+   "cLabel": "Solomon Islands",
+   "capLabel": "Honiara"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q686",
+   "links": "266",
+   "cLabel": "Vanuatu",
+   "capLabel": "Port Vila"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q691",
+   "links": "289",
+   "cLabel": "Papua New Guinea",
+   "capLabel": "Port Moresby"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q695",
+   "links": "259",
+   "cLabel": "Palau",
+   "capLabel": "Ngerulmud"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q697",
+   "links": "266",
+   "cLabel": "Nauru",
+   "capLabel": "Yaren District"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q702",
+   "links": "225",
+   "cLabel": "Federated States of Micronesia",
+   "capLabel": "Palikir"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q709",
+   "links": "238",
+   "cLabel": "Marshall Islands",
+   "capLabel": "Majuro"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q710",
+   "links": "251",
+   "cLabel": "Kiribati",
+   "capLabel": "South Tarawa"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q711",
+   "links": "323",
+   "cLabel": "Mongolia",
+   "capLabel": "Ulaanbaatar"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q712",
+   "links": "282",
+   "cLabel": "Fiji",
+   "capLabel": "Suva"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q717",
+   "links": "347",
+   "cLabel": "Venezuela",
+   "capLabel": "Caracas"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q730",
+   "links": "288",
+   "cLabel": "Suriname",
+   "capLabel": "Paramaribo"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q733",
+   "links": "312",
+   "cLabel": "Paraguay",
+   "capLabel": "Asunción"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q734",
+   "links": "287",
+   "cLabel": "Guyana",
+   "capLabel": "Georgetown"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q736",
+   "links": "317",
+   "cLabel": "Ecuador",
+   "capLabel": "Quito"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q739",
+   "links": "367",
+   "cLabel": "Colombia",
+   "capLabel": "Bogotá"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q750",
+   "links": "314",
+   "cLabel": "Bolivia",
+   "capLabel": "La Paz"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q750",
+   "links": "314",
+   "cLabel": "Bolivia",
+   "capLabel": "Sucre"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1000",
+   "links": "296",
+   "cLabel": "Gabon",
+   "capLabel": "Libreville"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1005",
+   "links": "301",
+   "cLabel": "The Gambia",
+   "capLabel": "Banjul"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1006",
+   "links": "301",
+   "cLabel": "Guinea",
+   "capLabel": "Conakry"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1007",
+   "links": "300",
+   "cLabel": "Guinea-Bissau",
+   "capLabel": "Bissau"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1008",
+   "links": "314",
+   "cLabel": "Ivory Coast",
+   "capLabel": "Yamoussoukro"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1009",
+   "links": "314",
+   "cLabel": "Cameroon",
+   "capLabel": "Yaoundé"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1011",
+   "links": "293",
+   "cLabel": "Cape Verde",
+   "capLabel": "Praia"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1013",
+   "links": "283",
+   "cLabel": "Lesotho",
+   "capLabel": "Maseru"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1014",
+   "links": "292",
+   "cLabel": "Liberia",
+   "capLabel": "Monrovia"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1016",
+   "links": "334",
+   "cLabel": "Libya",
+   "capLabel": "Tripoli"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1019",
+   "links": "321",
+   "cLabel": "Madagascar",
+   "capLabel": "Antananarivo"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1020",
+   "links": "298",
+   "cLabel": "Malawi",
+   "capLabel": "Lilongwe"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1025",
+   "links": "307",
+   "cLabel": "Mauritania",
+   "capLabel": "Nouakchott"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1027",
+   "links": "285",
+   "cLabel": "Mauritius",
+   "capLabel": "Port Louis"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1028",
+   "links": "335",
+   "cLabel": "Morocco",
+   "capLabel": "Rabat"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1029",
+   "links": "303",
+   "cLabel": "Mozambique",
+   "capLabel": "Maputo"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1030",
+   "links": "317",
+   "cLabel": "Namibia",
+   "capLabel": "Windhoek"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1032",
+   "links": "302",
+   "cLabel": "Niger",
+   "capLabel": "Niamey"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1033",
+   "links": "350",
+   "cLabel": "Nigeria",
+   "capLabel": "Abuja"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1036",
+   "links": "312",
+   "cLabel": "Uganda",
+   "capLabel": "Kampala"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1037",
+   "links": "303",
+   "cLabel": "Rwanda",
+   "capLabel": "Kigali"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1039",
+   "links": "274",
+   "cLabel": "São Tomé and Príncipe",
+   "capLabel": "São Tomé"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1041",
+   "links": "309",
+   "cLabel": "Senegal",
+   "capLabel": "Dakar"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1042",
+   "links": "278",
+   "cLabel": "Seychelles",
+   "capLabel": "Victoria"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1044",
+   "links": "294",
+   "cLabel": "Sierra Leone",
+   "capLabel": "Freetown"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1045",
+   "links": "326",
+   "cLabel": "Somalia",
+   "capLabel": "Mogadishu"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1049",
+   "links": "335",
+   "cLabel": "Sudan",
+   "capLabel": "Khartoum"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1050",
+   "links": "287",
+   "cLabel": "Eswatini",
+   "capLabel": "Mbabane"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1050",
+   "links": "287",
+   "cLabel": "Eswatini",
+   "capLabel": "Lobamba"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q114",
+   "links": "338",
+   "cLabel": "Kenya",
+   "capLabel": "Nairobi"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q115",
+   "links": "348",
+   "cLabel": "Ethiopia",
+   "capLabel": "Addis Ababa"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q117",
+   "links": "326",
+   "cLabel": "Ghana",
+   "capLabel": "Accra"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q1246",
+   "links": "285",
+   "cLabel": "Kosovo",
+   "capLabel": "Pristina"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q142",
+   "links": "428",
+   "cLabel": "France",
+   "capLabel": "Paris"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q754",
+   "links": "251",
+   "cLabel": "Trinidad and Tobago",
+   "capLabel": "Port of Spain"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q756617",
+   "links": "56",
+   "cLabel": "Kingdom of Denmark",
+   "capLabel": "Copenhagen"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q757",
+   "links": "238",
+   "cLabel": "Saint Vincent and the Grenadines",
+   "capLabel": "Kingstown"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q760",
+   "links": "237",
+   "cLabel": "Saint Lucia",
+   "capLabel": "Castries"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q763",
+   "links": "239",
+   "cLabel": "Saint Kitts and Nevis",
+   "capLabel": "Basseterre"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q766",
+   "links": "283",
+   "cLabel": "Jamaica",
+   "capLabel": "Kingston"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q769",
+   "links": "253",
+   "cLabel": "Grenada",
+   "capLabel": "St. George's"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q774",
+   "links": "283",
+   "cLabel": "Guatemala",
+   "capLabel": "Guatemala City"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q778",
+   "links": "281",
+   "cLabel": "The Bahamas",
+   "capLabel": "Nassau"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q77",
+   "links": "325",
+   "cLabel": "Uruguay",
+   "capLabel": "Montevideo"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q781",
+   "links": "266",
+   "cLabel": "Antigua and Barbuda",
+   "capLabel": "St. John's"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q783",
+   "links": "301",
+   "cLabel": "Honduras",
+   "capLabel": "Tegucigalpa"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q784",
+   "links": "268",
+   "cLabel": "Dominica",
+   "capLabel": "Roseau"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q786",
+   "links": "282",
+   "cLabel": "Dominican Republic",
+   "capLabel": "Santo Domingo"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q790",
+   "links": "294",
+   "cLabel": "Haiti",
+   "capLabel": "Port-au-Prince"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q792",
+   "links": "289",
+   "cLabel": "El Salvador",
+   "capLabel": "San Salvador"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q794",
+   "links": "378",
+   "cLabel": "Iran",
+   "capLabel": "Tehran"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q796",
+   "links": "350",
+   "cLabel": "Iraq",
+   "capLabel": "Baghdad"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q79",
+   "links": "392",
+   "cLabel": "Egypt",
+   "capLabel": "Cairo"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q800",
+   "links": "302",
+   "cLabel": "Costa Rica",
+   "capLabel": "San José"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q801",
+   "links": "380",
+   "cLabel": "Israel",
+   "capLabel": "Jerusalem"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q804",
+   "links": "304",
+   "cLabel": "Panama",
+   "capLabel": "Panama City"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q805",
+   "links": "318",
+   "cLabel": "Yemen",
+   "capLabel": "Sanaa"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q805",
+   "links": "318",
+   "cLabel": "Yemen",
+   "capLabel": "Aden"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q810",
+   "links": "314",
+   "cLabel": "Jordan",
+   "capLabel": "Amman"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q813",
+   "links": "321",
+   "cLabel": "Kyrgyzstan",
+   "capLabel": "Bishkek"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q817",
+   "links": "306",
+   "cLabel": "Kuwait",
+   "capLabel": "Kuwait City"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q819",
+   "links": "318",
+   "cLabel": "Laos",
+   "capLabel": "Vientiane"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q822",
+   "links": "330",
+   "cLabel": "Lebanon",
+   "capLabel": "Beirut"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q826",
+   "links": "291",
+   "cLabel": "Maldives",
+   "capLabel": "Malé"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q833",
+   "links": "342",
+   "cLabel": "Malaysia",
+   "capLabel": "Kuala Lumpur"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q836",
+   "links": "318",
+   "cLabel": "Myanmar",
+   "capLabel": "Naypyidaw"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q837",
+   "links": "325",
+   "cLabel": "Nepal",
+   "capLabel": "Kathmandu"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q842",
+   "links": "298",
+   "cLabel": "Oman",
+   "capLabel": "Muscat"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q843",
+   "links": "357",
+   "cLabel": "Pakistan",
+   "capLabel": "Islamabad"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q846",
+   "links": "291",
+   "cLabel": "Qatar",
+   "capLabel": "Doha"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q851",
+   "links": "351",
+   "cLabel": "Saudi Arabia",
+   "capLabel": "Riyadh"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q854",
+   "links": "311",
+   "cLabel": "Sri Lanka",
+   "capLabel": "Sri Jayawardenepura Kotte"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q854",
+   "links": "311",
+   "cLabel": "Sri Lanka",
+   "capLabel": "Colombo"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q858",
+   "links": "338",
+   "cLabel": "Syria",
+   "capLabel": "Damascus"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q863",
+   "links": "308",
+   "cLabel": "Tajikistan",
+   "capLabel": "Dushanbe"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q865",
+   "links": "316",
+   "cLabel": "Taiwan",
+   "capLabel": "Taipei"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q869",
+   "links": "356",
+   "cLabel": "Thailand",
+   "capLabel": "Bangkok"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q874",
+   "links": "299",
+   "cLabel": "Turkmenistan",
+   "capLabel": "Ashgabat"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q878",
+   "links": "320",
+   "cLabel": "United Arab Emirates",
+   "capLabel": "Abu Dhabi"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q881",
+   "links": "370",
+   "cLabel": "Vietnam",
+   "capLabel": "Hanoi"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q884",
+   "links": "356",
+   "cLabel": "South Korea",
+   "capLabel": "Seoul"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q889",
+   "links": "364",
+   "cLabel": "Afghanistan",
+   "capLabel": "Kabul"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q902",
+   "links": "349",
+   "cLabel": "Bangladesh",
+   "capLabel": "Dhaka"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q912",
+   "links": "312",
+   "cLabel": "Mali",
+   "capLabel": "Bamako"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q916",
+   "links": "325",
+   "cLabel": "Angola",
+   "capLabel": "Luanda"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q917",
+   "links": "306",
+   "cLabel": "Bhutan",
+   "capLabel": "Thimphu"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q921",
+   "links": "298",
+   "cLabel": "Brunei",
+   "capLabel": "Bandar Seri Begawan"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q924",
+   "links": "321",
+   "cLabel": "Tanzania",
+   "capLabel": "Dodoma"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q928",
+   "links": "335",
+   "cLabel": "Philippines",
+   "capLabel": "Manila"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q929",
+   "links": "302",
+   "cLabel": "Central African Republic",
+   "capLabel": "Bangui"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q945",
+   "links": "302",
+   "cLabel": "Togo",
+   "capLabel": "Lomé"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q948",
+   "links": "329",
+   "cLabel": "Tunisia",
+   "capLabel": "Tunis"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q953",
+   "links": "309",
+   "cLabel": "Zambia",
+   "capLabel": "Lusaka"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q954",
+   "links": "320",
+   "cLabel": "Zimbabwe",
+   "capLabel": "Harare"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q958",
+   "links": "283",
+   "cLabel": "South Sudan",
+   "capLabel": "Juba"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q962",
+   "links": "308",
+   "cLabel": "Benin",
+   "capLabel": "Cotonou"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q962",
+   "links": "308",
+   "cLabel": "Benin",
+   "capLabel": "Porto-Novo"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q963",
+   "links": "315",
+   "cLabel": "Botswana",
+   "capLabel": "Gaborone"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q965",
+   "links": "309",
+   "cLabel": "Burkina Faso",
+   "capLabel": "Ouagadougou"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q967",
+   "links": "304",
+   "cLabel": "Burundi",
+   "capLabel": "Gitega"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q96",
+   "links": "402",
+   "cLabel": "Mexico",
+   "capLabel": "Mexico City"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q970",
+   "links": "284",
+   "cLabel": "Comoros",
+   "capLabel": "Moroni"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q971",
+   "links": "300",
+   "cLabel": "Republic of the Congo",
+   "capLabel": "Brazzaville"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q974",
+   "links": "335",
+   "cLabel": "Democratic Republic of the Congo",
+   "capLabel": "Kinshasa"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q977",
+   "links": "300",
+   "cLabel": "Djibouti",
+   "capLabel": "Djibouti"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q983",
+   "links": "285",
+   "cLabel": "Equatorial Guinea",
+   "capLabel": "Ciudad de la Paz"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q986",
+   "links": "309",
+   "cLabel": "Eritrea",
+   "capLabel": "Asmara"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q237",
+   "links": "343",
+   "cLabel": "Vatican City",
+   "capLabel": "Vatican City"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q235",
+   "links": "322",
+   "cLabel": "Monaco",
+   "capLabel": "Monaco"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q183",
+   "links": "405",
+   "cLabel": "Germany",
+   "capLabel": "Berlin"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q833",
+   "links": "342",
+   "cLabel": "Malaysia",
+   "capLabel": "Putrajaya"
+  },
+  {
+   "c": "http://www.wikidata.org/entity/Q811",
+   "links": "284",
+   "cLabel": "Nicaragua",
+   "capLabel": "Managua"
+  }
+ ],
+ "elements": [
+  {
+   "sym": "La",
+   "num": "57",
+   "eLabel": "lanthanum"
+  },
+  {
+   "sym": "Pm",
+   "num": "61",
+   "eLabel": "promethium"
+  },
+  {
+   "sym": "Sm",
+   "num": "62",
+   "eLabel": "samarium"
+  },
+  {
+   "sym": "Gd",
+   "num": "64",
+   "eLabel": "gadolinium"
+  },
+  {
+   "sym": "Tb",
+   "num": "65",
+   "eLabel": "terbium"
+  },
+  {
+   "sym": "Dy",
+   "num": "66",
+   "eLabel": "dysprosium"
+  },
+  {
+   "sym": "Ho",
+   "num": "67",
+   "eLabel": "holmium"
+  },
+  {
+   "sym": "Er",
+   "num": "68",
+   "eLabel": "erbium"
+  },
+  {
+   "sym": "Tm",
+   "num": "69",
+   "eLabel": "thulium"
+  },
+  {
+   "sym": "Yb",
+   "num": "70",
+   "eLabel": "ytterbium"
+  },
+  {
+   "sym": "Lu",
+   "num": "71",
+   "eLabel": "lutetium"
+  },
+  {
+   "sym": "H",
+   "num": "1",
+   "eLabel": "hydrogen"
+  },
+  {
+   "sym": "He",
+   "num": "2",
+   "eLabel": "helium"
+  },
+  {
+   "sym": "Li",
+   "num": "3",
+   "eLabel": "lithium"
+  },
+  {
+   "sym": "Be",
+   "num": "4",
+   "eLabel": "beryllium"
+  },
+  {
+   "sym": "B",
+   "num": "5",
+   "eLabel": "boron"
+  },
+  {
+   "sym": "C",
+   "num": "6",
+   "eLabel": "carbon"
+  },
+  {
+   "sym": "N",
+   "num": "7",
+   "eLabel": "nitrogen"
+  },
+  {
+   "sym": "O",
+   "num": "8",
+   "eLabel": "oxygen"
+  },
+  {
+   "sym": "F",
+   "num": "9",
+   "eLabel": "fluorine"
+  },
+  {
+   "sym": "Ne",
+   "num": "10",
+   "eLabel": "neon"
+  },
+  {
+   "sym": "Na",
+   "num": "11",
+   "eLabel": "sodium"
+  },
+  {
+   "sym": "Mg",
+   "num": "12",
+   "eLabel": "magnesium"
+  },
+  {
+   "sym": "Al",
+   "num": "13",
+   "eLabel": "aluminium"
+  },
+  {
+   "sym": "Si",
+   "num": "14",
+   "eLabel": "silicon"
+  },
+  {
+   "sym": "Fr",
+   "num": "87",
+   "eLabel": "francium"
+  },
+  {
+   "sym": "P",
+   "num": "15",
+   "eLabel": "phosphorus"
+  },
+  {
+   "sym": "Fe",
+   "num": "26",
+   "eLabel": "iron"
+  },
+  {
+   "sym": "S",
+   "num": "16",
+   "eLabel": "sulfur"
+  },
+  {
+   "sym": "Cl",
+   "num": "17",
+   "eLabel": "chlorine"
+  },
+  {
+   "sym": "Ar",
+   "num": "18",
+   "eLabel": "argon"
+  },
+  {
+   "sym": "K",
+   "num": "19",
+   "eLabel": "potassium"
+  },
+  {
+   "sym": "Ca",
+   "num": "20",
+   "eLabel": "calcium"
+  },
+  {
+   "sym": "Pb",
+   "num": "82",
+   "eLabel": "lead"
+  },
+  {
+   "sym": "Sc",
+   "num": "21",
+   "eLabel": "scandium"
+  },
+  {
+   "sym": "Ti",
+   "num": "22",
+   "eLabel": "titanium"
+  },
+  {
+   "sym": "V",
+   "num": "23",
+   "eLabel": "vanadium"
+  },
+  {
+   "sym": "Cr",
+   "num": "24",
+   "eLabel": "chromium"
+  },
+  {
+   "sym": "Mn",
+   "num": "25",
+   "eLabel": "manganese"
+  },
+  {
+   "sym": "Re",
+   "num": "75",
+   "eLabel": "rhenium"
+  },
+  {
+   "sym": "Co",
+   "num": "27",
+   "eLabel": "cobalt"
+  },
+  {
+   "sym": "W",
+   "num": "74",
+   "eLabel": "tungsten"
+  },
+  {
+   "sym": "Ni",
+   "num": "28",
+   "eLabel": "nickel"
+  },
+  {
+   "sym": "Os",
+   "num": "76",
+   "eLabel": "osmium"
+  },
+  {
+   "sym": "Cu",
+   "num": "29",
+   "eLabel": "copper"
+  },
+  {
+   "sym": "Zn",
+   "num": "30",
+   "eLabel": "zinc"
+  },
+  {
+   "sym": "Ga",
+   "num": "31",
+   "eLabel": "gallium"
+  },
+  {
+   "sym": "Ge",
+   "num": "32",
+   "eLabel": "germanium"
+  },
+  {
+   "sym": "As",
+   "num": "33",
+   "eLabel": "arsenic"
+  },
+  {
+   "sym": "Se",
+   "num": "34",
+   "eLabel": "selenium"
+  },
+  {
+   "sym": "Ir",
+   "num": "77",
+   "eLabel": "iridium"
+  },
+  {
+   "sym": "Br",
+   "num": "35",
+   "eLabel": "bromine"
+  },
+  {
+   "sym": "Pt",
+   "num": "78",
+   "eLabel": "platinum"
+  },
+  {
+   "sym": "Kr",
+   "num": "36",
+   "eLabel": "krypton"
+  },
+  {
+   "sym": "Rb",
+   "num": "37",
+   "eLabel": "rubidium"
+  },
+  {
+   "sym": "Au",
+   "num": "79",
+   "eLabel": "gold"
+  },
+  {
+   "sym": "Hg",
+   "num": "80",
+   "eLabel": "mercury"
+  },
+  {
+   "sym": "Tl",
+   "num": "81",
+   "eLabel": "thallium"
+  },
+  {
+   "sym": "Sr",
+   "num": "38",
+   "eLabel": "strontium"
+  },
+  {
+   "sym": "Y",
+   "num": "39",
+   "eLabel": "yttrium"
+  },
+  {
+   "sym": "Bi",
+   "num": "83",
+   "eLabel": "bismuth"
+  },
+  {
+   "sym": "Po",
+   "num": "84",
+   "eLabel": "polonium"
+  },
+  {
+   "sym": "At",
+   "num": "85",
+   "eLabel": "astatine"
+  },
+  {
+   "sym": "Zr",
+   "num": "40",
+   "eLabel": "zirconium"
+  },
+  {
+   "sym": "Nb",
+   "num": "41",
+   "eLabel": "niobium"
+  },
+  {
+   "sym": "Mo",
+   "num": "42",
+   "eLabel": "molybdenum"
+  },
+  {
+   "sym": "Tc",
+   "num": "43",
+   "eLabel": "technetium"
+  },
+  {
+   "sym": "Ru",
+   "num": "44",
+   "eLabel": "ruthenium"
+  },
+  {
+   "sym": "Rh",
+   "num": "45",
+   "eLabel": "rhodium"
+  },
+  {
+   "sym": "Pd",
+   "num": "46",
+   "eLabel": "palladium"
+  },
+  {
+   "sym": "Ag",
+   "num": "47",
+   "eLabel": "silver"
+  },
+  {
+   "sym": "Cd",
+   "num": "48",
+   "eLabel": "cadmium"
+  },
+  {
+   "sym": "In",
+   "num": "49",
+   "eLabel": "indium"
+  },
+  {
+   "sym": "Sn",
+   "num": "50",
+   "eLabel": "tin"
+  },
+  {
+   "sym": "U",
+   "num": "92",
+   "eLabel": "uranium"
+  },
+  {
+   "sym": "Sb",
+   "num": "51",
+   "eLabel": "antimony"
+  },
+  {
+   "sym": "Te",
+   "num": "52",
+   "eLabel": "tellurium"
+  },
+  {
+   "sym": "I",
+   "num": "53",
+   "eLabel": "iodine"
+  },
+  {
+   "sym": "Xe",
+   "num": "54",
+   "eLabel": "xenon"
+  },
+  {
+   "sym": "Cs",
+   "num": "55",
+   "eLabel": "caesium"
+  },
+  {
+   "sym": "Pa",
+   "num": "91",
+   "eLabel": "protactinium"
+  },
+  {
+   "sym": "Ba",
+   "num": "56",
+   "eLabel": "barium"
+  },
+  {
+   "sym": "Th",
+   "num": "90",
+   "eLabel": "thorium"
+  },
+  {
+   "sym": "Hf",
+   "num": "72",
+   "eLabel": "hafnium"
+  },
+  {
+   "sym": "Ac",
+   "num": "89",
+   "eLabel": "actinium"
+  },
+  {
+   "sym": "Ta",
+   "num": "73",
+   "eLabel": "tantalum"
+  },
+  {
+   "sym": "Ra",
+   "num": "88",
+   "eLabel": "radium"
+  },
+  {
+   "sym": "Rn",
+   "num": "86",
+   "eLabel": "radon"
+  },
+  {
+   "sym": "Ce",
+   "num": "58",
+   "eLabel": "cerium"
+  },
+  {
+   "sym": "Pr",
+   "num": "59",
+   "eLabel": "praseodymium"
+  },
+  {
+   "sym": "Nd",
+   "num": "60",
+   "eLabel": "neodymium"
+  },
+  {
+   "sym": "Eu",
+   "num": "63",
+   "eLabel": "europium"
+  }
+ ],
+ "parks": [
+  {
+   "p": "Valley of Flowers National Park",
+   "links": "48",
+   "s": "Uttarakhand"
+  },
+  {
+   "p": "Rajaji National Park",
+   "links": "19",
+   "s": "Uttarakhand"
+  },
+  {
+   "p": "Nanda Devi National Park",
+   "links": "37",
+   "s": "Uttarakhand"
+  },
+  {
+   "p": "Jim Corbett National Park",
+   "links": "42",
+   "s": "Uttarakhand"
+  },
+  {
+   "p": "Murlen National Park",
+   "links": "7",
+   "s": "Mizoram"
+  },
+  {
+   "p": "Guindy National Park",
+   "links": "20",
+   "s": "Tamil Nadu"
+  },
+  {
+   "p": "Anaimalai Tiger Reserve",
+   "links": "16",
+   "s": "Tamil Nadu"
+  },
+  {
+   "p": "Mukurthi National Park",
+   "links": "15",
+   "s": "Tamil Nadu"
+  },
+  {
+   "p": "Mudumalai National Park",
+   "links": "25",
+   "s": "Tamil Nadu"
+  },
+  {
+   "p": "Mahavir Harina Vanasthali National Park",
+   "links": "11",
+   "s": "Telangana"
+  },
+  {
+   "p": "Namdapha National Park",
+   "links": "23",
+   "s": "Arunachal Pradesh"
+  },
+  {
+   "p": "North Button Island National Park",
+   "links": "10",
+   "s": "Andaman and Nicobar Islands"
+  },
+  {
+   "p": "Middle Button Island National Park",
+   "links": "9",
+   "s": "Andaman and Nicobar Islands"
+  },
+  {
+   "p": "South Button Island National Park",
+   "links": "10",
+   "s": "Andaman and Nicobar Islands"
+  },
+  {
+   "p": "Galathea National Park",
+   "links": "16",
+   "s": "Andaman and Nicobar Islands"
+  },
+  {
+   "p": "Campbell Bay National Park",
+   "links": "15",
+   "s": "Andaman and Nicobar Islands"
+  },
+  {
+   "p": "Rani Jhansi Marine National Park",
+   "links": "14",
+   "s": "Andaman and Nicobar Islands"
+  },
+  {
+   "p": "Desert National Park",
+   "links": "16",
+   "s": "Rajasthan"
+  },
+  {
+   "p": "Raimona National Park",
+   "links": "10",
+   "s": "Assam"
+  },
+  {
+   "p": "Dehing Patkai National Park",
+   "links": "8",
+   "s": "Assam"
+  },
+  {
+   "p": "Nameri National Park",
+   "links": "19",
+   "s": "Assam"
+  },
+  {
+   "p": "Kanger Ghati National Park",
+   "links": "17",
+   "s": "Chhattisgarh"
+  },
+  {
+   "p": "Indravati National Park",
+   "links": "16",
+   "s": "Chhattisgarh"
+  },
+  {
+   "p": "Bhagwan Mahaveer Sanctuary and Mollem National Park",
+   "links": "15",
+   "s": "Goa"
+  },
+  {
+   "p": "Mathikettan Shola National Park",
+   "links": "11",
+   "s": "Kerala"
+  },
+  {
+   "p": "Eravikulam National Park",
+   "links": "22",
+   "s": "Kerala"
+  },
+  {
+   "p": "Ntangki National Park",
+   "links": "8",
+   "s": "Nagaland"
+  },
+  {
+   "p": "Anshi National Park",
+   "links": "2",
+   "s": "Karnataka"
+  },
+  {
+   "p": "Kali Tiger Reserve",
+   "links": "20",
+   "s": "Karnataka"
+  },
+  {
+   "p": "Bandhavgarh National Park",
+   "links": "31",
+   "s": "Madhya Pradesh"
+  },
+  {
+   "p": "Satpura National Park",
+   "links": "19",
+   "s": "Madhya Pradesh"
+  },
+  {
+   "p": "Sultanpur National Park",
+   "links": "17",
+   "s": "Haryana"
+  },
+  {
+   "p": "Mahatma Gandhi Marine National Park",
+   "links": "13",
+   "s": "Andaman and Nicobar Islands"
+  },
+  {
+   "p": "Saddle Peak National Park",
+   "links": "12",
+   "s": "Andaman and Nicobar Islands"
+  },
+  {
+   "p": "Bannerghatta National Park",
+   "links": "18",
+   "s": "Karnataka"
+  },
+  {
+   "p": "Kevladev National Park",
+   "links": "57",
+   "s": "Rajasthan"
+  },
+  {
+   "p": "Blackbuck National Park",
+   "links": "19",
+   "s": "Gujarat"
+  },
+  {
+   "p": "Bandipur National Park",
+   "links": "32",
+   "s": "Karnataka"
+  },
+  {
+   "p": "Kutch Bustard Sanctuary",
+   "links": "3",
+   "s": "Gujarat"
+  },
+  {
+   "p": "Singalila National Park",
+   "links": "17",
+   "s": "West Bengal"
+  },
+  {
+   "p": "Sariska Tiger Reserve",
+   "links": "20",
+   "s": "Rajasthan"
+  },
+  {
+   "p": "Eravikulam National Park",
+   "links": "22",
+   "s": "Kerala"
+  },
+  {
+   "p": "Desert National Park",
+   "links": "16",
+   "s": "Rajasthan"
+  },
+  {
+   "p": "Dachigam National Park",
+   "links": "23",
+   "s": "Jammu and Kashmir"
+  },
+  {
+   "p": "Ranthambore National Park",
+   "links": "39",
+   "s": "Rajasthan"
+  },
+  {
+   "p": "Nagarhole National Park",
+   "links": "30",
+   "s": "Karnataka"
+  },
+  {
+   "p": "Govind Pashu Vihar National Park and Sanctuary",
+   "links": "8",
+   "s": "Uttarakhand"
+  },
+  {
+   "p": "Khangchendzonga National Park",
+   "links": "42",
+   "s": "Sikkim"
+  },
+  {
+   "p": "Van Vihar National Park",
+   "links": "10",
+   "s": "Madhya Pradesh"
+  },
+  {
+   "p": "Tadoba-Andhari Tiger Reserve",
+   "links": "20",
+   "s": "Maharashtra"
+  },
+  {
+   "p": "Jim Corbett National Park",
+   "links": "42",
+   "s": "Uttarakhand"
+  },
+  {
+   "p": "Gir National Park",
+   "links": "46",
+   "s": "Gujarat"
+  },
+  {
+   "p": "Nanda Devi National Park",
+   "links": "37",
+   "s": "Uttarakhand"
+  },
+  {
+   "p": "Phawngpui National Park",
+   "links": "8",
+   "s": "Mizoram"
+  },
+  {
+   "p": "Kalesar National Park",
+   "links": "13",
+   "s": "Haryana"
+  },
+  {
+   "p": "Simlipal National Park",
+   "links": "22",
+   "s": "Odisha"
+  },
+  {
+   "p": "Nawegaon National Park",
+   "links": "11",
+   "s": "Maharashtra"
+  },
+  {
+   "p": "Hemis National Park",
+   "links": "28",
+   "s": "Ladakh"
+  },
+  {
+   "p": "Pench National Park",
+   "links": "21",
+   "s": "Madhya Pradesh"
+  },
+  {
+   "p": "Bhitarkanika National Park",
+   "links": "21",
+   "s": "Odisha"
+  },
+  {
+   "p": "Sundarbans National Park",
+   "links": "58",
+   "s": "West Bengal"
+  },
+  {
+   "p": "Nokrek National Park",
+   "links": "15",
+   "s": "Meghalaya"
+  },
+  {
+   "p": "Balpakram National Park",
+   "links": "17",
+   "s": "Meghalaya"
+  },
+  {
+   "p": "Sanjay National Park",
+   "links": "14",
+   "s": "Madhya Pradesh"
+  },
+  {
+   "p": "Sikhna Jwhwlao National Park",
+   "links": "3",
+   "s": "Assam"
+  },
+  {
+   "p": "Buxa Tiger Reserve",
+   "links": "18",
+   "s": "West Bengal"
+  },
+  {
+   "p": "Mount Manipur National Park",
+   "links": "16",
+   "s": "Andaman and Nicobar Islands"
+  },
+  {
+   "p": "Hazaribagh Wildlife Sanctuary",
+   "links": "10",
+   "s": "Jharkhand"
+  },
+  {
+   "p": "Betla National Park",
+   "links": "15",
+   "s": "Jharkhand"
+  },
+  {
+   "p": "Vansda National Park",
+   "links": "15",
+   "s": "Gujarat"
+  },
+  {
+   "p": "Sathanur fossilized tree trunks",
+   "links": "3",
+   "s": "Tamil Nadu"
+  },
+  {
+   "p": "Marine National Park, Gulf of Kutch",
+   "links": "10",
+   "s": "Gujarat"
+  },
+  {
+   "p": "Mrugavani National Park",
+   "links": "10",
+   "s": "Telangana"
+  },
+  {
+   "p": "Qazinag National Park",
+   "links": "5",
+   "s": "Jammu and Kashmir"
+  },
+  {
+   "p": "Silent Valley National Park",
+   "links": "20",
+   "s": "Kerala"
+  },
+  {
+   "p": "Sri Venkateswara National Park",
+   "links": "14",
+   "s": "Andhra Pradesh"
+  },
+  {
+   "p": "Rajiv Gandhi National Park",
+   "links": "4",
+   "s": "Andhra Pradesh"
+  },
+  {
+   "p": "Papikonda National Park",
+   "links": "7",
+   "s": "Andhra Pradesh"
+  },
+  {
+   "p": "Mouling National Park",
+   "links": "13",
+   "s": "Arunachal Pradesh"
+  },
+  {
+   "p": "Manas National Park",
+   "links": "51",
+   "s": "Assam"
+  },
+  {
+   "p": "Kaziranga National Park",
+   "links": "77",
+   "s": "Assam"
+  },
+  {
+   "p": "Orang National Park",
+   "links": "18",
+   "s": "Assam"
+  },
+  {
+   "p": "Dibru-Saikhowa National Park",
+   "links": "19",
+   "s": "Assam"
+  },
+  {
+   "p": "Valmiki National Park",
+   "links": "19",
+   "s": "Bihar"
+  },
+  {
+   "p": "Guru Ghasidas - Tamor Pingla Tiger Reserve",
+   "links": "4",
+   "s": "Chhattisgarh"
+  },
+  {
+   "p": "Khirganga National Park",
+   "links": "8",
+   "s": "Himachal Pradesh"
+  },
+  {
+   "p": "Inderkilla National Park",
+   "links": "5",
+   "s": "Himachal Pradesh"
+  },
+  {
+   "p": "Simbalbara National Park",
+   "links": "6",
+   "s": "Himachal Pradesh"
+  },
+  {
+   "p": "Pin Valley National Park",
+   "links": "12",
+   "s": "Himachal Pradesh"
+  },
+  {
+   "p": "Great Himalayan National Park",
+   "links": "39",
+   "s": "Himachal Pradesh"
+  },
+  {
+   "p": "Karimpuzha National Park",
+   "links": "4",
+   "s": "Kerala"
+  },
+  {
+   "p": "Anamudi Shola National Park",
+   "links": "10",
+   "s": "Kerala"
+  },
+  {
+   "p": "Pampadum Shola National Park",
+   "links": "10",
+   "s": "Kerala"
+  },
+  {
+   "p": "Periyar National Park",
+   "links": "27",
+   "s": "Kerala"
+  },
+  {
+   "p": "Hazaribagh Wildlife Sanctuary",
+   "links": "10",
+   "s": "Jharkhand"
+  },
+  {
+   "p": "Kudremukh National Park",
+   "links": "8",
+   "s": "Karnataka"
+  },
+  {
+   "p": "Kali Tiger Reserve",
+   "links": "20",
+   "s": "Karnataka"
+  },
+  {
+   "p": "Chandoli National Park",
+   "links": "13",
+   "s": "Maharashtra"
+  },
+  {
+   "p": "Gugamal National Park",
+   "links": "10",
+   "s": "Maharashtra"
+  },
+  {
+   "p": "Pench Tiger Reserve",
+   "links": "6",
+   "s": "Madhya Pradesh"
+  },
+  {
+   "p": "Mandla Plant Fossils National Park",
+   "links": "9",
+   "s": "Madhya Pradesh"
+  },
+  {
+   "p": "Madhav National Park",
+   "links": "17",
+   "s": "Madhya Pradesh"
+  },
+  {
+   "p": "Panna National Park",
+   "links": "16",
+   "s": "Madhya Pradesh"
+  },
+  {
+   "p": "Kanha National Park",
+   "links": "34",
+   "s": "Madhya Pradesh"
+  },
+  {
+   "p": "Shirui National Park",
+   "links": "12",
+   "s": "Manipur"
+  },
+  {
+   "p": "Keibul Lamjao National Park",
+   "links": "28",
+   "s": "Manipur"
+  },
+  {
+   "p": "Jaldapara National Park",
+   "links": "20",
+   "s": "West Bengal"
+  },
+  {
+   "p": "Neora Valley National Park",
+   "links": "16",
+   "s": "West Bengal"
+  },
+  {
+   "p": "Gorumara National Park",
+   "links": "19",
+   "s": "West Bengal"
+  },
+  {
+   "p": "Rajbari National Park",
+   "links": "5",
+   "s": "Tripura"
+  },
+  {
+   "p": "Clouded Leopard National Park",
+   "links": "5",
+   "s": "Tripura"
+  },
+  {
+   "p": "Kasu Brahmananda Reddy National Park",
+   "links": "11",
+   "s": "Telangana"
+  },
+  {
+   "p": "Mukundra Hills Tiger Reserve",
+   "links": "9",
+   "s": "Rajasthan"
+  },
+  {
+   "p": "Karian Shola National Park",
+   "links": "3",
+   "s": "Tamil Nadu"
+  },
+  {
+   "p": "Gulf of Mannar Marine National Park",
+   "links": "10",
+   "s": "Tamil Nadu"
+  },
+  {
+   "p": "Grass Hills National Park",
+   "links": "4",
+   "s": "Tamil Nadu"
+  },
+  {
+   "p": "Dudhwa National Park",
+   "links": "21",
+   "s": "Uttar Pradesh"
+  },
+  {
+   "p": "Nanda Devi and Valley of Flowers National Parks",
+   "links": "18",
+   "s": "Uttarakhand"
+  },
+  {
+   "p": "Kishtwar National Park",
+   "links": "14",
+   "s": "Jammu and Kashmir"
+  }
+ ],
+ "heritage": [
+  {
+   "p": "Ellora Caves",
+   "links": "76",
+   "s": "Maharashtra"
+  },
+  {
+   "p": "Ajanta Caves",
+   "links": "83",
+   "s": "Maharashtra"
+  },
+  {
+   "p": "Fatehpur Sikri",
+   "links": "86",
+   "s": "Uttar Pradesh"
+  },
+  {
+   "p": "Kevladev National Park",
+   "links": "57",
+   "s": "Rajasthan"
+  },
+  {
+   "p": "Jaipur",
+   "links": "146",
+   "s": "Rajasthan"
+  },
+  {
+   "p": "Kaas Plateau",
+   "links": "8",
+   "s": "Maharashtra"
+  },
+  {
+   "p": "Sarnath",
+   "links": "62",
+   "s": "Uttar Pradesh"
+  },
+  {
+   "p": "Khangchendzonga National Park",
+   "links": "42",
+   "s": "Sikkim"
+  },
+  {
+   "p": "Nanda Devi National Park",
+   "links": "37",
+   "s": "Uttarakhand"
+  },
+  {
+   "p": "Bhimbetka rock shelters",
+   "links": "59",
+   "s": "Madhya Pradesh"
+  },
+  {
+   "p": "Sanchi",
+   "links": "55",
+   "s": "Madhya Pradesh"
+  },
+  {
+   "p": "Konark Sun Temple",
+   "links": "57",
+   "s": "Odisha"
+  },
+  {
+   "p": "Pattadakal Group of Monuments",
+   "links": "49",
+   "s": "Karnataka"
+  },
+  {
+   "p": "Elephanta Caves",
+   "links": "57",
+   "s": "Maharashtra"
+  },
+  {
+   "p": "iron pillar of Delhi",
+   "links": "44",
+   "s": "National Capital Territory of Delhi"
+  },
+  {
+   "p": "Sundarbans National Park",
+   "links": "58",
+   "s": "West Bengal"
+  },
+  {
+   "p": "Chhatrapati Shivaji Maharaj Terminus",
+   "links": "56",
+   "s": "Maharashtra"
+  },
+  {
+   "p": "Jantar Mantar",
+   "links": "20",
+   "s": "National Capital Territory of Delhi"
+  },
+  {
+   "p": "Champaner-Pavagadh Archaeological Park",
+   "links": "42",
+   "s": "Gujarat"
+  },
+  {
+   "p": "Maidam",
+   "links": "23",
+   "s": "Assam"
+  },
+  {
+   "p": "Tomb of Isa Khan",
+   "links": "10",
+   "s": "National Capital Territory of Delhi"
+  },
+  {
+   "p": "Rani ki vav",
+   "links": "45",
+   "s": "Gujarat"
+  },
+  {
+   "p": "Dholavira",
+   "links": "47",
+   "s": "Gujarat"
+  },
+  {
+   "p": "Ramappa Temple",
+   "links": "35",
+   "s": "Telangana"
+  },
+  {
+   "p": "Descent of the Ganges",
+   "links": "13",
+   "s": "Tamil Nadu"
+  },
+  {
+   "p": "Hampi",
+   "links": "71",
+   "s": "Karnataka"
+  },
+  {
+   "p": "Dhal ni Pol",
+   "links": "0",
+   "s": "Gujarat"
+  },
+  {
+   "p": "Western Ghats",
+   "links": "83",
+   "s": "Gujarat"
+  },
+  {
+   "p": "Historic City of Ahmadabad",
+   "links": "15",
+   "s": "Gujarat"
+  },
+  {
+   "p": "Maidam",
+   "links": "23",
+   "s": "Assam"
+  },
+  {
+   "p": "Kaziranga National Park",
+   "links": "77",
+   "s": "Assam"
+  },
+  {
+   "p": "Manas National Park",
+   "links": "51",
+   "s": "Assam"
+  },
+  {
+   "p": "Churches and Convents of Goa",
+   "links": "20",
+   "s": "Goa"
+  },
+  {
+   "p": "Western Ghats",
+   "links": "83",
+   "s": "Goa"
+  },
+  {
+   "p": "Great Himalayan National Park",
+   "links": "39",
+   "s": "Himachal Pradesh"
+  },
+  {
+   "p": "Western Ghats",
+   "links": "83",
+   "s": "Kerala"
+  },
+  {
+   "p": "Western Ghats",
+   "links": "83",
+   "s": "Karnataka"
+  },
+  {
+   "p": "Maratha Military Landscapes of India",
+   "links": "20",
+   "s": "Maharashtra"
+  },
+  {
+   "p": "Western Ghats",
+   "links": "83",
+   "s": "Maharashtra"
+  },
+  {
+   "p": "Qutb Minar",
+   "links": "73",
+   "s": "National Capital Territory of Delhi"
+  },
+  {
+   "p": "Hill Forts of Rajasthan",
+   "links": "46",
+   "s": "Rajasthan"
+  },
+  {
+   "p": "Great Living Chola Temples",
+   "links": "46",
+   "s": "Tamil Nadu"
+  },
+  {
+   "p": "Western Ghats",
+   "links": "83",
+   "s": "Tamil Nadu"
+  },
+  {
+   "p": "Taj Mahal",
+   "links": "186",
+   "s": "Uttar Pradesh"
+  },
+  {
+   "p": "Nanda Devi and Valley of Flowers National Parks",
+   "links": "18",
+   "s": "Uttarakhand"
+  },
+  {
+   "p": "Nanda Devi National Park",
+   "links": "37",
+   "s": "Uttarakhand"
+  },
+  {
+   "p": "Valley of Flowers National Park",
+   "links": "48",
+   "s": "Uttarakhand"
+  },
+  {
+   "p": "Charaideo deoshal",
+   "links": "1",
+   "s": "Assam"
+  },
+  {
+   "p": "Secretariat Building",
+   "links": "11",
+   "s": "Chandigarh"
+  },
+  {
+   "p": "Tower of Shadows",
+   "links": "1",
+   "s": "Chandigarh"
+  }
+ ],
+ "continents": [
+  {
+   "c": "Canada",
+   "cont": "North America"
+  },
+  {
+   "c": "Japan",
+   "cont": "Asia"
+  },
+  {
+   "c": "Norway",
+   "cont": "Europe"
+  },
+  {
+   "c": "Ireland",
+   "cont": "Europe"
+  },
+  {
+   "c": "Hungary",
+   "cont": "Europe"
+  },
+  {
+   "c": "Spain",
+   "cont": "Europe"
+  },
+  {
+   "c": "United States",
+   "cont": "North America"
+  },
+  {
+   "c": "Belgium",
+   "cont": "Europe"
+  },
+  {
+   "c": "Luxembourg",
+   "cont": "Europe"
+  },
+  {
+   "c": "Finland",
+   "cont": "Europe"
+  },
+  {
+   "c": "Sweden",
+   "cont": "Europe"
+  },
+  {
+   "c": "Poland",
+   "cont": "Europe"
+  },
+  {
+   "c": "Lithuania",
+   "cont": "Europe"
+  },
+  {
+   "c": "Italy",
+   "cont": "Europe"
+  },
+  {
+   "c": "Switzerland",
+   "cont": "Europe"
+  },
+  {
+   "c": "Austria",
+   "cont": "Europe"
+  },
+  {
+   "c": "Greece",
+   "cont": "Europe"
+  },
+  {
+   "c": "Turkey",
+   "cont": "Europe"
+  },
+  {
+   "c": "Turkey",
+   "cont": "Asia"
+  },
+  {
+   "c": "Portugal",
+   "cont": "Europe"
+  },
+  {
+   "c": "Uruguay",
+   "cont": "South America"
+  },
+  {
+   "c": "Egypt",
+   "cont": "Africa"
+  },
+  {
+   "c": "Mexico",
+   "cont": "North America"
+  },
+  {
+   "c": "Kenya",
+   "cont": "Africa"
+  },
+  {
+   "c": "Ethiopia",
+   "cont": "Africa"
+  },
+  {
+   "c": "Ghana",
+   "cont": "Africa"
+  },
+  {
+   "c": "France",
+   "cont": "Europe"
+  },
+  {
+   "c": "United Kingdom",
+   "cont": "Europe"
+  },
+  {
+   "c": "People's Republic of China",
+   "cont": "Asia"
+  },
+  {
+   "c": "Brazil",
+   "cont": "South America"
+  },
+  {
+   "c": "Russia",
+   "cont": "Europe"
+  },
+  {
+   "c": "Russia",
+   "cont": "Asia"
+  },
+  {
+   "c": "Russia",
+   "cont": "Eurasia"
+  },
+  {
+   "c": "Germany",
+   "cont": "Europe"
+  },
+  {
+   "c": "Belarus",
+   "cont": "Europe"
+  },
+  {
+   "c": "Iceland",
+   "cont": "Europe"
+  },
+  {
+   "c": "Estonia",
+   "cont": "Europe"
+  },
+  {
+   "c": "Latvia",
+   "cont": "Europe"
+  },
+  {
+   "c": "Ukraine",
+   "cont": "Europe"
+  },
+  {
+   "c": "Czech Republic",
+   "cont": "Europe"
+  },
+  {
+   "c": "Slovakia",
+   "cont": "Europe"
+  },
+  {
+   "c": "Slovenia",
+   "cont": "Europe"
+  },
+  {
+   "c": "Moldova",
+   "cont": "Europe"
+  },
+  {
+   "c": "Romania",
+   "cont": "Europe"
+  },
+  {
+   "c": "Bulgaria",
+   "cont": "Europe"
+  },
+  {
+   "c": "North Macedonia",
+   "cont": "Europe"
+  },
+  {
+   "c": "Albania",
+   "cont": "Europe"
+  },
+  {
+   "c": "Croatia",
+   "cont": "Europe"
+  },
+  {
+   "c": "Bosnia and Herzegovina",
+   "cont": "Europe"
+  },
+  {
+   "c": "Azerbaijan",
+   "cont": "Asia"
+  },
+  {
+   "c": "Andorra",
+   "cont": "Europe"
+  },
+  {
+   "c": "Cyprus",
+   "cont": "Europe"
+  },
+  {
+   "c": "Georgia",
+   "cont": "Europe"
+  },
+  {
+   "c": "Kazakhstan",
+   "cont": "Europe"
+  },
+  {
+   "c": "Kazakhstan",
+   "cont": "Asia"
+  },
+  {
+   "c": "Malta",
+   "cont": "Europe"
+  },
+  {
+   "c": "Monaco",
+   "cont": "Europe"
+  },
+  {
+   "c": "Montenegro",
+   "cont": "Europe"
+  },
+  {
+   "c": "Vatican City",
+   "cont": "Europe"
+  },
+  {
+   "c": "San Marino",
+   "cont": "Europe"
+  },
+  {
+   "c": "Cuba",
+   "cont": "North America"
+  },
+  {
+   "c": "Belize",
+   "cont": "North America"
+  },
+  {
+   "c": "Zambia",
+   "cont": "Africa"
+  },
+  {
+   "c": "South Sudan",
+   "cont": "Africa"
+  },
+  {
+   "c": "Benin",
+   "cont": "Africa"
+  },
+  {
+   "c": "Botswana",
+   "cont": "Africa"
+  },
+  {
+   "c": "Burkina Faso",
+   "cont": "Africa"
+  },
+  {
+   "c": "Burundi",
+   "cont": "Africa"
+  },
+  {
+   "c": "Comoros",
+   "cont": "Africa"
+  },
+  {
+   "c": "Republic of the Congo",
+   "cont": "Africa"
+  },
+  {
+   "c": "Democratic Republic of the Congo",
+   "cont": "Africa"
+  },
+  {
+   "c": "Djibouti",
+   "cont": "Africa"
+  },
+  {
+   "c": "Equatorial Guinea",
+   "cont": "Africa"
+  },
+  {
+   "c": "Eritrea",
+   "cont": "Africa"
+  },
+  {
+   "c": "Gabon",
+   "cont": "Africa"
+  },
+  {
+   "c": "The Gambia",
+   "cont": "Africa"
+  },
+  {
+   "c": "Guinea",
+   "cont": "Africa"
+  },
+  {
+   "c": "Guinea-Bissau",
+   "cont": "Africa"
+  },
+  {
+   "c": "Ivory Coast",
+   "cont": "Africa"
+  },
+  {
+   "c": "Cameroon",
+   "cont": "Africa"
+  },
+  {
+   "c": "Cape Verde",
+   "cont": "Africa"
+  },
+  {
+   "c": "Lesotho",
+   "cont": "Africa"
+  },
+  {
+   "c": "Liberia",
+   "cont": "Africa"
+  },
+  {
+   "c": "Libya",
+   "cont": "Africa"
+  },
+  {
+   "c": "Madagascar",
+   "cont": "Africa"
+  },
+  {
+   "c": "Malawi",
+   "cont": "Africa"
+  },
+  {
+   "c": "Mauritania",
+   "cont": "Africa"
+  },
+  {
+   "c": "Mauritius",
+   "cont": "Africa"
+  },
+  {
+   "c": "Morocco",
+   "cont": "Africa"
+  },
+  {
+   "c": "Mozambique",
+   "cont": "Africa"
+  },
+  {
+   "c": "Namibia",
+   "cont": "Africa"
+  },
+  {
+   "c": "Niger",
+   "cont": "Africa"
+  },
+  {
+   "c": "Nigeria",
+   "cont": "Africa"
+  },
+  {
+   "c": "Uganda",
+   "cont": "Africa"
+  },
+  {
+   "c": "Rwanda",
+   "cont": "Africa"
+  },
+  {
+   "c": "São Tomé and Príncipe",
+   "cont": "Africa"
+  },
+  {
+   "c": "Senegal",
+   "cont": "Africa"
+  },
+  {
+   "c": "Seychelles",
+   "cont": "Africa"
+  },
+  {
+   "c": "Sierra Leone",
+   "cont": "Africa"
+  },
+  {
+   "c": "Somalia",
+   "cont": "Africa"
+  },
+  {
+   "c": "South Africa",
+   "cont": "Africa"
+  },
+  {
+   "c": "Algeria",
+   "cont": "Africa"
+  },
+  {
+   "c": "Uzbekistan",
+   "cont": "Asia"
+  },
+  {
+   "c": "Chile",
+   "cont": "South America"
+  },
+  {
+   "c": "Singapore",
+   "cont": "Asia"
+  },
+  {
+   "c": "Liechtenstein",
+   "cont": "Europe"
+  },
+  {
+   "c": "Bahrain",
+   "cont": "Asia"
+  },
+  {
+   "c": "Armenia",
+   "cont": "Asia"
+  },
+  {
+   "c": "Serbia",
+   "cont": "Europe"
+  },
+  {
+   "c": "Australia",
+   "cont": "Oceania"
+  },
+  {
+   "c": "Argentina",
+   "cont": "South America"
+  },
+  {
+   "c": "Peru",
+   "cont": "South America"
+  },
+  {
+   "c": "North Korea",
+   "cont": "Asia"
+  },
+  {
+   "c": "Cambodia",
+   "cont": "Asia"
+  },
+  {
+   "c": "Timor-Leste",
+   "cont": "Asia"
+  },
+  {
+   "c": "Chad",
+   "cont": "Africa"
+  },
+  {
+   "c": "New Zealand",
+   "cont": "Oceania"
+  },
+  {
+   "c": "India",
+   "cont": "Asia"
+  },
+  {
+   "c": "Tuvalu",
+   "cont": "Insular Oceania"
+  },
+  {
+   "c": "Tuvalu",
+   "cont": "Oceania"
+  },
+  {
+   "c": "Tonga",
+   "cont": "Oceania"
+  },
+  {
+   "c": "Samoa",
+   "cont": "Oceania"
+  },
+  {
+   "c": "Solomon Islands",
+   "cont": "Insular Oceania"
+  },
+  {
+   "c": "Solomon Islands",
+   "cont": "Oceania"
+  },
+  {
+   "c": "Vanuatu",
+   "cont": "Insular Oceania"
+  },
+  {
+   "c": "Papua New Guinea",
+   "cont": "Oceania"
+  },
+  {
+   "c": "Palau",
+   "cont": "Insular Oceania"
+  },
+  {
+   "c": "Palau",
+   "cont": "Oceania"
+  },
+  {
+   "c": "Nauru",
+   "cont": "Oceania"
+  },
+  {
+   "c": "Federated States of Micronesia",
+   "cont": "Oceania"
+  },
+  {
+   "c": "Marshall Islands",
+   "cont": "Oceania"
+  },
+  {
+   "c": "Kiribati",
+   "cont": "Insular Oceania"
+  },
+  {
+   "c": "Kiribati",
+   "cont": "Oceania"
+  },
+  {
+   "c": "Mongolia",
+   "cont": "Asia"
+  },
+  {
+   "c": "Fiji",
+   "cont": "Insular Oceania"
+  },
+  {
+   "c": "Venezuela",
+   "cont": "South America"
+  },
+  {
+   "c": "Suriname",
+   "cont": "South America"
+  },
+  {
+   "c": "Paraguay",
+   "cont": "South America"
+  },
+  {
+   "c": "Guyana",
+   "cont": "South America"
+  },
+  {
+   "c": "Ecuador",
+   "cont": "South America"
+  },
+  {
+   "c": "Colombia",
+   "cont": "South America"
+  },
+  {
+   "c": "Bolivia",
+   "cont": "South America"
+  },
+  {
+   "c": "Trinidad and Tobago",
+   "cont": "North America"
+  },
+  {
+   "c": "Saint Vincent and the Grenadines",
+   "cont": "North America"
+  },
+  {
+   "c": "Saint Lucia",
+   "cont": "North America"
+  },
+  {
+   "c": "Saint Kitts and Nevis",
+   "cont": "North America"
+  },
+  {
+   "c": "Jamaica",
+   "cont": "North America"
+  },
+  {
+   "c": "Grenada",
+   "cont": "North America"
+  },
+  {
+   "c": "Guatemala",
+   "cont": "North America"
+  },
+  {
+   "c": "The Bahamas",
+   "cont": "North America"
+  },
+  {
+   "c": "Antigua and Barbuda",
+   "cont": "North America"
+  },
+  {
+   "c": "Honduras",
+   "cont": "North America"
+  },
+  {
+   "c": "Dominica",
+   "cont": "North America"
+  },
+  {
+   "c": "Dominican Republic",
+   "cont": "North America"
+  },
+  {
+   "c": "Haiti",
+   "cont": "North America"
+  },
+  {
+   "c": "El Salvador",
+   "cont": "North America"
+  },
+  {
+   "c": "Iran",
+   "cont": "Asia"
+  },
+  {
+   "c": "Iraq",
+   "cont": "Asia"
+  },
+  {
+   "c": "Costa Rica",
+   "cont": "North America"
+  },
+  {
+   "c": "Israel",
+   "cont": "Asia"
+  },
+  {
+   "c": "Panama",
+   "cont": "North America"
+  },
+  {
+   "c": "Yemen",
+   "cont": "Asia"
+  },
+  {
+   "c": "Jordan",
+   "cont": "Asia"
+  },
+  {
+   "c": "Nicaragua",
+   "cont": "North America"
+  },
+  {
+   "c": "Kyrgyzstan",
+   "cont": "Asia"
+  },
+  {
+   "c": "Kuwait",
+   "cont": "Asia"
+  },
+  {
+   "c": "Laos",
+   "cont": "Asia"
+  },
+  {
+   "c": "Lebanon",
+   "cont": "Asia"
+  },
+  {
+   "c": "Maldives",
+   "cont": "Asia"
+  },
+  {
+   "c": "Malaysia",
+   "cont": "Asia"
+  },
+  {
+   "c": "Myanmar",
+   "cont": "Asia"
+  },
+  {
+   "c": "Nepal",
+   "cont": "Asia"
+  },
+  {
+   "c": "Oman",
+   "cont": "Asia"
+  },
+  {
+   "c": "Pakistan",
+   "cont": "Asia"
+  },
+  {
+   "c": "Qatar",
+   "cont": "Asia"
+  },
+  {
+   "c": "Saudi Arabia",
+   "cont": "Asia"
+  },
+  {
+   "c": "Sri Lanka",
+   "cont": "Asia"
+  },
+  {
+   "c": "Syria",
+   "cont": "Asia"
+  },
+  {
+   "c": "Tajikistan",
+   "cont": "Asia"
+  },
+  {
+   "c": "Taiwan",
+   "cont": "Asia"
+  },
+  {
+   "c": "Thailand",
+   "cont": "Asia"
+  },
+  {
+   "c": "Turkmenistan",
+   "cont": "Asia"
+  },
+  {
+   "c": "United Arab Emirates",
+   "cont": "Asia"
+  },
+  {
+   "c": "Vietnam",
+   "cont": "Asia"
+  },
+  {
+   "c": "South Korea",
+   "cont": "Asia"
+  },
+  {
+   "c": "Afghanistan",
+   "cont": "Asia"
+  },
+  {
+   "c": "Bangladesh",
+   "cont": "Asia"
+  },
+  {
+   "c": "Mali",
+   "cont": "Africa"
+  },
+  {
+   "c": "Angola",
+   "cont": "Africa"
+  },
+  {
+   "c": "Bhutan",
+   "cont": "Asia"
+  },
+  {
+   "c": "Brunei",
+   "cont": "Asia"
+  },
+  {
+   "c": "Tanzania",
+   "cont": "Africa"
+  },
+  {
+   "c": "Philippines",
+   "cont": "Asia"
+  },
+  {
+   "c": "Central African Republic",
+   "cont": "Africa"
+  },
+  {
+   "c": "Togo",
+   "cont": "Africa"
+  },
+  {
+   "c": "Tunisia",
+   "cont": "Africa"
+  },
+  {
+   "c": "Zimbabwe",
+   "cont": "Africa"
+  },
+  {
+   "c": "Palestine",
+   "cont": "Asia"
+  },
+  {
+   "c": "Kingdom of Denmark",
+   "cont": "Europe"
+  },
+  {
+   "c": "Barbados",
+   "cont": "North America"
+  },
+  {
+   "c": "Indonesia",
+   "cont": "Asia"
+  },
+  {
+   "c": "Sudan",
+   "cont": "Africa"
+  },
+  {
+   "c": "Eswatini",
+   "cont": "Africa"
+  },
+  {
+   "c": "Kosovo",
+   "cont": "Europe"
+  },
+  {
+   "c": "Kingdom of the Netherlands",
+   "cont": "Europe"
+  }
+ ]
+}

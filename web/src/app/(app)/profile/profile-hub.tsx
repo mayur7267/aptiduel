@@ -1,5 +1,6 @@
 "use client";
 
+import { CompanyBadge } from "@/components/company-badge";
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { account, type Account } from "@/lib/account";
@@ -141,12 +142,7 @@ export function ProfileHub() {
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <span
-                    className="flex size-10 shrink-0 items-center justify-center rounded-xl text-base shadow-sm"
-                    style={{ backgroundColor: `${c.color}25`, border: `1.5px solid ${c.color}55` }}
-                  >
-                    {c.emoji}
-                  </span>
+                  <CompanyBadge c={c} size={40} />
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-bold">{c.name}</span>

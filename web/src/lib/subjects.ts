@@ -3,16 +3,26 @@
 import { useCallback, useSyncExternalStore } from "react";
 
 // What a Quick Match can be about (supabase/migrations/0022_subjects.sql,
-// 0024_english.sql). GK is shown as coming soon.
-export type Subject = "aptitude" | "coding" | "english";
-export type SubjectTab = Subject | "english" | "gk";
+// 0024_english.sql, 0032_daily_subjects.sql). GK shows as coming soon
+// until the server has it (my_subjects without a "gk" entry).
+export type Subject = "aptitude" | "coding" | "english" | "gk";
+export type SubjectTab = Subject;
 
 export const SUBJECT_TABS: { id: SubjectTab; label: string; soon?: true }[] = [
   { id: "aptitude", label: "Aptitude" },
   { id: "coding", label: "Coding" },
   { id: "english", label: "English" },
-  { id: "gk", label: "GK", soon: true },
+  { id: "gk", label: "GK" },
 ];
+
+export const SUBJECT_LABEL: Record<Subject, string> = { aptitude: "Aptitude", coding: "Coding", english: "English", gk: "GK" };
+
+// Whether the server has GK (0032). Set from my_subjects; until then GK
+// stays "coming soon" and friend duels fall back to Aptitude.
+let gkLive = false;
+export function setGkLive(live: boolean) {
+  gkLive = live;
+}
 
 // Each coding question is one program, printed in every language below,
 // so two players reading different languages can share a duel.
@@ -67,10 +77,10 @@ export function useSubjectTab(): [SubjectTab, (s: SubjectTab) => void] {
 }
 
 // The subject a new friend duel starts in: the one open on the Quick
-// Match card, if it can be played (English and GK are coming soon).
+// Match card, if it can be played.
 export function roomSubject(): Subject {
   const t = subjectStore.get();
-  return t === "gk" ? "aptitude" : t;
+  return t === "gk" && !gkLive ? "aptitude" : t;
 }
 
 export function useCodeLang(): [CodeLang, (l: CodeLang) => void] {

@@ -4,6 +4,7 @@
 // rounds. Same questions as the iOS app (GamesFeature/Logic/CodeQuestions.swift).
 
 import { makeGates, type GatePuzzle } from "@/lib/games/gates";
+import { rand } from "./rng";
 
 export type CodeQuestion = {
   lines: string[];
@@ -15,12 +16,12 @@ export type CodeQuestion = {
 };
 export type CodeStep = { kind: "code"; q: CodeQuestion } | { kind: "gates"; p: GatePuzzle };
 
-const int = (lo: number, hi: number) => lo + Math.floor(Math.random() * (hi - lo + 1));
-const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
+const int = (lo: number, hi: number) => lo + Math.floor(rand() * (hi - lo + 1));
+const pick = <T,>(xs: T[]) => xs[Math.floor(rand() * xs.length)];
 const shuffle = <T,>(xs: T[]) => {
   const a = [...xs];
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rand() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
@@ -49,7 +50,7 @@ const TEMPLATES: (() => Raw)[] = [
     let x = a, steps = 0;
     const path = [a];
     while (x < limit) { x *= 2; steps++; path.push(x); }
-    const askX = Math.random() < 0.4;
+    const askX = rand() < 0.4;
     return {
       lines: [`int x = ${a};`, "int steps = 0;", `while (x < ${limit}) {`, "  x = x * 2;", "  steps++;", "}", `printf("%d", ${askX ? "x" : "steps"});`],
       ask: 6, label: askX ? "x = ?" : "steps = ?", answer: askX ? x : steps,
@@ -92,7 +93,7 @@ const TEMPLATES: (() => Raw)[] = [
   // Smallest or largest in an array.
   () => {
     const arr = shuffle([int(1, 9), int(10, 19), int(20, 29), int(30, 39)]);
-    const min = Math.random() < 0.5;
+    const min = rand() < 0.5;
     const best = min ? Math.min(...arr) : Math.max(...arr);
     return {
       lines: [`int arr[] = {${arr.join(", ")}};`, "int best = arr[0];", "for (int i = 1; i < 4; i++)", `  if (arr[i] ${min ? "<" : ">"} best) best = arr[i];`, 'printf("%d", best);'],
@@ -120,7 +121,7 @@ const TEMPLATES: (() => Raw)[] = [
   },
   // Recursion: factorial or Fibonacci.
   () => {
-    if (Math.random() < 0.5) {
+    if (rand() < 0.5) {
       const n = int(3, 5);
       const f = (k: number): number => (k <= 1 ? 1 : k * f(k - 1));
       return {
@@ -153,7 +154,7 @@ const TEMPLATES: (() => Raw)[] = [
   },
   // Ternary.
   () => {
-    const a = int(4, 30), b = int(4, 30) + (Math.random() < 0.5 ? 0 : 1);
+    const a = int(4, 30), b = int(4, 30) + (rand() < 0.5 ? 0 : 1);
     const d = Math.abs(a - b) || 3;
     const A = a, B = a === b ? b + 3 : b;
     const m = d % 3 === 0 ? d / 3 : d * 2;
@@ -245,7 +246,7 @@ const TEMPLATES: (() => Raw)[] = [
   },
   // else-if order.
   () => {
-    if (Math.random() < 0.5) {
+    if (rand() < 0.5) {
       const m = int(40, 99);
       const b = m >= 90 ? 3 : m >= 75 ? 2 : m >= 50 ? 1 : 0;
       const cut = b === 3 ? 90 : b === 2 ? 75 : 50;
@@ -276,7 +277,7 @@ const TEMPLATES: (() => Raw)[] = [
   },
   // do-while runs at least once.
   () => {
-    const s = Math.random() < 0.5 ? int(10, 20) : int(2, 9);
+    const s = rand() < 0.5 ? int(10, 20) : int(2, 9);
     let i = s;
     const path = [s];
     do { i += 5; path.push(i); } while (i < 10);
@@ -350,7 +351,7 @@ const TEMPLATES: (() => Raw)[] = [
   () => {
     const g = int(2, 9);
     let [x, y] = pick([[2, 3], [3, 4], [3, 5], [4, 5], [2, 5], [5, 7], [3, 7], [4, 7], [5, 6]]);
-    if (Math.random() < 0.5) [x, y] = [y, x];
+    if (rand() < 0.5) [x, y] = [y, x];
     const a = g * x, b = g * y;
     return {
       lines: [`int a = ${a}, b = ${b};`, "while (b != 0) {", "  int t = a % b;", "  a = b;", "  b = t;", "}", 'printf("%d", a);'],
@@ -381,7 +382,7 @@ const TEMPLATES: (() => Raw)[] = [
   // Short-circuit && and ||.
   () => {
     const b = int(3, 9);
-    if (Math.random() < 0.5) {
+    if (rand() < 0.5) {
       return {
         lines: [`int a = 0, b = ${b};`, "if (a > 0 && ++b > 5)", "  a = 1;", 'printf("%d", a + b);'],
         ask: 3, label: "a + b = ?", answer: b, traps: [b + 1, b + 2, 1],
@@ -431,7 +432,7 @@ function withOptions(r: Raw): CodeQuestion {
 }
 
 export function makeQuestion(i?: number): CodeQuestion {
-  return withOptions(TEMPLATES[i ?? Math.floor(Math.random() * TEMPLATES.length)]());
+  return withOptions(TEMPLATES[i ?? Math.floor(rand() * TEMPLATES.length)]());
 }
 
 // A whole 5-minute run: plenty of code questions (templates cycle, each
@@ -445,7 +446,7 @@ export function codeRun(count = 40): CodeStep[] {
     order.push(...next);
   }
   const steps: CodeStep[] = order.slice(0, count).map((i) => ({ kind: "code", q: makeQuestion(i) }));
-  const r = Math.random();
+  const r = rand();
   const gates = r < 0.4 ? 0 : r < 0.8 ? 1 : 2;
   const early = [...Array(Math.max(0, Math.min(10, count) - 2)).keys()].map((k) => k + 2);
   for (const at of shuffle(early).slice(0, gates)) {

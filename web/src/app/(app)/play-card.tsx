@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { api, type Subjects } from "@/lib/api";
 import { CODE_LANGS, SUBJECT_TABS, useCodeLang, useSubjectTab, type CodeLang, type Subject, type SubjectTab } from "@/lib/subjects";
 import { Bolt } from "@/components/icons";
+import { noteSubjects } from "@/lib/gk-live";
 
 // Cards ease in one after another (see each card's animationDelay).
 export const CARD =
@@ -22,8 +23,10 @@ const TAB: Record<SubjectTab, Look> = {
   aptitude: { glyph: "Σ", base: "bg-lime-tint", fill: "bg-lime", on: "border-[#9fc41f] text-ink", off: "border-[#3d4a14] text-lime" },
   coding: { glyph: "</>", base: "bg-violet-tint", fill: "bg-violet", on: "border-[#8676e6] text-ink", off: "border-violet-strong text-violet" },
   english: { glyph: "Aa", base: "bg-orange-tint", fill: "bg-orange", on: "border-[#d4683a] text-ink", off: "border-[#5a3420] text-orange" },
-  gk: { glyph: "?", base: "bg-[#0e1a21]", fill: "bg-[#10222c]", on: "border-[#2f6f8f] text-[#6cc7ff]", off: "border-[#1f3a48] text-[#6cc7ff]/80" },
+  gk: { glyph: "?", base: "bg-sky-tint", fill: "bg-sky", on: "border-[#3d9fd1] text-ink", off: "border-sky-strong text-sky" },
 };
+// GK before the server has it: tinted, like any coming-soon tab.
+const GK_SOON: Look = { glyph: "?", base: "bg-[#0e1a21]", fill: "bg-[#10222c]", on: "border-[#2f6f8f] text-[#6cc7ff]", off: "border-[#1f3a48] text-[#6cc7ff]/80" };
 
 const PLAY_LOOK = {
   aptitude: {
@@ -47,6 +50,13 @@ const PLAY_LOOK = {
     sub: "text-[#4a1f08]",
     blurb: "Vocabulary, grammar and usage, the way placement tests ask. 5 questions, about 3 min.",
   },
+  gk: {
+    card: "border-[#3d9fd1] bg-sky bg-[repeating-radial-gradient(circle_at_85%_15%,transparent_0_18px,rgb(11_14_23/0.04)_18px_19px)] text-ink [--pop:#1f5f80]",
+    tag: "1V1 · GK",
+    sticker: "?",
+    sub: "text-[#0b2a3a]",
+    blurb: "India, science, history, sport and the world, for bank, SSC and government exams. 5 questions, about 2 min.",
+  },
 } as const;
 
 // What each live subject's Play button and sticker look like.
@@ -54,6 +64,7 @@ const PLAY_ACCENT: Record<Subject, { sticker: string; pop: string; bolt: string;
   aptitude: { sticker: "bg-ink text-base text-lime [--pop:#5f7710] sm:text-lg", pop: "[--pop:#5f7710]", bolt: "text-lime", href: "/play" },
   coding: { sticker: "bg-ink font-mono text-sm text-violet [--pop:#4b3fa6] sm:text-base", pop: "[--pop:#4b3fa6]", bolt: "text-violet", href: "/play/coding" },
   english: { sticker: "bg-ink text-base text-orange [--pop:#9c4a1f] sm:text-lg", pop: "[--pop:#9c4a1f]", bolt: "text-orange", href: "/play/english" },
+  gk: { sticker: "bg-ink text-base text-sky [--pop:#1f5f80] sm:text-lg", pop: "[--pop:#1f5f80]", bolt: "text-sky", href: "/play/gk" },
 };
 
 const SOON = {
@@ -73,7 +84,10 @@ export function QuickMatchCard() {
     let active = true;
     // A failed call keeps Coding visible (just without your rating);
     // only a database without 0022 hides it.
-    api.mySubjects().then((s) => active && setSubjects(s), () => {});
+    api.mySubjects().then((s) => {
+      noteSubjects(s);
+      if (active) setSubjects(s);
+    }, () => {});
     return () => {
       active = false;
     };
@@ -94,7 +108,11 @@ export function SubjectCard({
   onLang: (l: CodeLang) => void;
   subjects: Subjects | null | undefined;
 }) {
-  const tabs = SUBJECT_TABS.filter((t) => t.id !== "coding" || subjects !== null);
+  // GK is "coming soon" until the server has it (my_subjects with "gk").
+  const gkReady = subjects?.gk !== undefined;
+  const tabs = SUBJECT_TABS.filter((t) => t.id !== "coding" || subjects !== null).map((t) =>
+    t.id === "gk" && !gkReady ? { ...t, soon: true as const } : t,
+  );
   const current = tabs.some((t) => t.id === tab) ? tab : "aptitude";
 
   return (
@@ -102,7 +120,7 @@ export function SubjectCard({
       <SubjectTabs tabs={tabs} current={current} onPick={setTab} />
       <SubjectStage current={current} tabs={tabs}>
         {(t) =>
-          t === "gk" ? (
+          t === "gk" && !gkReady ? (
             <SoonPanel which={t} onBack={() => setTab("aptitude")} />
           ) : (
             <PlayPanel subject={t} lang={lang} setLang={setLang} rating={t === "aptitude" ? undefined : subjects?.[t]} />
@@ -255,7 +273,7 @@ export function SubjectTabs({
     >
       {tabs.map((t) => {
         const on = t.id === current;
-        const look = TAB[t.id];
+        const look = t.id === "gk" && t.soon ? GK_SOON : TAB[t.id];
         return (
           <button
             key={t.id}
@@ -383,7 +401,7 @@ function SoonPanel({ which, onBack }: { which: "gk"; onBack: () => void }) {
           blurb={soon.blurb}
           blurbClass="text-soft"
         />
-        <Sticker text={TAB[which].glyph} className={`bg-ink text-base sm:text-lg [--pop:#0b0e17] ${soon.accent}`} />
+        <Sticker text={GK_SOON.glyph} className={`bg-ink text-base sm:text-lg [--pop:#0b0e17] ${soon.accent}`} />
       </div>
       <Peek subject={which} />
       <button
@@ -426,7 +444,7 @@ function Peek({ subject, lang = "c" }: { subject: SubjectTab; lang?: CodeLang })
   }
   const sample = SAMPLE[subject];
   return (
-    <div aria-hidden="true" className={`hidden flex-col gap-2.5 rounded-xl bg-ink px-3.5 py-3 sm:flex ${subject === "gk" ? "opacity-70" : ""}`}>
+    <div aria-hidden="true" className="hidden flex-col gap-2.5 rounded-xl bg-ink px-3.5 py-3 sm:flex">
       <p className="text-[13px] leading-snug font-semibold text-text">{sample.q}</p>
       <div className="flex flex-wrap gap-1.5">
         {sample.opts.map((o, i) => (
