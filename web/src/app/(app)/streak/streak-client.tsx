@@ -77,10 +77,10 @@ function Tower({ s, onReplay }: { s: StreakInfo; onReplay: () => void }) {
             </div>
             <p className="text-[15px] text-muted">
               {s.streak === 0
-                ? "No tower yet. One duel today lays the first block."
+                ? "No tower yet. One duel, Sprint or Daily Puzzle today lays the first block."
                 : s.played_today
                   ? `Today's block is on. Come back tomorrow for day ${s.streak + 1}.`
-                  : `Play one duel today to stack day ${s.streak + 1}, or the tower falls at midnight.`}
+                  : `A duel, a Sprint or the Daily Puzzle today stacks day ${s.streak + 1}. Skip it and the tower falls at midnight.`}
             </p>
             <div className="flex flex-wrap gap-2 text-[13px]">
               <span className="rounded-full border border-line bg-raised px-3 py-1.5 font-semibold">Best: {s.best} days</span>

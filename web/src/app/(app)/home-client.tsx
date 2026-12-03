@@ -448,6 +448,7 @@ function CompanyCard() {
           );
         })}
       </div>
+      <p className="text-center text-[11px] text-faint">Not affiliated with these companies. Logos belong to their owners.</p>
     </Card>
   );
 }
